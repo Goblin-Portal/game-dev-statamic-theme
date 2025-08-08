@@ -1,0 +1,24 @@
+title: Settings
+data:
+  site_type: game
+  title: 'Game site'
+  author: 27ac8a8a-2910-46d6-8df7-032fa281424a
+  tagline: 'We are game devs'
+  description: 'Description'
+  about: 'About'
+  story: 'Story'
+  footer: "Footer"
+  theme: forest
+  email: mail@mail.com
+  street: 'Street'
+  zip_code: '12345'
+  city: City
+  country: United States
+  cookie_consent: true
+  name: 'No company'
+  identity: 1235-123
+  vat_number: Vat1235
+  type:
+    - publish_games
+  contact_form: formspree
+  form_id: test

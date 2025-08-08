@@ -19,5 +19,8 @@ export_paths:
   - content/collections/pages/
   - content/collections/support/
   - content/collections/faq/
+  - content/globals/settings.yaml
   - content/navigation/
   - content/trees/
+  - content/taxonomies/
+  - content/assets/
