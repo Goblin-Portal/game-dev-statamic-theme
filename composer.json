@@ -1,5 +1,5 @@
 {
-    "name": "Goblin-Portal/game-dev-statamic-theme",
+    "name": "goblin-portal/game-dev-statamic-theme",
     "extra": {
         "statamic": {
             "name": "Game Dev Starter Kit",
