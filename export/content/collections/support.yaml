@@ -1,0 +1,14 @@
+title: Support
+template: templates/support
+layout: layout
+revisions: false
+sort_dir: asc
+route: 'support/{slug}'
+preview_targets:
+  -
+    label: Entry
+    url: '{permalink}'
+    refresh: true
+structure:
+  root: true
+  slugs: true

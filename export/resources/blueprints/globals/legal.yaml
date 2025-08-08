@@ -1,0 +1,65 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: name
+            field:
+              type: text
+              display: Name
+              instructions: 'Enter the official, registered name of your company as it appears in legal documents.'
+              placeholder: 'Legal Company Name'
+          -
+            handle: identity
+            field:
+              type: text
+              display: Identity
+              instructions: 'Enter your official company registration number or ID as issued by your local business registry or tax authority.'
+              placeholder: 'Identity number'
+          -
+            handle: vat_number
+            field:
+              type: text
+              display: 'Vat number'
+              instructions: 'Enter your company’s VAT number as issued by your local tax authority.'
+          -
+            handle: type
+            field:
+              options:
+                -
+                  key: publish_games
+                  value: 'Production and publishing of digital games'
+                -
+                  key: software_development
+                  value: 'Software development for interactive entertainment products'
+                -
+                  key: creative_service
+                  value: 'Creative services for digital media production'
+                -
+                  key: outsource_game_art
+                  value: 'Outsourced game art and animation services'
+                -
+                  key: audio_production
+                  value: 'Audio production for digital games'
+                -
+                  key: localisation_translation
+                  value: 'Localisation and translation of interactive software'
+                -
+                  key: qa
+                  value: 'Quality assurance and testing of video games'
+                -
+                  key: backend
+                  value: 'Backend development for multiplayer and live services'
+                -
+                  key: marketing
+                  value: 'Marketing and public relations services for digital media'
+                -
+                  key: business
+                  value: 'Business consulting for interactive media companies'
+                -
+                  key: property
+                  value: 'Legal services for intellectual property in game development'
+              type: checkboxes
+              display: Type

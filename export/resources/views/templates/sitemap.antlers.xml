@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    {{ collection from="*" }}
+            <url>
+                <loc>{{ permalink }}</loc>
+                <lastmod>{{ last_modified format="c" }}</lastmod>
+                <changefreq>{{ change_freq or "monthly" }}</changefreq>
+                <priority>{{ sitemap_priority or "0.8" }}</priority>
+            </url>
+    {{ /collection }}
+</urlset>

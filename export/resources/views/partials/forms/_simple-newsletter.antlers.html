@@ -1,0 +1,82 @@
+{{#
+Simple Newsletter Form
+Compact form for use in follow sections - email only with minimal fields
+#}}
+
+{{ form:newsletter }}
+{{ if success }}
+<div class="alert alert-success text-center">
+    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    Thanks for subscribing to our newsletter!
+</div>
+{{ else }}
+{{ if errors }}
+<div class="alert alert-error mb-4">
+    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>
+    <div>
+        {{ errors }}{{ value }}{{ if !last }}, {{ /if }}{{ /errors }}
+    </div>
+</div>
+{{ /if }}
+
+<div class="flex flex-col gap-4 max-w-md mx-auto">
+    <div class="form-control">
+        <label for="simple-email" class="label">
+            <span class="label-text">Subscribe to our newsletter</span>
+        </label>
+        <input type="email" name="email" id="simple-email" placeholder="Enter your email address"
+            value="{{ old:email }}" class="input input-bordered w-full{{ if errors.email }} input-error{{ /if }}"
+            required autocomplete="email">
+    </div>
+
+    <div class="form-control">
+        <label class="cursor-pointer flex items-start gap-3">
+            <input type="checkbox" name="consent[]" value="newsletter_consent" class="checkbox checkbox-primary mt-1"
+                required id="simple-consent">
+            <div class="text-sm">
+                <span class="label-text">I agree to receive newsletters and accept the
+                    <a href="/privacy-policy" class="link link-primary">privacy policy</a></span>
+            </div>
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="simple-newsletter-submit" disabled>
+        Subscribe
+    </button>
+
+    <p class="text-xs opacity-50 text-center">
+        You may unsubscribe at any time using the link in our newsletter.
+    </p>
+</div>
+{{ /if }}
+{{ /form:newsletter }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const consentCheckbox = document.getElementById('simple-consent');
+        const submitButton = document.getElementById('simple-newsletter-submit');
+
+        if (consentCheckbox && submitButton) {
+            function updateSubmitButton() {
+                submitButton.disabled = !consentCheckbox.checked;
+            }
+
+            // Initial state
+            updateSubmitButton();
+
+            // Update on change
+            consentCheckbox.addEventListener('change', updateSubmitButton);
+
+            // Loading state on submit
+            submitButton.closest('form').addEventListener('submit', function () {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Subscribing...';
+            });
+        }
+    });
+</script>

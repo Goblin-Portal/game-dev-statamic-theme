@@ -1,0 +1,12 @@
+{{partial src="page-template" }}
+{{ if type == "patchnotes" }}
+<div class="mb-4 p-4 border border-base-300 rounded bg-base-100">
+    <div class="font-bold text-base-content">Patch Version: {{ patch_version }}</div>
+    <div class="text-base-content/70 text-sm mb-2">Released: {{ patch_date }}</div>
+    <div>
+        <strong>Changelog:</strong>
+        <div>{{ changelog }}</div>
+    </div>
+</div>
+{{ /if }}
+{{/partial}}

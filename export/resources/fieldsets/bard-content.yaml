@@ -1,0 +1,507 @@
+title: 'Bard Content'
+fields:
+  -
+    handle: bard_field
+    field:
+      remove_empty_nodes: false
+      type: bard
+      display: Content
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            data-game:
+              display: Data
+              icon: layout-grid-dots
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                    visibility: hidden
+                -
+                  handle: description
+                  field:
+                    type: textarea
+                    display: Description
+                    visibility: hidden
+                -
+                  import: section-default
+            media-gallery:
+              display: 'Media gallery'
+              icon: media-image-picture-orientation
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: title
+                    visibility: hidden
+            feature-single:
+              display: 'Feature - Single'
+              icon: alert-warning-exclamation-mark
+              fields:
+                -
+                  handle: feature_number
+                  field:
+                    default: '0'
+                    type: integer
+                    display: 'Feature Number'
+                -
+                  handle: image_location
+                  field:
+                    options:
+                      -
+                        key: left
+                        value: 'Left side of content'
+                      -
+                        key: right
+                        value: 'right side of content'
+                    type: select
+                    display: 'Image location'
+            cta-review:
+              display: 'Call to Action - Review'
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                    antlers: true
+                -
+                  handle: description
+                  field:
+                    type: textarea
+                    display: Description
+                    antlers: true
+                -
+                  import: section-default
+            cta-box:
+              display: 'Call to Action - Box'
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                    antlers: true
+                -
+                  handle: description
+                  field:
+                    type: textarea
+                    display: Description
+                    antlers: true
+                -
+                  import: section-default
+            content-highlight:
+              display: 'Content Highlight'
+              fields:
+                -
+                  handle: title
+                  field:
+                    antlers: true
+                    type: text
+                    display: Title
+                -
+                  handle: description
+                  field:
+                    antlers: true
+                    type: textarea
+                    display: Description
+                -
+                  handle: statement
+                  field:
+                    antlers: true
+                    type: text
+                    display: Statement
+                -
+                  import: section-default
+            content-gallery:
+              display: 'Content Gallery'
+              fields:
+                -
+                  handle: title
+                  field:
+                    antlers: true
+                    type: text
+                    display: Title
+                -
+                  handle: description
+                  field:
+                    antlers: true
+                    type: textarea
+                    display: Description
+                -
+                  handle: statement
+                  field:
+                    antlers: true
+                    type: text
+                    display: Statement
+                -
+                  import: section-default
+            feature-box:
+              display: 'Feature - Boxes'
+              icon: favorite-star
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                -
+                  handle: description
+                  field:
+                    type: textarea
+                    display: Description
+                    antlers: true
+                -
+                  import: section-default
+            faq-list:
+              display: 'FAQ - List'
+              icon: question-mark
+              fields: {  }
+            hero-background:
+              display: 'Hero - Background'
+              icon: align-object-center
+              fields:
+                -
+                  handle: title
+                  field:
+                    antlers: true
+                    type: text
+                    display: title
+                -
+                  handle: description
+                  field:
+                    antlers: true
+                    type: textarea
+                    display: Description
+                -
+                  handle: center_content
+                  field:
+                    type: toggle
+                    display: 'Center content'
+                    width: 33
+                -
+                  handle: show_game_logo
+                  field:
+                    type: toggle
+                    display: 'Show game logo'
+                    width: 33
+                -
+                  handle: show_game_status
+                  field:
+                    type: toggle
+                    display: 'Show game status'
+                    width: 33
+                -
+                  handle: show_main_focus
+                  field:
+                    type: toggle
+                    display: 'Show main focus'
+                    width: 33
+                -
+                  handle: show_secondary_focus
+                  field:
+                    type: toggle
+                    display: 'Show secondary focus'
+                    width: 33
+                -
+                  handle: dim_background
+                  field:
+                    type: toggle
+                    display: 'Dim background'
+                    width: 33
+                -
+                  handle: show_game_rating
+                  field:
+                    type: toggle
+                    display: 'Show game rating'
+                    width: 50
+                -
+                  handle: limit_height
+                  field:
+                    type: toggle
+                    display: 'Limit height'
+                    width: 50
+                -
+                  import: section-default
+            hero-tagline:
+              display: 'Hero - Tagline'
+              icon: align-object-center
+              fields:
+                -
+                  handle: title
+                  field:
+                    antlers: true
+                    type: text
+                    display: title
+                -
+                  handle: center_content
+                  field:
+                    type: toggle
+                    display: 'Center content'
+                    width: 33
+                -
+                  handle: dim_background
+                  field:
+                    type: toggle
+                    display: 'Dim background'
+                    width: 33
+                -
+                  import: section-default
+            media-slideshow:
+              display: 'Media - Slideshow'
+              icon: media-image-picture-gallery
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                -
+                  import: section-default
+            testimonials-two:
+              display: testimonials_two
+              fields:
+                -
+                  import: section-default
+            news-box:
+              display: 'News Box'
+              icon: media-news-paper
+              fields:
+                -
+                  handle: amount
+                  field:
+                    type: integer
+                    display: amount
+            news-list:
+              display: 'News List'
+              icon: media-news-paper
+              fields:
+                -
+                  handle: amount
+                  field:
+                    type: integer
+                    display: amount
+                -
+                  import: section-default
+            content-intro:
+              display: 'Content - Intro'
+              fields:
+                -
+                  handle: title
+                  field:
+                    antlers: true
+                    type: text
+                    display: Title
+                -
+                  handle: description
+                  field:
+                    antlers: true
+                    type: textarea
+                    display: Description
+                -
+                  handle: size
+                  field:
+                    options:
+                      -
+                        key: medium
+                        value: Medium
+                      -
+                        key: Large
+                        value: Large
+                    type: select
+                    display: Size
+            content-screenshot:
+              display: 'Content - Screenshot'
+              fields:
+                -
+                  handle: selected_image
+                  field:
+                    antlers: true
+                    type: text
+                    display: selected_image
+            team-list:
+              display: 'Team - List'
+              icon: user-multiple
+              fields: {  }
+            content-press:
+              display: 'Content - Press'
+              fields:
+                -
+                  handle: list
+                  field:
+                    type: replicator
+                    display: 'Press List'
+                    sets:
+                      new_set_group:
+                        display: 'New Set Group'
+                        sets:
+                          name:
+                            display: Name
+                            fields: {  }
+                          made_in:
+                            display: 'Made In'
+                            fields: {  }
+                          social_media:
+                            display: 'Social Media'
+                            fields: {  }
+                          business_contact:
+                            display: 'Business Contact'
+                            fields: {  }
+                          description:
+                            display: Description
+                            fields: {  }
+                          images:
+                            display: Images
+                            fields: {  }
+                          articles:
+                            display: Articles
+                            fields: {  }
+                          awards:
+                            display: Awards
+                            fields: {  }
+                          additional_links:
+                            display: 'Additional Links'
+                            fields:
+                              -
+                                handle: additional_links
+                                field:
+                                  type: grid
+                                  display: 'Additional Links'
+                                  fields:
+                                    -
+                                      handle: url
+                                      field:
+                                        type: text
+                                        display: URL
+                                    -
+                                      handle: title
+                                      field:
+                                        type: text
+                                        display: Title
+                          logos:
+                            display: Logos
+                            fields: {  }
+                          team_size:
+                            display: 'Team Size'
+                            fields: {  }
+                          videos:
+                            display: Videos
+                            fields: {  }
+                          companies:
+                            display: Companies
+                            fields:
+                              -
+                                handle: title
+                                field:
+                                  type: text
+                                  display: Title
+                              -
+                                handle: company_type
+                                field:
+                                  options:
+                                    -
+                                      key: developer
+                                      value: Developers
+                                    -
+                                      key: distributor
+                                      value: Distributor
+                                    -
+                                      key: publisher
+                                      value: Publisher
+                                    -
+                                      key: other
+                                      value: Other
+                                  type: select
+                                  display: 'Company Type'
+            contact-form:
+              display: 'Contact - Form'
+              icon: mail-sign-at
+              fields:
+                -
+                  handle: hide_address
+                  field:
+                    type: toggle
+                    display: 'Hide address'
+            follow-simple:
+              display: Follow
+              icon: form-date-picker
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                -
+                  import: section-default
+            games-box:
+              display: Games
+              icon: form-date-picker
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                -
+                  import: section-default
+                -
+                  handle: type_of_items
+                  field:
+                    options:
+                      -
+                        key: game
+                        value: Games
+                      -
+                        key: game_asset
+                        value: 'Game Assets'
+                      -
+                        key: tool
+                        value: 'Game Tools'
+                    type: select
+                    display: 'Type of Items'
+                    instructions: 'Used when show parameter is not set'
+                -
+                  handle: show
+                  field:
+                    options:
+                      -
+                        key: priority
+                        value: 'Priority Games (Released + In Progress)'
+                      -
+                        key: other
+                        value: 'Other Games (Game Jams + Discontinued)'
+                      - 
+                        key: game_assets
+                        value: 'Game Assets'
+                    type: select
+                    display: 'Show Combined Lists'
+                    instructions: 'Override type filtering with predefined combinations'
+                -
+                  handle: limit
+                  field:
+                    type: integer
+                    display: Limit
+                -
+                  handle: size
+                  field:
+                    options:
+                      -
+                        key: small
+                        value: Small
+                      -
+                        key: large
+                        value: Large
+                    type: select
+                    display: Size
+                    default: large
+                    width: 50
+                -
+                  handle: hide_box_title
+                  field:
+                    type: toggle
+                    display: 'Hide box title'
+                    width: 50

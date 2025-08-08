@@ -1,0 +1,26 @@
+title: Address
+fields:
+  -
+    handle: street
+    field:
+      type: text
+      display: Street
+      width: 75
+  -
+    handle: zip_code
+    field:
+      type: text
+      display: 'Zip code'
+      width: 25
+  -
+    handle: city
+    field:
+      type: text
+      display: city
+      width: 50
+  -
+    handle: country
+    field:
+      type: text
+      display: Country
+      width: 50

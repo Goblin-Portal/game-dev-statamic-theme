@@ -1,0 +1,10 @@
+title: 'Social Media'
+fields:
+  -
+    handle: social_media
+    field:
+      type: grid
+      display: 'Social Media Field'
+      fields:
+        -
+          import: social-link

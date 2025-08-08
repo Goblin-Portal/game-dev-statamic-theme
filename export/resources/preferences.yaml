@@ -1,0 +1,62 @@
+nav:
+  reorder:
+    - content
+    - structure
+    - tools
+    - settings
+    - fields
+    - users
+  sections:
+    top_level:
+      'content::globals::settings':
+        action: '@move'
+        display: 'Theme & Branding'
+      'settings::site':
+        action: '@move'
+        display: 'Site Settings'
+    content:
+      reorder:
+        - 'content::collections::games'
+        - 'content::collections::news'
+        - 'content::collections::faq'
+        - 'content::collections::support'
+        - 'content::collections::team'
+        - 'content::collections::pages'
+        - 'content::collections'
+        - 'content::globals'
+        - 'content::assets'
+      items:
+        'content::collections::games': '@move'
+        'content::collections::news': '@move'
+        'content::collections::faq': '@move'
+        'content::collections::support': '@move'
+        'content::collections::team': '@move'
+        'content::collections::pages': '@move'
+        'content::collections': '@hide'
+        'content::globals': '@hide'
+        'tools::forms': '@move'
+    structure:
+      action: '@create'
+      display: Structure
+      items:
+        'content::navigation': '@move'
+        'settings::preferences::cp_nav':
+          action: '@move'
+          display: 'Control Panel Navigation'
+        'settings::preferences': '@move'
+    settings:
+      action: '@hide'
+      display: Configuration
+    fields:
+      display: 'Content Modeling'
+      items:
+        'content::taxonomies': '@move'
+    users:
+      display: 'Team Management'
+    maintenance_extensions:
+      action: '@create'
+      display: 'Maintenance & Extensions'
+      items:
+        'tools::updates': '@move'
+        'tools::utilities': '@move'
+        'tools::addons': '@move'

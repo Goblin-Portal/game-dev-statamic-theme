@@ -1,0 +1,108 @@
+{{partial src="section-template"
+    hero="true"
+    color="{{ color ?? 'base-100' }}"
+}}
+
+<div class="text-center max-w-4xl mx-auto">
+    
+    {{ if game_status }}
+    <div class="mb-6">
+        <span class="badge badge-lg {{ if game_status == 'alpha' }}badge-warning{{ elseif game_status == 'beta' }}badge-info{{ elseif game_status == 'released' }}badge-success{{ elseif game_status == 'in_progress' }}badge-primary{{ else }}badge-neutral{{ /if }} text-sm font-semibold">
+            {{ game_status | title }}
+        </span>
+    </div>
+    {{ /if }}
+   
+
+    <h1 class="text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+        {{ title }}
+    </h1>
+
+    {{ if tagline }}
+    <h2 class="text-2xl lg:text-3xl font-semibold mb-6 text-base-content/80">
+        {{ tagline }}
+    </h2>
+    {{ /if }}
+
+    {{ if description }}
+    <p class="text-lg lg:text-xl mb-8 text-base-content/70 max-w-2xl mx-auto leading-relaxed">
+        {{ description }}
+    </p>
+    {{ /if }}
+
+    {{ if stores }}
+    {{ store = stores | first }}
+    <div class="mb-6">
+        <div class="text-2xl font-bold text-base-content">
+            {{ if store:price == 0 }}
+                <span class="text-success">Free</span>
+            {{ else }}
+                {{ if store:discount && store:discount_info:discount_percent }}
+                    <div class="flex items-center justify-center gap-3">
+                        <span class="text-error">
+                            {{ savings = store:price * store:discount_info:discount_percent / 100 }}
+                            {{ final_price = store:price - savings }}
+                            {{ if store:currency == 'USD' }}${{ final_price | round:0 }}{{ elseif store:currency == 'EUR' }}€{{ final_price | round:0 }}{{ elseif store:currency == 'SEK' }}{{ final_price | round:0 }} kr{{ elseif store:currency == 'DKK' }}{{ final_price | round:0 }} kr{{ else }}{{ store:currency }} {{ final_price | round:0 }}{{ /if }}
+                        </span>
+                        <span class="text-lg text-base-content/60 line-through">
+                            {{ if store:currency == 'USD' }}${{ store:price }}{{ elseif store:currency == 'EUR' }}€{{ store:price }}{{ elseif store:currency == 'SEK' }}{{ store:price }} kr{{ elseif store:currency == 'DKK' }}{{ store:price }} kr{{ else }}{{ store:currency }} {{ store:price }}{{ /if }}
+                        </span>
+                        <span class="badge badge-error text-xs">-{{ store:discount_info:discount_percent }}%</span>
+                    </div>
+                    {{ if store:discount_info:discount_reason }}
+                    <div class="mt-2">
+                        <span class="badge badge-outline badge-error badge-sm uppercase">Discounted during {{ store:discount_info:discount_reason }}</span>
+                    </div>
+                    {{ /if }}
+                {{ else }}
+                    <span>
+                        {{ if store:currency == 'USD' }}${{ store:price }}{{ elseif store:currency == 'EUR' }}€{{ store:price }}{{ elseif store:currency == 'SEK' }}{{ store:price }} kr{{ elseif store:currency == 'DKK' }}{{ store:price }} kr{{ else }}{{ store:currency }} {{ store:price }}{{ /if }}
+                    </span>
+                {{ /if }}
+            {{ /if }}
+        </div>
+    </div>
+    {{ /if }}
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+        {{ if stores }}
+        {{ store = stores | first }}
+        <a href="{{ store:store_url }}" class="btn btn-primary btn-lg px-8">
+            <svg width="1em" height="1em" class="mr-2">
+                <use xlink:href="#{{ store:store_name }}"></use>
+            </svg>
+            {{ if store:price == 0 }}Download Free{{ else }}Buy Now{{ /if }}
+        </a>
+        {{ /if }}
+        
+        <a href="#features" class="btn btn-outline btn-lg px-8">
+            See Features
+        </a>
+    </div>
+
+    {{ if testimonials && testimonials | count >= 10 }}
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6 text-base-content/60">
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+            </svg>
+            <span>Trusted by {{ testimonials | count }}+ users</span>
+        </div>
+    </div>
+    {{ /if }}
+
+    {{ if platforms }}
+    <div class="flex justify-center items-center gap-4 mt-8 pt-8 border-t border-base-content/10">
+        <span class="text-base-content/60 text-sm">Available on:</span>
+        {{ platforms }}
+        <div class="flex items-center gap-1">
+            <svg width="1.5em" height="1.5em" class="text-base-content/60">
+                <use xlink:href="#{{ platform_name }}"></use>
+            </svg>
+        </div>
+        {{ /platforms }}
+    </div>
+    {{ /if }}
+</div>
+
+{{/partial}}

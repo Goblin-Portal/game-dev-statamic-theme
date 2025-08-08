@@ -1,0 +1,44 @@
+{{partial src="section-template"
+}}
+        {{ if !hide_box_title }}
+        <div class="grid grid-cols-2 my-4 ">
+            <h2 class="text-lg font-medium mt-0" id="games">{{ title ?? '{{type_of_items:label }}' }}</h2>
+            <p class="text-right">
+                <a class="text-primary hover:underline" href="/{{type_of_items}}s">View all {{type_of_items:label}} »</a>
+            </p>
+        </div>
+        {{ /if }}
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            {{ if show == "priority" }}
+                {{collection:games sort="date:desc" as="in_progress_games" }}    
+                {{ in_progress_games where="game_type:game" where="game_status:in_progress" limit="{{ limit > 0 ? limit : 99 }}" }}
+                {{ partial:sets/game-card }}
+                {{ /in_progress_games }}
+                {{ /collection:games }}
+                {{collection:games sort="date:desc" as="released_games" }}
+                {{ released_games where="game_type:game" where="game_status:released" limit="{{ limit > 0 ? limit : 99 }}" }}
+                {{ partial:sets/game-card }}
+                {{ /released_games }}
+                {{ /collection:games }}
+            {{ elseif show == "other" }}
+                {{collection:games sort="date:desc" as="jam_games" }}
+                {{ jam_games  where="game_type:game_jam" limit="{{ limit > 0 ? limit : 99 }}" }}
+                {{ partial:sets/game-card }}
+                {{ /jam_games }}
+                {{ /collection:games }}
+                {{collection:games sort="date:desc" as="discontinued_games" }}
+                {{ discontinued_games where="game_status:discontinued" limit="{{ limit > 0 ? limit : 99 }}" }}
+                {{ partial:sets/game-card }}
+                {{ /discontinued_games }}
+                {{ /collection:games }}
+            {{ else }}
+                {{collection:games sort="date:desc" as="all_items" }}
+                {{ all_items where="game_type:{{type_of_items}}" limit="{{ limit > 0 ? limit : 99 }}" }}
+                {{ partial:sets/game-card }}
+                {{ /all_items }}
+                {{ /collection:games }}
+            {{ /if }}
+
+        </div>
+{{ /partial}}

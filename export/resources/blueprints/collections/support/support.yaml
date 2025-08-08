@@ -1,0 +1,118 @@
+title: Support
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              antlers: true
+              validate:
+                - required
+          -
+            handle: summary
+            field:
+              type: textarea
+              display: 'Short Summary'
+              instructions: 'Briefly describe what this support article covers.'
+              localizable: true
+              antlers: true
+          -
+            handle: category
+            field:
+              type: select
+              display: Category
+              options:
+                general: 'General Info'
+                install: Installation
+                troubleshooting: Troubleshooting
+                faq: FAQ
+                other: Other
+              localizable: true
+              instructions: 'Choose the most relevant category.'
+          -
+            handle: steps
+            field:
+              type: replicator
+              display: 'Steps / Instructions'
+              instructions: 'Add step-by-step instructions if applicable.'
+              sets:
+                step:
+                  display: Step
+                  fields:
+                    -
+                      handle: step_title
+                      field:
+                        type: text
+                        display: 'Step Title'
+                    -
+                      handle: step_content
+                      field:
+                        type: markdown
+                        display: 'Step Details'
+          -
+            handle: content
+            field:
+              type: markdown
+              display: 'Full Content'
+              instructions: 'Main content for this support article.'
+              localizable: true
+              antlers: true
+          -
+            handle: related_links
+            field:
+              type: grid
+              display: 'Related Links'
+              instructions: 'Add any relevant links for further reading or downloads.'
+              fields:
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: 'Link Label'
+                    antlers: true
+                -
+                  handle: url
+                  field:
+                    type: text
+                    display: URL
+                    antlers: true
+          -
+            handle: author
+            field:
+              type: users
+              display: Author
+              default: current
+              localizable: true
+              max_items: 1
+          -
+            handle: template
+            field:
+              type: template
+              display: Template
+          -
+            import: show-in
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: parent
+            field:
+              type: entries
+              collections:
+                - support
+              max_items: 1
+              listable: false
+              localizable: true

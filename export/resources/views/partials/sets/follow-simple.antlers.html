@@ -1,0 +1,98 @@
+{{ selected_form = settings:contact_form }}
+{{ social_media = settings:social_media | first }}
+
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<section class="page-container">
+    <div>
+        <div class="px-6 py-24 sm:px-6 sm:py-32 lg:px-8">
+            <div class="mx-auto max-w-2xl text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">{{ title }}</h2>
+                <div class="subscribe-container" x-data="{ tab: 'email' }">
+                    <h2 class="font-bold mb-4 mt-4">
+                        <span>
+                            <span x-show="tab !== 'email'" @click="tab = 'email'"
+                                class="cursor-pointer px-2 opacity-50">Email</span>
+                            <span x-show="tab == 'email'" @click="tab = 'email'" class="cursor-pointer px-2">Subscribe
+                                by Email</span>
+                            <span class="px-2">/</span>
+                            <span x-show="tab !== 'rss'" @click="tab = 'rss'" class="cursor-pointer px-2 opacity-50">RSS
+                                Feed</span>
+                            <span x-show="tab == 'rss'" @click="tab = 'rss'" class="cursor-pointer px-2">Subscribe to
+                                our RSS Feed</span>
+                            <span class="px-2">/</span>
+                            <span x-show="tab !== 'social'" @click="tab = 'social'"
+                                class="cursor-pointer px-2 capitalize opacity-50">{{ social_media:platform | ucfirst
+                                }}</span>
+                            <span x-show="tab == 'social'" @click="tab = 'social'" class="cursor-pointer px-2 ">Follow
+                                us on {{ social_media:platform | ucfirst }}</span>
+                        </span>
+                    </h2>
+                    <div>
+                        <div x-show="tab === 'email'">
+                            {{ if selected_form == "formspree" }}
+                            <form id="subscribe-form" action="https://formspree.io/f/{{ settings:form_id}}" method="POST"
+                                class="flex flex-col gap-2">
+                                <label for="email" class="text-sm font-medium text-gray-400">Subscribe to our
+                                    newsletter</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required
+                                    class="input w-full">
+                                <button id="subscribe-button" type="submit"
+                                    class="btn btn-primary">Subscribe</button>
+                                <p class="text-xs opacity-50">I agree to receive your newsletters and accept the <a
+                                        href="/privacy-policy/">privacy policy</a> by clicking on Subscribe. You may
+                                    unsubscribe at any time using the link in our newsletter.</p>
+                                <p id="subscribe-status"></p>
+                            </form>
+                            <script>
+                                var form = document.getElementById("subscribe-form");
+                                async function handleSubmit(event) {
+                                    event.preventDefault();
+                                    var status = document.getElementById("subscribe-status");
+                                    var data = new FormData(event.target);
+                                    fetch(event.target.action, {
+                                        method: form.method,
+                                        body: data,
+                                        headers: {
+                                            'Accept': 'application/json'
+                                        }
+                                    }).then(response => {
+                                        if (response.ok) {
+                                            status.innerHTML = "Thanks for following our newsletter!";
+                                            form.reset()
+                                        } else {
+                                            response.json().then(data => {
+                                                if (Object.hasOwn(data, 'errors')) {
+                                                    status.innerHTML = data["errors"].map(error => error["message"]).join(", ")
+                                                } else {
+                                                    status.innerHTML = "Oops! There was a problem submitting your subscription form"
+                                                }
+                                            })
+                                        }
+                                    }).catch(error => {
+                                        status.innerHTML = "Oops! There was a problem submitting your subscription form"
+                                    });
+                                }
+                                form.addEventListener("submit", handleSubmit)
+                            </script>
+                            {{ /if }}
+                            {{ if selected_form == "default" }}
+                            {{ partial:forms/_simple-newsletter }}
+                            {{ /if }}
+
+                        </div>
+                        <div x-show="tab === 'rss'" >
+                            <p>Subscribe to our RSS feed: <a href="/feed/feed.xml" class="text-primary">RSS Feed</a></p>
+                        </div>
+                        <div x-show="tab === 'social'">
+                            <p>Follow us on: <a href="{{ social_media:url }}" class="text-primary">{{ social_media:platform | ucfirst
+                                }}</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ /if}}

@@ -1,0 +1,32 @@
+display: 'Availability'
+fields:
+      -
+        handle: platforms
+        field:
+          type: replicator
+          display: 'Platforms'
+          instructions: 'Add all platforms where your game is available'
+          collapse: accordion
+          sets:
+            platform:
+              display: 'Platform'
+              instructions: 'Add a platform'
+              icon: 'devices'
+              fields:
+                -
+                  import: platform
+      -
+        handle: stores
+        field:
+          type: replicator
+          display: 'Stores'
+          instructions: 'Add all stores where your game can be purchased'
+          collapse: accordion
+          sets:
+            store:
+              display: 'Store'
+              instructions: 'Add a store'
+              icon: 'shopping-cart'
+              fields:
+                -
+                  import: store

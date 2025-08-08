@@ -1,0 +1,69 @@
+title: Marketing
+fields:
+  -
+    handle: focus
+    field:
+      type: group
+      display: 'Call to Action Priorities'
+      instructions: 'Choose your main and secondary marketing objectives'
+      fields:
+        -
+          handle: main
+          field:
+            type: select
+            display: 'Primary Call to Action'
+            instructions: 'Main action you want players to take'
+            width: 50
+            options:
+              -
+                key: download
+                value: 'Download/Buy Now'
+              -
+                key: wishlist
+                value: 'Add to Wishlist'
+              -
+                key: youtube
+                value: 'Watch Trailer'
+              -
+                key: social
+                value: 'Follow Social Media'
+              -
+                key: beta
+                value: 'Join Beta Test'
+              -
+                key: newsletter
+                value: 'Subscribe to Newsletter'
+              -
+                key: demo
+                value: 'Try Demo'
+            default: download
+        -
+          handle: secondary
+          field:
+            type: select
+            display: 'Secondary Call to Action'
+            instructions: 'Alternative action for players'
+            width: 50
+            options:
+              -
+                key: download
+                value: 'Download/Buy Now'
+              -
+                key: wishlist
+                value: 'Add to Wishlist'
+              -
+                key: youtube
+                value: 'Watch Trailer'
+              -
+                key: social
+                value: 'Follow Social Media'
+              -
+                key: beta
+                value: 'Join Beta Test'
+              -
+                key: newsletter
+                value: 'Subscribe to Newsletter'
+              -
+                key: demo
+                value: 'Try Demo'
+            default: youtube

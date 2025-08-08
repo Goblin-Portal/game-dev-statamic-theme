@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+     themes: all;
+}
+
+@theme {
+    --font-sans: 'Roboto', sans-serif;
+}
+/* Navigation */
+.nav-icon-flex { @apply flex items-center gap-1 font-light; }
+
+/* Container Layout */
+.page-container { @apply container mx-auto py-8 px-4; }
+.content-container { @apply container mx-auto px-6; }
+
+/* Media / Images */
+.img-cover { @apply w-full h-full object-cover; }
+
+/* Button Style*/
+.btn-cta-xl { @apply btn btn-outline btn-neutral btn-xl; }
+
+/* Input Base */
+.input-base { @apply block w-full rounded-md border-0 px-3.5 py-2 shadow-sm ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6; }
+
+/* Utility classes*/
+.text-muted { @apply text-base-content/60; }
+.centered-section { @apply text-center py-8; }
+.icon-xs { @apply w-4 h-4 mr-2; }
+.icon-sm { @apply w-5 h-5 mr-2; }
+
+@source "../views";
+@source "../../content";

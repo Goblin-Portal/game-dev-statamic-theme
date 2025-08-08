@@ -1,0 +1,46 @@
+title: Contact Form
+honeypot: website_url
+fields:
+  -
+    handle: name
+    field:
+      type: text
+      display: Name
+      required: true
+      validate: 
+        - required
+        - max:100
+  -
+    handle: email
+    field:
+      type: text
+      display: Email
+      required: true
+      validate:
+        - required
+        - email
+        - max:255
+  -
+    handle: subject
+    field:
+      type: select
+      display: Subject
+      required: true
+      options:
+        general: General Inquiry
+        support: Technical Support
+        business: Business/Partnership
+        press: Press Inquiry
+        bug: Bug Report
+      validate:
+        - required
+  -
+    handle: message
+    field:
+      type: textarea
+      display: Message
+      required: true
+      validate:
+        - required
+        - min:10
+        - max:2000

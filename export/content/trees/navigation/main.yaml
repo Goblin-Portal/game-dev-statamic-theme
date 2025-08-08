@@ -1,0 +1,44 @@
+tree:
+  -
+    id: 56b0906b-ac1d-4e75-b1bd-7fdef1215f35
+    entry: home
+  -
+    id: 29633e08-9bfb-42bb-9565-e1f52b62c098
+    entry: 708b73bc-a21d-46d2-bb23-3ba520062265
+  -
+    id: cf1122e4-72ac-4705-b71a-81e297c47fa3
+    entry: 48959b16-ff51-4f8e-b85d-ded64a9e64f9
+  -
+    id: ad9fa3ba-4249-4f57-8059-3fe4447ce6e2
+    entry: theme-showcase-app-001
+    title: 'Website Game Theme'
+  -
+    id: d64b3238-f72a-46ed-9d03-0a6e5de0a523
+    entry: 08c49573-8cf4-41fe-beec-beb3f9fc17d4
+    title: Media
+  -
+    id: 07f35ab6-a51a-4a73-85fc-801fe44a7c6f
+    entry: a7ec8925-682b-4167-85ba-160fd3d736cc
+  -
+    id: 4e846d44-8c55-4172-8480-34b7a6031fb5
+    entry: 014280ed-dfea-4480-bae7-885ec6c31df7
+    children:
+      -
+        id: 160eca5c-2ba9-44ff-a77d-667f2978e793
+        entry: b2b0fba8-cba1-47ac-90be-57cfc1010a94
+      -
+        id: 8886f83f-6b63-4f47-9ec9-04a92ab0c2b0
+        entry: 094083f3-19b8-4761-9a29-d545c677cf67
+      -
+        id: 4580bbb3-76e7-4ced-81f1-a9fc14f6a684
+        entry: 900a0dfc-f117-45b6-b469-00ab18b70307
+      -
+        id: ad05ecbd-b9e9-4552-b2c3-7aaf61af9e01
+        title: Support
+        url: /support
+  -
+    id: 5d9a0033-b420-4683-946b-1946fb871df7
+    entry: c8216f44-ba46-4ce3-a0ea-d9bfd612ef1a
+  -
+    id: 7d986f59-d0d6-4bdb-ac67-32399332d870
+    entry: 1e58b8d9-61e1-4980-961a-4a64c81742ba

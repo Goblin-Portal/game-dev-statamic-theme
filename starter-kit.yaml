@@ -1,0 +1,23 @@
+export_paths:
+  - resources/blueprints
+  - resources/css
+  - resources/fieldsets
+  - resources/forms
+  - resources/js
+  - resources/views
+  - resources/preferences.yaml
+  - resources/sites.yaml
+  - routes/web.php
+  - package.json
+  - vite.config.js
+  - content/collections/faq.yaml
+  - content/collections/games.yaml
+  - content/collections/news.yaml
+  - content/collections/pages.yaml
+  - content/collections/support.yaml
+  - content/collections/team.yaml
+  - content/collections/pages/
+  - content/collections/support/
+  - content/collections/faq/
+  - content/navigation/
+  - content/trees/

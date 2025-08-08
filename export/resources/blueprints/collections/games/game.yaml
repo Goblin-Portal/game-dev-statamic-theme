@@ -1,0 +1,440 @@
+title: 'Game or Game Asset'
+tabs:
+  main:
+    display: 'Main Details'
+    sections:
+      -
+        display: 'Primary Details'
+        fields:
+          -
+            import: primary_information
+            config:
+              title:
+                required: true
+      -
+        display: 'Introduction Texts'
+        instructions: 'Different lengths of introduction text for various uses'
+        fields:
+          -
+            import: introduction
+      -
+        display: Taglines
+        instructions: 'Catchphrases and taglines for your game'
+        fields:
+          -
+            import: taglines
+      -
+        display: 'Age Rating & Content'
+        instructions: 'Specify game age rating and content warnings'
+        fields:
+          -
+            import: age-rating
+  game:
+    display: Gameplay
+    sections:
+      -
+        display: 'Game Features'
+        instructions: 'Select features that apply to your game'
+        fields:
+          -
+            handle: features
+            field:
+              type: replicator
+              display: 'Game Features'
+              instructions: 'Add key features of your game'
+              collapse: accordion
+              sets:
+                feature:
+                  display: Feature
+                  instructions: 'Add a game feature'
+                  icon: star
+                  fields:
+                    -
+                      import: feature
+      -
+        display: 'Game Data'
+        instructions: 'Additional Game data'
+        fields:
+          -
+            handle: data_grid
+            field:
+              type: grid
+              display: 'Additional Specifications'
+              instructions: 'Add any other game specifications or requirements'
+              min_rows: 0
+              add_row: 'Add Specification'
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Specification
+                    width: 40
+                    placeholder: 'e.g. Players'
+                -
+                  handle: data
+                  field:
+                    type: text
+                    display: Details
+                    width: 60
+                    placeholder: 'Enter specification details'
+  media:
+    display: Media
+    sections:
+      -
+        display: 'Media Gallery'
+        instructions: 'Upload screenshots, artwork, and videos'
+        fields:
+          -
+            import: media-gallery
+      -
+        display: Background
+        instructions: 'Upload a background image and or Video for your game'
+        fields:
+          -
+            handle: background
+            field:
+              type: assets
+              display: 'Background Image or Video'
+              instructions: 'Upload a single background image'
+              max_files: 1
+              restrict: true
+              container: assets
+      -
+        display: 'Highlight Image'
+        instructions: 'Upload a highlight image for your game'
+        fields:
+          -
+            handle: highlight_image
+            field:
+              type: assets
+              display: 'Higlight Image'
+              instructions: 'Upload a single highlight image'
+              max_files: 1
+              restrict: true
+      -
+        display: 'Logo Upload'
+        instructions: 'Upload logos and specify their sizes and formats'
+        fields:
+          -
+            import: logos
+  distribution:
+    display: Distribution
+    sections:
+      -
+        display: Availability
+        instructions: 'Where players can find and purchase your game'
+        fields:
+          -
+            import: availability
+  marketing:
+    display: Marketing
+    sections:
+      -
+        display: 'Set your primary marketing objectives'
+        fields:
+          -
+            import: marketing
+      -
+        display: 'Testimonials & Awards'
+        instructions: 'Testimonials and reviews from players'
+        fields:
+          -
+            handle: testimonials
+            field:
+              type: replicator
+              display: 'Testimonials & Reviews'
+              instructions: 'Add quotes from reviews or player testimonials'
+              collapse: accordion
+              sets:
+                testimonial:
+                  display: Testimonial
+                  instructions: 'Add a testimonial'
+                  icon: chat
+                  fields:
+                    -
+                      import: testimonial
+          -
+            import: awards
+      -
+        display: 'Statements & Articles'
+        fields:
+          -
+            handle: statements
+            field:
+              type: list
+              display: statements
+          -
+            handle: articles
+            field:
+              type: grid
+              display: Articles
+              instructions: 'Add any articles related to the game'
+              fields:
+                -
+                  handle: url
+                  field:
+                    type: text
+                    display: URL
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+  behind_the_scenes:
+    display: 'Production & Development'
+    sections:
+      -
+        display: 'Development Team'
+        instructions: 'Information about the development team'
+        fields:
+          -
+            handle: team
+            field:
+              type: grid
+              display: Team
+              fields:
+                -
+                  handle: member
+                  field:
+                    mode: select
+                    collections:
+                      - team
+                    type: entries
+                    display: Member
+                    width: 33
+                    max_items: 1
+                -
+                  handle: comment
+                  field:
+                    type: textarea
+                    display: Comment
+                    instructions: 'If nothing is filled in default is used'
+                    width: 33
+                -
+                  handle: role
+                  field:
+                    type: text
+                    display: Role
+                    instructions: 'If nothing is filled in default is used'
+                    width: 33
+          -
+            handle: location
+            field:
+              type: text
+              display: Location
+              instructions: 'Location of game company or game devs. Visible on press page.'
+      -
+        display: 'Tools & Utilities'
+        instructions: 'Additional tools and utilities for game management'
+        fields:
+          -
+            import: tools-utilities
+      -
+        display: 'Companies Involved'
+        instructions: 'Add companies involved in development, distribution, or other roles'
+        fields:
+          -
+            handle: companies
+            field:
+              type: replicator
+              display: Companies
+              instructions: 'Add companies and their roles'
+              collapse: accordion
+              sets:
+                company:
+                  display: Company
+                  instructions: 'Add a company'
+                  icon: building
+                  fields:
+                    -
+                      import: company
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: game_type
+            field:
+              type: select
+              display: Type
+              instructions: 'Select the type of the game'
+              options:
+                -
+                  key: game_jam
+                  value: 'Game Jam'
+                -
+                  key: demo
+                  value: Demo
+                -
+                  key: game
+                  value: Game
+                -
+                  key: game_asset
+                  value: 'Game Asset'
+          -
+            handle: game_genre
+            field:
+              display: 'Game Genre'
+              instructions: 'Enter the genre of the game (e.g., Action, RPG, Puzzle)'
+              options:
+                -
+                  key: platformer
+                  value: Platformer
+                -
+                  key: action
+                  value: Action
+                -
+                  key: adventure
+                  value: Adventure
+                -
+                  key: rpg
+                  value: RPG
+                -
+                  key: puzzle
+                  value: Puzzle
+                -
+                  key: strategy
+                  value: Strategy
+                -
+                  key: simulation
+                  value: Simulation
+                -
+                  key: sports
+                  value: Sports
+                -
+                  key: racing
+                  value: Racing
+                -
+                  key: shooter
+                  value: Shooter
+                -
+                  key: horror
+                  value: Horror
+                -
+                  key: fighting
+                  value: Fighting
+                -
+                  key: rhythm
+                  value: Rhythm
+                -
+                  key: roguelike
+                  value: Roguelike
+                -
+                  key: sandbox
+                  value: Sandbox
+                -
+                  key: visual_novel
+                  value: 'Visual Novel'
+                -
+                  key: educational
+                  value: Educational
+                -
+                  key: card
+                  value: 'Card Game'
+                -
+                  key: board
+                  value: 'Board Game'
+                -
+                  key: idle
+                  value: Idle/Incremental
+                -
+                  key: party
+                  value: 'Party Game'
+                -
+                  key: trivia
+                  value: Trivia
+              taggable: true
+              push_tags: true
+              type: select
+              max_items: 1
+              clearable: true
+          -
+            handle: style
+            field:
+              options:
+                -
+                  key: pixelart
+                  value: Pixelart
+                -
+                  key: handdrawn
+                  value: Hand-drawn
+                -
+                  key: voxel
+                  value: Voxel
+                -
+                  key: photorealistic
+                  value: Photorealistic
+                -
+                  key: cartoon
+                  value: Cartoon
+                -
+                  key: retro
+                  value: Retro
+                -
+                  key: minimalist
+                  value: Minimalist
+                -
+                  key: stylized
+                  value: Stylized
+                -
+                  key: anime
+                  value: Anime
+                -
+                  key: isometric
+                  value: Isometric
+                -
+                  key: text
+                  value: Text-based
+              taggable: true
+              push_tags: true
+              type: select
+              display: Style
+              max_items: 1
+              clearable: true
+          -
+            handle: game_status
+            field:
+              type: select
+              display: 'Development Status'
+              instructions: 'Current development stage of the game'
+              options:
+                -
+                  key: in_progress
+                  value: 'Work in Progress'
+                -
+                  key: alpha
+                  value: Alpha Testing
+                -
+                  key: beta
+                  value: 'Beta Testing'
+                -
+                  key: released
+                  value: Released
+                -
+                  key: discontinued
+                  value: Discontinued
+              default: in_progress
+          -
+            handle: date
+            field:
+              type: date
+              required: true
+              default: now
+              validate:
+                - required
+          -
+            handle: tags
+            field:
+              type: terms
+              taxonomies:
+                - tags
+              display: Tags
+              mode: select

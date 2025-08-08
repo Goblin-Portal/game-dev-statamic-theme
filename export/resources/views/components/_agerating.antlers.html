@@ -1,0 +1,11 @@
+<div class="text-center  cursor-default">
+    <div class="text-[0.6rem] sm:text-xs bg-base-content text-base-200 px-4 py-1 rounded-t-lg sm:py-2 font-bold">Rating</div>
+    <div
+        class="text-lg font-bold bg-base-200/50 px-4 pt-1 pb-1 sm:pb-0 border-x-2 rounded-none border-b rounded-b-lg sm:border-b-transparent sm:rounded-b-none">
+        {{ age_rating:age }}
+    </div>
+    <div class="text-xs bg-base-200/50 px-4 pb-2 border-x-2 hidden sm:block">
+        {{ age_rating:reason | flatten | join("<br>") | raw }} </div>
+    <div class="text-xs bg-base-content text-base-100 px-4 py-2 rounded-b-lg hidden sm:block">{{ age_rating:reason_text }}</div>
+</div>
+

@@ -1,0 +1,9 @@
+title: Awards
+fields:
+  -
+    handle: award_image
+    field:
+      container: assets
+      type: assets
+      display: Awards
+      instructions: 'Upload an image of the award or trophy'

@@ -1,0 +1,217 @@
+title: Award
+fields:
+  -
+    handle: award_title
+    field:
+      type: text
+      display: 'Award Title'
+      instructions: 'Name of the award or achievement'
+      width: 50
+      required: true
+  -
+    handle: award_type
+    field:
+      type: select
+      display: 'Award Type'
+      instructions: 'Category of award received'
+      width: 25
+      options:
+        -
+          key: game_of_the_year
+          value: 'Game of the Year'
+        -
+          key: best_indie_game
+          value: 'Best Indie Game'
+        -
+          key: best_mobile_game
+          value: 'Best Mobile Game'
+        -
+          key: best_vr_game
+          value: 'Best VR Game'
+        -
+          key: best_multiplayer
+          value: 'Best Multiplayer'
+        -
+          key: best_narrative
+          value: 'Best Narrative'
+        -
+          key: best_art_direction
+          value: 'Best Art Direction'
+        -
+          key: best_sound_design
+          value: 'Best Sound Design'
+        -
+          key: best_music
+          value: 'Best Music'
+        -
+          key: technical_excellence
+          value: 'Technical Excellence'
+        -
+          key: innovation_award
+          value: 'Innovation Award'
+        -
+          key: peoples_choice
+          value: "People's Choice"
+        -
+          key: critics_choice
+          value: "Critics' Choice"
+        -
+          key: breakthrough_game
+          value: 'Breakthrough Game'
+        -
+          key: accessibility_award
+          value: 'Accessibility Award'
+        -
+          key: educational_game
+          value: 'Educational Game'
+        -
+          key: serious_game
+          value: 'Serious Game'
+        -
+          key: student_showcase
+          value: 'Student Showcase'
+        -
+          key: honorable_mention
+          value: 'Honorable Mention'
+        -
+          key: finalist
+          value: 'Finalist'
+        -
+          key: nominee
+          value: 'Nominee'
+        -
+          key: featured_selection
+          value: 'Featured Selection'
+        -
+          key: other
+          value: 'Other'
+      default: other
+  -
+    handle: award_organization
+    field:
+      type: text
+      display: 'Awarding Organization'
+      instructions: 'Organization or event that gave the award'
+      width: 25
+      placeholder: 'e.g., The Game Awards, IGF, GDC'
+  -
+    handle: award_year
+    field:
+      type: date
+      display: 'Award Date'
+      instructions: 'When the award was received'
+      width: 25
+      time_enabled: false
+      earliest_date: '2000-01-01'
+  -
+    handle: award_description
+    field:
+      type: textarea
+      display: 'Award Description'
+      instructions: 'Brief description of the award or achievement'
+      width: 50
+  -
+    handle: award_level
+    field:
+      type: select
+      display: 'Award Level'
+      instructions: 'Level or ranking of the award'
+      width: 25
+      options:
+        -
+          key: winner
+          value: 'Winner'
+        -
+          key: gold
+          value: 'Gold'
+        -
+          key: silver
+          value: 'Silver'
+        -
+          key: bronze
+          value: 'Bronze'
+        -
+          key: first_place
+          value: 'First Place'
+        -
+          key: second_place
+          value: 'Second Place'
+        -
+          key: third_place
+          value: 'Third Place'
+        -
+          key: finalist
+          value: 'Finalist'
+        -
+          key: nominee
+          value: 'Nominee'
+        -
+          key: participant
+          value: 'Participant'
+        -
+          key: featured
+          value: 'Featured'
+        -
+          key: selected
+          value: 'Selected'
+      default: winner
+  -
+    handle: award_badge
+    field:
+      type: assets
+      display: 'Award Badge/Logo'
+      instructions: 'Badge, logo, or certificate image for the award'
+      container: assets
+      max_files: 1
+      restrict: true
+      width: 25
+  -
+    handle: award_url
+    field:
+      type: text
+      display: 'Award URL'
+      instructions: 'Link to award announcement or details'
+      placeholder: 'https://example.com/award'
+      width: 50
+  -
+    handle: featured_award
+    field:
+      type: toggle
+      display: 'Featured Award'
+      instructions: 'Highlight this award in prominent displays'
+      width: 25
+      default: false
+  -
+    handle: award_importance
+    field:
+      type: range
+      display: 'Award Importance'
+      instructions: 'Rate the importance/prestige of this award (1-10)'
+      width: 25
+      min: 1
+      max: 10
+      step: 1
+      default: 5
+  -
+    handle: competition_size
+    field:
+      type: text
+      display: 'Competition Size'
+      instructions: 'Number of participants/entries (if known)'
+      width: 25
+      placeholder: 'e.g., 500+ entries'
+  -
+    handle: award_criteria
+    field:
+      type: textarea
+      display: 'Award Criteria'
+      instructions: 'What the award was given for specifically'
+      width: 50
+  -
+    handle: press_coverage
+    field:
+      type: text
+      display: 'Press Coverage'
+      instructions: 'Link to press coverage about winning this award'
+      placeholder: 'https://example.com/press-release'
+      width: 50

@@ -1,0 +1,15 @@
+title: 'Show in'
+fields:
+  -
+    handle: show_in
+    field:
+      options:
+        -
+          key: game
+          value: 'Game Page'
+        -
+          key: game_studio
+          value: 'Game Studio'
+      type: select
+      display: 'Show when type is'
+      multiple: true

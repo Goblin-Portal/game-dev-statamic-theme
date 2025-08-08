@@ -1,0 +1,25 @@
+{{ if settings:site_type != "game" }}
+
+{{ partial src="sets/hero-background"
+description="{{ intro:short }}"
+show_game_logo="true"
+show_game_status="true"
+show_main_focus="true"
+show_secondary_focus="true"
+dim_background="true"
+show_game_rating="true"
+limit_height="true"
+color="base-100"}}
+{{partial src="sets/content-gallery"}}
+{{ if features }}
+{{partial src="sets/feature-side"
+title="Features"}}
+{{ /if }}
+{{partial src="sets/content-screenshot"}}
+{{partial src="sets/news-list" filter="{{ id }}" section_title="News"}}
+{{partial src="sets/team-list" section_title="Team"}}
+{{partial src="sets/testimonials-two"}}
+{{partial src="sets/game-press-link" }}
+{{ else }}
+{{ redirect to="404" }}
+{{/if}}

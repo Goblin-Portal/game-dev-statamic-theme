@@ -1,0 +1,40 @@
+title: Testimonial
+fields:
+  -
+    handle: quote
+    field:
+      type: textarea
+      display: Quote
+      instructions: 'The testimonial text'
+  -
+    handle: attribution
+    field:
+      type: text
+      display: Attribution
+      instructions: 'Who provided this quote?'
+      width: 50
+  -
+    handle: source
+    field:
+      type: text
+      display: Source
+      instructions: 'Publication or organization (if applicable)'
+      width: 50
+  -
+    handle: rating
+    field:
+      type: range
+      display: Rating
+      instructions: 'Rating given (if applicable)'
+      width: 50
+      max: 10
+      step: 0.5
+      default: 8
+  -
+    handle: url
+    field:
+      type: text
+      display: 'Review URL'
+      instructions: 'Link to full review (if applicable)'
+      placeholder: 'https://example.com/review'
+      width: 50

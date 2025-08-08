@@ -1,0 +1,38 @@
+title: Newsletter Unsubscribe
+honeypot: website_url
+fields:
+  -
+    handle: email
+    field:
+      type: text
+      display: Email Address
+      required: true
+      validate:
+        - required
+        - email
+        - max:255
+      instructions: Enter the email address you want to unsubscribe
+      placeholder: your@email.com
+  -
+    handle: reason
+    field:
+      type: select
+      display: Reason (Optional)
+      required: false
+      options:
+        too_frequent: Too many emails
+        not_relevant: Content not relevant
+        changed_email: Changed email address
+        no_longer_interested: No longer interested
+        other: Other
+      instructions: Help us improve our communications
+  -
+    handle: feedback
+    field:
+      type: textarea
+      display: Additional Feedback
+      required: false
+      validate:
+        - max:500
+      instructions: Any suggestions for improvement? (optional)
+      placeholder: Let us know how we can do better...

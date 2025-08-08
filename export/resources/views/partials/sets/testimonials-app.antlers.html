@@ -1,0 +1,115 @@
+{{partial src="section-template"
+    color="{{ color ?? 'base-200' }}"
+}}
+
+<div class="text-center mb-16">
+    {{ if title }}
+    <h2 class="text-4xl lg:text-6xl font-bold mb-6">{{ title }}</h2>
+    {{ /if }}
+    
+    {{ if subtitle }}
+    <p class="text-xl text-base-content/70 max-w-2xl mx-auto">{{ subtitle }}</p>
+    {{ /if }}
+</div>
+
+{{ if testimonials }}
+<div class="max-w-6xl mx-auto">
+    {{ if layout == 'cards' }}
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {{ testimonials }}
+        <div class="bg-base-100 rounded-2xl p-8 shadow-sm border border-base-content/10 hover:shadow-lg transition-shadow duration-300">
+            
+            <div class="mb-6">
+                <svg class="w-8 h-8 text-primary/30 mb-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L10 4.414 7.707 6.707a1 1 0 01-1.414 0z" />
+                </svg>
+                <p class="text-base-content/80 leading-relaxed italic">
+                    "{{ quote }}"
+                </p>
+            </div>
+
+            
+            {{ if show_ratings && rating }}
+            <div class="flex items-center mb-4">
+                {{ loop times="5" }}
+                <svg class="w-5 h-5 {{ if value <= rating }}text-warning{{ else }}text-base-300{{ /if }}" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                {{ /loop }}
+            </div>
+            {{ /if }}
+
+            
+            <div class="flex items-center">
+                {{ if avatar }}
+                <img src="{{ avatar }}" alt="{{ attribution }}" class="w-12 h-12 rounded-full mr-4" />
+                {{ else }}
+                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                    <span class="text-primary font-semibold text-lg">{{ attribution | initials }}</span>
+                </div>
+                {{ /if }}
+                
+                <div>
+                    <h4 class="font-semibold text-base-content">{{ attribution }}</h4>
+                    {{ if title }}
+                    <p class="text-base-content/60 text-sm">{{ title }}</p>
+                    {{ /if }}
+                    {{ if company }}
+                    <p class="text-base-content/60 text-sm">{{ company }}</p>
+                    {{ /if }}
+                </div>
+            </div>
+        </div>
+        {{ /testimonials }}
+    </div>
+    {{ else }}
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {{ testimonials }}
+        <div class="text-center lg:text-left">
+            
+            <blockquote class="text-xl lg:text-2xl text-base-content/80 leading-relaxed mb-8 italic">
+                "{{ quote }}"
+            </blockquote>
+
+            
+            {{ if show_ratings && rating }}
+            <div class="flex items-center justify-center lg:justify-start mb-6">
+                {{ loop times="5" }}
+                <svg class="w-6 h-6 {{ if value <= rating }}text-warning{{ else }}text-base-300{{ /if }}" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                {{ /loop }}
+                <span class="ml-2 text-base-content/60">{{ rating }}/5</span>
+            </div>
+            {{ /if }}
+
+            
+            <div class="flex items-center justify-center lg:justify-start">
+                {{ if avatar }}
+                <img src="{{ avatar }}" alt="{{ attribution }}" class="w-16 h-16 rounded-full mr-4" />
+                {{ else }}
+                <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                    <span class="text-primary font-bold text-xl">{{ attribution | initials }}</span>
+                </div>
+                {{ /if }}
+                
+                <div class="text-left">
+                    <h4 class="text-lg font-semibold text-base-content">{{ attribution }}</h4>
+                    {{ if title }}
+                    <p class="text-base-content/60">{{ title }}</p>
+                    {{ /if }}
+                    {{ if company }}
+                    <p class="text-base-content/60">{{ company }}</p>
+                    {{ /if }}
+                </div>
+            </div>
+        </div>
+        {{ /testimonials }}
+    </div>
+    {{ /if }}
+</div>
+{{ /if }}
+
+{{/partial}}

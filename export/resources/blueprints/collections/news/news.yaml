@@ -1,0 +1,286 @@
+title: News
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: 'Article Information'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              display: Title
+              instructions: 'Headline for the news article or patch notes'
+              validate:
+                - required
+                - 'max:255'
+                - 'regex:/^[a-zA-Z0-9\s\-\:\!\?\.,''\"]+$/'
+              width: 66
+          -
+            handle: type
+            field:
+              type: select
+              display: Type
+              instructions: 'Select the type of content'
+              options:
+                news: 'News Article'
+                patchnotes: 'Patch Notes'
+                announcement: 'Game Announcement'
+                devlog: 'Development Blog'
+                release: 'Release News'
+                event: Event/Convention
+                interview: Interview
+                review: Review/Press
+              default: news
+              width: 34
+              validate:
+                - required
+          -
+            handle: summary
+            field:
+              type: markdown
+              display: Summary
+              instructions: 'Short summary for listings, previews, and social sharing'
+              toolbar_mode: minimal
+              antlers: true
+          -
+            handle: priority
+            field:
+              type: select
+              display: Priority
+              instructions: 'How important is this news item?'
+              options:
+                -
+                  key: critical
+                  value: 'Critical (Breaking News)'
+                -
+                  key: high
+                  value: 'High (Important)'
+                -
+                  key: medium
+                  value: 'Medium (Standard)'
+                -
+                  key: low
+                  value: 'Low (Minor Update)'
+              default: medium
+              width: 50
+          -
+            handle: tags
+            field:
+              type: taggable
+              display: 'Content Tags'
+              instructions: 'Add tags for categorization and search'
+              placeholder: 'gameplay, feature, bug-fix, content...'
+              width: 50
+      -
+        display: Content
+        fields:
+          -
+            handle: content
+            field:
+              type: markdown
+              display: Content
+              instructions: 'Main content of the article with full markdown support'
+              localizable: true
+              always_show_set_button: true
+              antlers: true
+              toolbar_mode: full
+              if:
+                type: 'not_equals patchnotes'
+      -
+        display: 'Patch Information'
+        instructions: 'Fields specific to patch notes and updates'
+        fields:
+          -
+            handle: patch_version
+            field:
+              type: text
+              display: 'Patch Version'
+              instructions: 'Version number in semantic format (e.g., 1.2.5, v2.0.1)'
+              placeholder: 1.0.0
+              width: 50
+              validate:
+                - 'regex:/^v?\d+\.\d+\.\d+(-\w+)?$/'
+          -
+            handle: patch_date
+            field:
+              type: date
+              display: 'Patch Release Date'
+              instructions: 'When the patch was/will be released'
+              width: 50
+          -
+            handle: game_version_compatibility
+            field:
+              type: text
+              display: 'Game Version Compatibility'
+              instructions: 'Which game versions this patch applies to'
+              placeholder: 'All versions, 1.x only, etc.'
+              width: 34
+          -
+            handle: changelog
+            field:
+              type: markdown
+              display: Changelog
+              instructions: 'Detailed list of changes, fixes, and improvements'
+              antlers: true
+              toolbar_mode: full
+      -
+        display: 'Media & Social'
+        fields:
+          -
+            handle: featured_image
+            field:
+              type: assets
+              display: 'Featured Image'
+              instructions: 'Main image for the article (used in listings and social sharing)'
+              max_files: 1
+              container: assets
+              width: 50
+          -
+            handle: video
+            field:
+              type: video
+              display: 'Featured Video'
+              instructions: 'Optional video content (YouTube, Vimeo, etc.)'
+              width: 50
+          -
+            handle: social_media_text
+            field:
+              type: textarea
+              display: 'Social Media Text'
+              instructions: 'Custom text for social media sharing (optional)'
+              character_limit: 280
+              placeholder: 'Custom text for Twitter/social sharing...'
+          -
+            handle: author
+            field:
+              type: users
+              display: Author
+              default: current
+              max_items: 1
+              instructions: 'Who wrote this article?'
+      -
+        display: 'Related Content'
+        fields:
+          -
+            handle: related_to
+            field:
+              type: entries
+              display: 'Related Games'
+              instructions: 'Which games does this article relate to?'
+              collections:
+                - games
+              max_items: 3
+          -
+            handle: related_news
+            field:
+              type: entries
+              display: 'Related Articles'
+              instructions: 'Link to other relevant news articles'
+              collections:
+                - news
+              max_items: 3
+          -
+            handle: external_links
+            field:
+              type: grid
+              display: 'External Links'
+              instructions: 'Links to press coverage, reviews, or related content'
+              add_row: 'Add External Link'
+              fields:
+                -
+                  handle: link_title
+                  field:
+                    type: text
+                    display: Title
+                    width: 40
+                    placeholder: 'IGN Review, GameSpot Article, etc.'
+                -
+                  handle: link_url
+                  field:
+                    type: text
+                    display: URL
+                    width: 40
+                    placeholder: 'https://...'
+                    validate:
+                      - required
+                      - url
+                -
+                  handle: link_type
+                  field:
+                    type: select
+                    display: Type
+                    width: 20
+                    options:
+                      -
+                        key: review
+                        value: Review
+                      -
+                        key: interview
+                        value: Interview
+                      -
+                        key: coverage
+                        value: Coverage
+                      -
+                        key: video
+                        value: Video
+                      -
+                        key: other
+                        value: Other
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: date
+            field:
+              type: date
+              required: true
+              default: now
+              validate:
+                - required
+              display: 'Publication Date'
+              instructions: 'When this article should be published'
+          -
+            handle: featured
+            field:
+              type: toggle
+              display: Featured
+              instructions: 'Show this article prominently on the homepage'
+          -
+            handle: show-in
+            field:
+              type: select
+              display: 'Show In'
+              instructions: 'Where should this article appear?'
+              multiple: true
+              options:
+                -
+                  key: game_company
+                  value: 'Game Company Site'
+                -
+                  key: personal
+                  value: 'Personal Developer Site'
+                -
+                  key: asset_creator
+                  value: 'Asset Creator Site'
+              default:
+                - game_company
+                - personal
+          -
+            handle: estimated_read_time
+            field:
+              type: integer
+              display: 'Estimated Read Time (minutes)'
+              instructions: 'How long does it take to read this article? (auto-calculated if left blank)'
+              min: 1
+              max: 60

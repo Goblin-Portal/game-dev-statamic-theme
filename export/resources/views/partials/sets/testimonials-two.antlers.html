@@ -1,0 +1,45 @@
+{{ if game_type }}
+  {{ testimonials_data = testimonials }}
+{{ else }}
+  {{ testimonials_data = settings:selected_game:testimonials }}
+{{ /if }}
+{{ testimonials_amount = testimonials_data | length }}
+{{ partial src="section-template" background="none" color="primary"}}
+
+    {{ if testimonials_amount > 0 }}
+      <div class="mx-auto grid max-w-2xl grid-cols-1 lg:mx-0 lg:max-w-none {{if testimonials_amount > 1}}lg:grid-cols-2{{/if}}">
+        <div class="flex flex-col pb-10 sm:pb-16 lg:pb-0 lg:pr-8 xl:pr-20">
+          <figure class="mt-10 flex flex-auto flex-col justify-between">
+            <blockquote class="text-lg/8 ">
+              <p>"{{ testimonials_data:0:quote }}"</p>
+            </blockquote>
+            <figcaption class="mt-10 flex items-center gap-x-6">
+              <div class="text-base">
+                <div class="font-semibold opacity-60">{{ testimonials_data:0:attribution }}</div>
+                <div class="mt-1 opacity-40">{{ testimonials_data:0:source }}</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        {{ if testimonials_amount > 1 }}
+        <div class="flex flex-col border-t border-base pt-10 sm:pt-16 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 xl:pl-20">
+          <figure class="mt-10 flex flex-auto flex-col justify-between">
+            <blockquote class="text-lg/8">
+                <p>"{{ testimonials_data:1:quote }}"</p>
+            </blockquote>
+            <figcaption class="mt-10 flex items-center gap-x-6">
+              <div class="text-base">
+                <div class="font-semibold opacity-60">{{ testimonials_data:1:attribution }}</div>
+                <div class="mt-1 opacity-40">{{ testimonials_data:1:source }}</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        {{ /if }}
+      </div>
+    {{ else }}
+    <div class="centered-section">
+        <p class="opacity-60">No testimonials available yet.</p>
+    </div>
+    {{ /if }}
+{{ /partial}}

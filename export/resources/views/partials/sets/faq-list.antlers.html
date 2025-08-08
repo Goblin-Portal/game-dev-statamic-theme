@@ -1,0 +1,10 @@
+<div class="page-container">
+    <ul class="space-y-6">
+        {{ collection:faq }}
+            <li class="bg-base-200 rounded-lg shadow p-6">
+                <strong class="block text-lg font-semibold text-base-content/90 mb-2">{{ title }}</strong>
+                <div class="text-base-content/70">{{ content }}</div>
+            </li>
+        {{ /collection:faq }}
+    </ul>
+</div>

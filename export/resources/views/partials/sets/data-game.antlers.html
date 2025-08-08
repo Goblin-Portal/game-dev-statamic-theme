@@ -1,0 +1,100 @@
+{{ if page:id == "home" }}
+{{ if settings:site_type == "game" }}
+    {{ game = settings:selected_game }}
+{{ /if }}
+{{ if settings:site_type == "game_studio" }}
+    {{ game = collections:games | first }}
+{{ /if }}
+{{else}}
+    {{ game = page}}
+{{/if}}
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<section class="w-full {{ if title }}py-20{{ else }}pb-20{{ /if }} bg-base-200">
+    <div class="content-container ">
+        {{ if title }}
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-base-content">
+            {{ title }}
+        </h2>
+        <p class="text-gray-300 text-center mb-12 max-w-3xl mx-auto">
+            {{ description }}
+        </p>
+        {{ /if }}
+        <div class="{{ if title }}mt-16{{ /if }} bg-gradient-to-r from-base-100 to-base p-8 rounded-xl border-base-content/20 border">
+            <div class="flex flex-col md:flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-2xl sm:text-2xl mt-4 mb-8">Data for {{ game:title }}</h3>
+                    <ul class="space-y-2">
+                        {{ game:data_grid }}
+                            <li class="flex flex-col sm:flex-row justify-between {{switch between='bg-base-300|'}} p-2 rounded">
+                                <span class="font-medium opacity-70">{{ title }}</span>
+                                <span>{{ data }}</span>
+                            </li>
+                        {{ /game:data_grid }}
+                    </ul>
+                </div>
+                <div class="md:w-3/3 mb-6 md:mb-0">
+                    {{ if game:platforms:0:minimum }}
+                    <h3 class="font-bold text-2xl sm:text-2xl mt-8">System requirements for {{ game:title }}</h3>
+                    <div class="mt-8 max-w-2xl grid lg:max-w-7xl lg:grid-cols-2 gap-4 lg:gap-8">
+                        {{ game:platforms }}
+                            {{ if minimum }}
+                                <div>
+                                    <div class="flex items-center gap-2 text-primary">
+                                        <svg width="1em" height="1em">
+                                            <use xlink:href="#{{ platform_name }}"></use>
+                                        </svg>
+                                        <h4 class="text-lg font-semibold">{{ platform_name | upper }}</h4>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h5 class="font-bold">Minimum</h5>
+                                        <dl class="mt-2 space-y-1">
+                                            {{ minimum }}
+                                            <div class="flex justify-between">
+                                                <dt class="font-medium opacity-70">{{ title }}</dt>
+                                                <dd>{{ data }}</dd>
+                                            </div>
+                                            {{ /minimum }}
+                                        </dl>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h5 class="font-bold">Recommended</h5>
+                                        <dl class="mt-2 space-y-2">
+                                            {{ recommended }}
+                                            <div class="flex justify-between">
+                                                <dt class="font-medium opacity-70">{{ title }}</dt>
+                                                <dd>{{ data }}</dd>
+                                            </div>
+                                            {{ /recommended }}
+                                        </dl>
+                                    </div>
+                                </div>
+                            {{ /if }}
+                        {{ /game:platforms }}
+                    </div>
+                    {{ /if }}
+                </div>
+                <div>
+                    <div class="inline-block">
+                        <h3 class="font-bold text-2xl sm:text-2xl mt-6 mb-8">Available on</h3>
+                        <div class="flex pr-3 gap-2">
+                            {{ if game:stores }}
+                            {{ game:stores }}
+                            <div>
+                                <a href="{{ store_url }}" class="link hover:link-primary">
+                                    <svg width="2em" height="2em">
+                                        <use xlink:href="#{{ store_name }}"></use>
+                                    </svg>
+                                </a>
+                            </div>
+                            {{ /game:stores }}
+                            {{ /if }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{/if}}

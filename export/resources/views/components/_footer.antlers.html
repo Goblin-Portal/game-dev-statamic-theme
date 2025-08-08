@@ -1,0 +1,67 @@
+<div class="bg-base-200">
+
+    <footer class="footer bg-base-200 text-base-content p-10 py-20 grid-cols-2 md:grid-cols-5 mx-auto container lg:gap-8">
+        <aside class="col-span-2">
+            <a href="/" class="text-xl">{{ partial:components/logo setting="medium"}}</a>
+            <p class="mt-2">
+                {{ settings:footer }}
+            </p>
+        </aside>
+        <nav>
+            <h6 class="footer-title">Links</h6>
+            {{ nav:main }}
+            {{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+                <a class="link link-hover flex items-center" href="{{ url }}" aria-label="{{ title }}">
+                    {{ title }}
+                    {{ if is_external }}
+                        <svg width="1em" height="1em" class="ml-1">
+                            <use xlink:href="#icon-external"></use>
+                        </svg>
+                    {{ /if }}
+                </a>
+            {{ /if }}
+        {{ /nav:main }}
+        </nav>
+
+            <nav>
+                <h6 class="footer-title">Connect</h6>
+                {{ nav:connect }}
+                    <a class="link link-hover" href="{{ url }}" aria-label="{{ title }}">{{ title }}</a>
+
+                {{ /nav:connect }}
+                {{ settings:social_media limit="3" }}
+                        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ key }}">
+                           {{ platform | ucfirst }}
+                        </a>
+                    {{ /settings:social_media }}
+            </nav>
+
+        <nav>
+            <h6 class="footer-title">Terms and Policy</h6>
+            {{ nav:legal }}
+                <a class="link link-hover" href="{{ url }}" aria-label="{{ title }}">{{ title }}</a>
+            {{ /nav:legal }}
+        </nav>
+    </footer>
+    <div class="border-base-300 border-t">
+        <footer class="footer bg-base-200 text-base-content px-10 py-4 grid-flow-col mx-auto container">
+            <aside class="grid-flow-col items-center">
+                <p>&copy; {{ now format="Y" }} {{ settings:name }} - All rights reserved. The material on this site may not be reproduced, distributed, transmitted, cached or otherwise used, except with the prior written permission.</p>
+            </aside>
+            <nav class="justify-self-end">
+                <div class="grid grid-flow-col gap-4">
+                    {{ settings:social_media }}
+                        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ key }}">
+                            <svg width="1em" height="1em" class="inline">
+                                <use xlink:href="#{{ platform }}"></use>
+                            </svg>
+                        </a>
+                    {{ /settings:social_media }}
+                </div>
+            </nav>
+        </footer>
+    </div>
+
+</div>

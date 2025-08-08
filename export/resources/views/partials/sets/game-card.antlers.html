@@ -1,0 +1,125 @@
+{{ logo = logos | where_in('logo_type','large') | first }}
+{{ if not logo }}
+{{ logo = logos | where_in('logo_type','medium') | first }}
+{{ /if }}
+{{ if not logo }}
+{{ logo = logos | where_in('logo_type','small') | first }}
+{{ /if }}
+<div class="card relative rounded-lg overflow-hidden border border-base-300 bg-base-200 text-neutral-700 shadow-sm w-full bg-center bg-cover {{if size === 'small'}} py-4{{/if}}"
+    style="background-image: url('{{ background }}')">
+    <div class="absolute top-0 left-0 w-full h-full bg-base-300/80"></div>
+    {{ if size == "large"}}
+    {{ if game_status }}
+    <div class="absolute top-0 right-0 mt-3 mr-3">
+        <div class="badge">{{ game_status:label | ucfirst }}</div>
+    </div>
+    {{ /if }}
+    <div class="relative min-h-64 content-center">
+        {{ if logo }}
+        <img src="{{ logo:logo_file }}" alt="{{ title }}" class="w-full h-auto px-8 py-8" />
+        {{ /if }}
+    </div>
+    {{ /if }}
+    <div class="px-8 relative">
+        <a href="{{ url }}" class="flex flex-grow justify-between">
+            <h2 class="mb-2 text-2xl leading-none flex gap-2 items-center text-base-content relative">
+                {{ if logo }}
+                <img src="{{ logo:logo_file }}" alt="{{ title }}"
+                    class="w-8 h-8 rounded-full hidden sm:block" />
+                {{ /if }}
+                {{ title }}
+            </h2>
+            {{ if size == "small" }}
+            <span href="" class="relative btn btn-circle btn-primary"><svg width="1em" height="1em"><use xlink:href="#arrow"></use></svg></span>
+            {{ /if }}
+        </a>
+        {{ if size == "large"}}
+        <p class="mb-5 mt-2 text-base-content/70">
+            {{ intro:short }}
+        </p>
+        {{ if testimonials }}
+        <div class="my-4">
+            <div class="mt-4 text-base-content/50 italic">
+                <p>{{ testimonials:0:quote }}</p>
+            </div>
+            <div class="py-2">
+                <div class="flex items-center">
+                    <div
+                        class="circle border-base-content border h-12 w-12 rounded-full flex items-center justify-center uppercase text-primary">
+                        {{ testimonials:0:attribution | initials }}
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-sm text-base-content">{{ testimonials:0:attribution }}</h4>
+                        <div class="mt-1 flex items-center">
+                            {{ averageRating = testimonials:0:rating }}
+                            {{ averageRatingForFive = averageRating / 2 }}
+                            {{ loop times="5" }}
+                            <svg class="w-5 h-5 {{ if value <= averageRatingForFive }}text-warning{{ else }}text-muted{{ /if }}"
+                                fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            {{ /loop }}
+                        </div>
+                        <p class="sr-only">{{ testimonials:0:rating }} out of 5 stars</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{ /if }}
+        <div class="grid gap-2 mb-5">
+            
+            <div>
+                {{ if focus:main == "download" || focus:main == "wishlist" }}
+                {{ store = stores | first }}
+                <a href="{{ store:store_url }}" class="btn btn-primary btn-lg w-full">
+                    <svg width="1em" height="1em">
+                        <use xlink:href="#{{ store:store_name }}"></use>
+                    </svg>
+                    <span>
+                    {{ if focus:main == "download" }}
+                    Get the game at
+                    {{ elseif focus:main == "wishlist" }}
+                    Add to your wishlist at
+                    {{ /if }}
+                    <span class="capitalize">{{ store:store_name }}</span>
+                    </span>
+                </a>
+                {{ /if }}
+                <a href="{{ url }}" class="btn btn-neutral border-neutral-50 btn-lg w-full mt-4">
+                    <span class="capitalize">View more »</span>
+                </a>
+                {{ if focus:main == "download" || focus:main == "wishlist" }}
+                <div class="flex items-center justify-center mt-5">
+                    <div class="flex border-r border-base-200/50 pr-3 gap-2">
+                        {{ if stores }}
+                        {{ stores }}
+                        <div>
+                            <a href="{{ store:store_url }}" class="hover:text-primary">
+                                <svg width="1em" height="1em">
+                                    <use xlink:href="#{{ store_name }}"></use>
+                                </svg>
+                            </a>
+                        </div>
+                        {{ /stores }}
+                        {{ /if }}
+                    </div>
+                    <div class="flex {{ if stores }}border-l{{ /if }} pl-4 gap-2">
+                        {{ if platforms }}
+                        {{ platforms }}
+                        <div>
+                            <svg width="1em" height="1em">
+                                <use xlink:href="#{{ platform_name }}"></use>
+                            </svg>
+                        </div>
+                        {{ /platforms }}
+                        {{ /if }}
+                    </div>
+                </div>
+                 {{ /if }}
+            </div>
+           
+        </div>
+        {{ /if}}
+    </div>
+</div>

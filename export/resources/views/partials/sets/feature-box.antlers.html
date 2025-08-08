@@ -1,0 +1,32 @@
+{{partial src="section-template"
+    background="none"
+}}
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center ">
+        {{ title }}
+      </h2>
+      <p class="text-center mb-12 max-w-3xl mx-auto">
+        {{ description }}
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {{ game:features }}
+          <div
+            class="bg-base/50 p-6 rounded-lg border border-base-content/50 hover:border-primary transition duration-300"
+          >
+            <div class="mb-4 flex justify-center">
+              {{ if icon }}
+                <svg width="6em" height="6em">
+                  <use xlink:href="#icon-{{ icon }}"></use>
+                </svg>
+              {{ /if }}
+              {{ if feature_image }}
+                <img src="{{ glide src="{{ feature_image }}" width="450" fit="crop_focal" }}" alt="{{ title }}" class="mb-4" />
+              {{ /if }}
+            </div>
+            <h3 class="text-xl font-bold mb-2 ">
+              {{ feature_title }}
+            </h3>
+            <p class="">{{ feature_description }}</p>
+          </div>
+        {{ /game:features }}
+      </div>
+{{ /partial}}

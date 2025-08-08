@@ -1,0 +1,180 @@
+title: FAQ
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: 'Question & Answer'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Question
+              required: true
+              antlers: true
+              validate:
+                - required
+              instructions: 'Enter the frequently asked question'
+          -
+            handle: content
+            field:
+              type: markdown
+              display: Answer
+              localizable: true
+              antlers: true
+              instructions: 'Provide a detailed answer with markdown formatting'
+              toolbar_mode: full
+      -
+        display: 'Categorization'
+        fields:
+          -
+            handle: category
+            field:
+              type: select
+              display: Category
+              instructions: 'Choose the most relevant category for this FAQ'
+              options:
+                -
+                  key: gameplay
+                  value: 'Gameplay & Features'
+                -
+                  key: technical
+                  value: 'Technical Support'
+                -
+                  key: purchasing
+                  value: 'Purchasing & Pricing'
+                -
+                  key: account
+                  value: 'Account & Profile'
+                -
+                  key: installation
+                  value: 'Installation & Setup'
+                -
+                  key: system_requirements
+                  value: 'System Requirements'
+                -
+                  key: multiplayer
+                  value: 'Multiplayer & Online'
+                -
+                  key: content_updates
+                  value: 'Updates & DLC'
+                -
+                  key: community
+                  value: 'Community & Social'
+                -
+                  key: general
+                  value: 'General Information'
+              default: general
+              required: true
+          -
+            handle: tags
+            field:
+              type: taggable
+              display: 'Search Tags'
+              instructions: 'Add tags to help users find this FAQ'
+              placeholder: 'Add search tags...'
+          -
+            handle: difficulty_level
+            field:
+              type: select
+              display: 'Difficulty Level'
+              instructions: 'How technical is this answer?'
+              options:
+                -
+                  key: beginner
+                  value: Beginner
+                -
+                  key: intermediate
+                  value: Intermediate
+                -
+                  key: advanced
+                  value: Advanced
+              default: beginner
+          -
+            handle: priority
+            field:
+              type: select
+              display: Priority
+              instructions: 'How frequently is this question asked?'
+              options:
+                -
+                  key: high
+                  value: 'High (Very Common)'
+                -
+                  key: medium
+                  value: 'Medium (Common)'
+                -
+                  key: low
+                  value: 'Low (Occasional)'
+              default: medium
+      -
+        display: 'Related Content'
+        fields:
+          -
+            handle: related_faqs
+            field:
+              type: entries
+              display: 'Related FAQs'
+              instructions: 'Link to other FAQs that might be helpful'
+              collections:
+                - faq
+              max_items: 5
+          -
+            handle: related_games
+            field:
+              type: entries
+              display: 'Related Games'
+              instructions: 'If this FAQ is specific to certain games'
+              collections:
+                - games
+              max_items: 3
+          -
+            handle: author
+            field:
+              type: users
+              display: Author
+              default: current
+              localizable: true
+              max_items: 1
+              instructions: 'Who created or last updated this FAQ?'
+
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: featured
+            field:
+              type: toggle
+              display: Featured
+              instructions: 'Show this FAQ prominently'
+              default: false
+          -
+            handle: show-in
+            field:
+              type: select
+              display: 'Show In'
+              instructions: 'Where should this FAQ appear?'
+              multiple: true
+              options:
+                -
+                  key: game_company
+                  value: 'Game Company Site'
+                -
+                  key: personal
+                  value: 'Personal Developer Site'
+                -
+                  key: asset_creator
+                  value: 'Asset Creator Site'
+              default:
+                - game_company
+                - personal
+                - asset_creator

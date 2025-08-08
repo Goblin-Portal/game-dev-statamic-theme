@@ -1,0 +1,26 @@
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+{{ if show_header}}
+<div class="container mx-auto pt-24 pb-12 px-12">
+    <div class="mx-auto max-w-2xl lg:mx-0">
+        <h1 class="text-3xl md:text-4xl font-bold text-base-content">
+            {{ title }}
+        </h1>
+        {{ if description }}
+        <p class="text-lg text-base-content/80 mt-5 ">
+            {{ description }}
+        </p>
+        {{ /if }}
+    </div>
+    {{ content }}
+</div>
+{{ /if }}
+
+
+{{ bard_field }}
+{{ partial src="sets/{type}" }}
+{{ /bard_field }}
+{{ else }}
+{{ redirect to="404" }}
+{{/if}}

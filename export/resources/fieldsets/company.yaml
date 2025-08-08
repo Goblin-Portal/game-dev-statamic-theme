@@ -1,0 +1,46 @@
+title: Company
+fields:
+  -
+    handle: company_name
+    field:
+      type: text
+      display: 'Company Name'
+      instructions: 'Enter the name of the company (required)'
+      width: 50
+      validate: required
+  -
+    handle: company_role
+    field:
+      type: select
+      display: 'Company Role'
+      instructions: 'Select the role of the company (required)'
+      validate: required
+      options:
+        developer: Developer
+        distributor: Distributor
+        publisher: Publisher
+        other: Other
+      width: 50
+  -
+    handle: company_url
+    field:
+      type: text
+      display: 'Company URL'
+      instructions: "Enter the company's website URL (must be a valid URL starting with https://)"
+      validate: url
+      placeholder: 'https://company.com'
+  -
+    handle: additional_details
+    field:
+      type: textarea
+      display: 'Additional Details'
+      instructions: 'Provide any additional details about the company'
+      antlers: true
+  -
+    handle: company_logo
+    field:
+      type: assets
+      display: 'Company Logo'
+      instructions: "Upload the company's logo"
+      max_files: 1
+      restrict: true

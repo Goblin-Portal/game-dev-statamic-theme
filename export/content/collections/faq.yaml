@@ -1,0 +1,19 @@
+title: FAQ
+template: templates/faq
+layout: layouts/layout
+revisions: true
+route: '/faq/{slug}'
+date: true
+sort_dir: desc
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: 'Desktop View'
+    url: '{permalink}'
+    refresh: true
+  -
+    label: 'Mobile Preview'
+    url: '{permalink}?preview=mobile'
+    refresh: true

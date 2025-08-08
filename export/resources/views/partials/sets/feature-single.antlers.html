@@ -1,0 +1,46 @@
+
+{{ if settings:site_type == "game" }}
+  {{ selected_feature = settings:selected_game:features[feature_number] }}
+{{ /if }}
+
+<section>
+    <div class="{{if image_location == "left"}}bg-secondary text-secondary-content{{/if}}">
+        <div class="page-container grid grid-cols-1 md:grid-cols-2">
+            {{ if image_location == "left" }}
+                {{ if selected_feature:feature_image }}
+                {{ asset url="{{ selected_feature:feature_image }}"}}
+                <div class="px-6 pt-24 sm:px-6 sm:py-32">
+                    <img src="{{ url }}" class="" alt="{{ alt }}" />
+                </div>
+                {{ /asset }}
+                {{ /else }}
+                <div class="w-full h-full flex items-center justify-center">
+                    <svg class="hidden md:block" aria-hidden="true">
+                        <use xlink:href="#star"></use>
+                    </svg>
+                </div>
+                {{ /if }}
+            {{ /if }}
+            <div class=" py-24 sm:py-32">
+                <h2 class="text-pretty text-2xl font-semibold tracking-tight sm:text-6xl">{{
+                    selected_feature:feature_title }}</h2>
+                <p class="mt-6 max-w-xl text-lg/8">{{ selected_feature:feature_description_long }}</p>
+            </div>
+            {{ if image_location == "right" }}
+                {{ if selected_feature:feature_image }}
+                {{ asset url="{{ selected_feature:feature_image }}"}}
+                <div class="px-6 pt-24 sm:px-6 sm:py-32">
+                    <img src="{{ url }}" class="" alt="{{ alt }}" />
+                </div>
+                {{ /asset }}
+                {{ /else }}
+                <div class="w-full h-full flex items-center justify-center">
+                    <svg class="hidden md:block" aria-hidden="true">
+                        <use xlink:href="#star"></use>
+                    </svg>
+                </div>
+                {{ /if }}
+            {{ /if }}
+        </div>
+    </div>
+</section>

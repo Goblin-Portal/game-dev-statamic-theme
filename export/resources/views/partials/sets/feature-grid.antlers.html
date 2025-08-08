@@ -1,0 +1,59 @@
+{{partial src="section-template"
+    color="{{ color ?? 'base-200' }}"
+}}
+
+<div class="text-center mb-16">
+    {{ if title }}
+    <h2 class="text-4xl lg:text-6xl font-bold mb-6">{{ title }}</h2>
+    {{ /if }}
+    
+    {{ if subtitle }}
+    <p class="text-xl text-base-content/70 max-w-2xl mx-auto">{{ subtitle }}</p>
+    {{ /if }}
+</div>
+
+{{ if features }}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" id="features">
+    {{ features }}
+    <div class="group">
+        <div class="bg-base-100 rounded-2xl p-8 shadow-sm border border-base-content/10 hover:shadow-lg transition-shadow duration-300 h-full">
+            
+            {{ if feature_image }}
+            <div class="mb-6">
+                <div class="w-full h-52 border text-primary">
+
+ {{ asset url="{{ feature_image }}" }}
+        {{ if extension == "gif" }}
+        <img src="{{ url }}" alt="{{ alt }}" class="mb-4 rounded w-full" />
+        {{ else }}
+          <img src="{{ glide src="{{ url }}" width="400" fit="crop_focal" }}" alt="{{ title }}"
+                    class="w-full h-full object-cover rounded-lg" />
+        {{ /if }}
+        {{ /asset }}
+
+                </div>
+            </div>
+            {{ /if }}
+
+            
+            <h3 class="text-xl font-semibold mb-4 group-hover:text-primary transition-colors">
+                {{ feature_title }}
+            </h3>
+
+            
+            {{ if feature_description_long }}
+            <p class="text-base-content/70 leading-relaxed">
+                {{ feature_description_long | strip_tags }}
+            </p>
+            {{ elseif feature_description }}
+            <p class="text-base-content/70 leading-relaxed">
+                {{ feature_description | strip_tags }}
+            </p>
+            {{ /if }}
+        </div>
+    </div>
+    {{ /features }}
+</div>
+{{ /if }}
+
+{{/partial}}

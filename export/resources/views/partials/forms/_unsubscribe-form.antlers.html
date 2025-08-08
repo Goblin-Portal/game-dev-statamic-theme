@@ -1,0 +1,194 @@
+{{#
+Newsletter Unsubscribe Form
+Allows users to unsubscribe from newsletters with feedback collection
+#}}
+
+{{ form:unsubscribe }}
+{{ if success }}
+<div class="alert alert-success mb-6" role="alert">
+    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <div>
+        <h3 class="font-semibold">Successfully unsubscribed</h3>
+        <p class="text-sm">You have been removed from our newsletter. We're sorry to see you go!</p>
+        <p class="text-sm mt-2">If you change your mind, you can always subscribe again.</p>
+    </div>
+</div>
+{{ else }}
+{{ if errors }}
+<div class="alert alert-error mb-6" role="alert">
+    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>
+    <div>
+        <h3 class="font-semibold">Please fix the following errors:</h3>
+        <ul class="text-sm list-disc list-inside">
+            {{ errors }}
+            <li>{{ value }}</li>
+            {{ /errors }}
+        </ul>
+    </div>
+</div>
+{{ /if }}
+
+<div class="form-container bg-base-100 rounded-lg p-6 shadow-sm border border-base-300 max-w-md mx-auto">
+    <div class="text-center mb-6">
+        <svg class="w-12 h-12 mx-auto text-warning mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <h3 class="text-lg font-semibold">Unsubscribe from Newsletter</h3>
+        <p class="text-sm text-base-content/70 mt-2">We're sorry to see you go. Your feedback helps us improve.</p>
+    </div>
+
+    {{ sections }}
+    {{ fields }}
+    {{ if type == "text" }}
+    <div class="form-group mb-4">
+        <label for="{{ handle }}" class="label">
+            <span class="label-text font-medium">{{ display }}{{ if validate | contains('required') }} *{{ /if }}</span>
+        </label>
+        <input type="{{ input_type ?: 'text' }}" name="{{ handle }}" id="{{ handle }}" value="{{ old:handle }}"
+            class="input input-bordered w-full{{ if errors[handle] }} input-error{{ /if }}"
+            placeholder="{{ placeholder }}" {{ if validate | contains('required') }}required{{ /if }} {{ if
+            input_type=='email' }}autocomplete="email" {{ /if }}>
+        {{ if instructions }}
+        <div class="label">
+            <span class="label-text-alt text-muted>{{ instructions }}</span>
+                                </div>
+                            {{ /if }}
+                        </div>
+                    {{ /if }}
+
+                    {{ if type == " select" }} <div class="form-group mb-4">
+                <label for="{{ handle }}" class="label">
+                    <span class="label-text font-medium">{{ display }}</span>
+                </label>
+                <select name="{{ handle }}" id="{{ handle }}"
+                    class="select select-bordered w-full{{ if errors[handle] }} select-error{{ /if }}">
+                    <option value="">Choose a reason...</option>
+                    {{ options }}
+                    <option value="{{ key }}" {{ if key==old:handle }} selected{{ /if }}>{{ value }}</option>
+                    {{ /options }}
+                </select>
+                {{ if instructions }}
+                <div class="label">
+                    <span class="label-text-alt text-muted">{{ instructions }}</span>
+                </div>
+                {{ /if }}
+        </div>
+        {{ /if }}
+
+        {{ if type == "textarea" }}
+        <div class="form-group mb-4">
+            <label for="{{ handle }}" class="label">
+                <span class="label-text font-medium">{{ display }}</span>
+            </label>
+            <textarea name="{{ handle }}" id="{{ handle }}" rows="{{ rows ?: 3 }}"
+                class="textarea textarea-bordered w-full{{ if errors[handle] }} textarea-error{{ /if }}"
+                placeholder="{{ placeholder }}">{{ old:handle }}</textarea>
+            {{ if instructions }}
+            <div class="label">
+                <span class="label-text-alt text-muted">{{ instructions }}</span>
+            </div>
+            {{ /if }}
+        </div>
+        {{ /if }}
+
+        {{ if type == "checkboxes" }}
+        <div class="form-group mb-6">
+            <fieldset>
+                <legend class="label">
+                    <span class="label-text font-medium">{{ display }}{{ if validate | contains('required') }} *{{ /if
+                        }}</span>
+                </legend>
+
+                <div class="space-y-3 mt-2">
+                    {{ options }}
+                    <label
+                        class="cursor-pointer flex items-start gap-3 p-3 rounded border border-warning/20 bg-warning/5 hover:bg-warning/10">
+                        <input type="checkbox" name="{{ handle }}[]" value="{{ key }}"
+                            class="checkbox checkbox-warning mt-1" {{ if validate | contains('required') }}required{{
+                            /if }} {{ if old:handle | contains(key) }}checked{{ /if }}>
+                        <div class="text-sm">
+                            <span class="font-medium">{{ value }}</span>
+                        </div>
+                    </label>
+                    {{ /options }}
+                </div>
+
+                {{ if instructions }}
+                <div class="label mt-2">
+                    <span class="label-text-alt text-muted">{{ instructions }}</span>
+                </div>
+                {{ /if }}
+            </fieldset>
+        </div>
+        {{ /if }}
+        {{ /fields }}
+        {{ /sections }}
+
+        <div class="form-actions space-y-3">
+            <button type="submit" class="btn btn-warning w-full" id="unsubscribe-submit" disabled>
+                <svg class="icon-xs" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+                Unsubscribe from Newsletter
+            </button>
+
+            <div class="text-center">
+                <a href="/" class="btn btn-ghost btn-sm">
+                    <svg class="icon-xs" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Cancel and go back
+                </a>
+            </div>
+        </div>
+    </div>
+    {{ /if }}
+    {{ /form:unsubscribe }}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form[action*="unsubscribe"]');
+            const submitBtn = document.getElementById('unsubscribe-submit');
+
+            if (form && submitBtn) {
+                const requiredCheckboxes = form.querySelectorAll('input[type="checkbox"][required]');
+
+                function updateSubmitButton() {
+                    const allChecked = Array.from(requiredCheckboxes).every(checkbox => checkbox.checked);
+                    submitBtn.disabled = !allChecked;
+                    submitBtn.classList.toggle('btn-disabled', !allChecked);
+                }
+
+                // Initial check
+                updateSubmitButton();
+
+                // Add event listeners
+                requiredCheckboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', updateSubmitButton);
+                });
+
+                // Enhanced form submission with loading state
+                form.addEventListener('submit', function (e) {
+                    const confirmAction = confirm('Are you sure you want to unsubscribe from all newsletters?');
+                    if (!confirmAction) {
+                        e.preventDefault();
+                        return;
+                    }
+
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `
+                <span class="loading loading-spinner loading-sm mr-2"></span>
+                Processing...
+            `;
+                });
+            }
+        });
+    </script>

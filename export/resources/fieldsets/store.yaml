@@ -1,0 +1,148 @@
+title: Store
+fields:
+  -
+    handle: store_name
+    field:
+      type: select
+      display: Store
+      instructions: 'Select the digital storefront (required)'
+      width: 50
+      validate: required
+      options:
+        -
+          key: steam
+          value: Steam
+        -
+          key: epic
+          value: 'Epic Games Store'
+        -
+          key: gog
+          value: GOG
+        -
+          key: playstation
+          value: 'PlayStation Store'
+        -
+          key: xbox
+          value: 'Xbox Store'
+        -
+          key: nintendo
+          value: 'Nintendo eShop'
+        -
+          key: app_store
+          value: 'App Store'
+        -
+          key: google_play
+          value: 'Google Play'
+        -
+          key: itch
+          value: Itch.io
+        - 
+          key: statamic
+          value: Statamic
+        -
+          key: github
+          value: GitHub
+  -
+    handle: store_url
+    field:
+      type: text
+      display: 'Store URL'
+      instructions: 'Link to the game page on this store (required). Must be a valid URL starting with https://'
+      placeholder: 'https://store.example.com/your-game'
+      validate:
+        - required
+  -
+    handle: price
+    field:
+      type: float
+      display: Price
+      instructions: 'Game price in the selected currency. Use 0 for free games. Leave empty if price not applicable.'
+      width: 75
+      listable: true
+      min: 0
+      max: 999.99
+      validate:
+        - 'min:0'
+  -
+    handle: currency
+    field:
+      type: select
+      display: Currency
+      instructions: 'Select the pricing currency (optional if no price specified)'
+      width: 25
+      default_currency: USD
+      currencies:
+        - USD
+        - EUR
+        - GBP
+        - JPY
+        - AUD
+        - CAD
+        - SEK
+        - NZD
+        - CHF
+        - CNY
+        - INR
+        - BRL
+      options:
+        -
+          key: EUR
+          value: EUR
+        -
+          key: USD
+          value: USD
+        -
+          key: SEK
+          value: SEK
+        -
+          key: DKK
+          value: DKK
+  -
+    handle: discount
+    field:
+      type: toggle
+      display: 'Currently Discounted'
+      instructions: 'Is the game currently on sale?'
+  -
+    handle: discount_info
+    field:
+      type: group
+      display: 'Discount Information'
+      instructions: 'Details about the current discount'
+      if:
+        discount: 'equals true'
+      fields:
+        -
+          handle: discount_percent
+          field:
+            type: integer
+            display: 'Discount Percentage'
+            instructions: 'Percentage off regular price (1-99%)'
+            width: 50
+            min: 1
+            max: 99
+            validate:
+              - sometimes
+              - required
+              - 'min:1'
+              - 'max:99'
+        -
+          handle: discount_end
+          field:
+            type: date
+            display: 'Discount End Date'
+            instructions: 'When the sale ends (must be a future date)'
+            width: 50
+            validate:
+              - sometimes
+              - required
+              - 'after:today'
+        -
+          handle: discount_reason
+          field:
+            type: text
+            display: 'Discount Reason'
+            instructions: 'Optional reason or campaign name for the discount (e.g., "Alpha Testing", "Launch Week", "Holiday Sale")'
+            placeholder: 'e.g., Alpha Testing'
+            validate:
+              - sometimes

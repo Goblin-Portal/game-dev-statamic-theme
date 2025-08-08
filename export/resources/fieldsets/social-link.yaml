@@ -1,0 +1,39 @@
+title: "Social Link"
+fields:
+  - handle: platform
+    field:
+      options:
+        - key: bluesky
+          value: Bluesky
+        - key: facebook
+          value: Facebook
+        - key: github
+          value: GitHub
+        - key: instagram
+          value: Instagram
+        - key: linkedin
+          value: LinkedIn
+        - key: mastodon
+          value: Mastodon
+        - key: reddit
+          value: Reddit
+        - key: tiktok
+          value: TikTok
+        - key: threads
+          value: Threads
+        - key: discord
+          value: Discord
+        - key: youtube
+          value: YouTube
+        - key: website
+          value: Website
+        - key: other
+          value: Other
+      type: select
+      display: 'Platform'
+      width: 50
+  - handle: url
+    field:
+      type: text
+      display: 'URL'
+      width: 50

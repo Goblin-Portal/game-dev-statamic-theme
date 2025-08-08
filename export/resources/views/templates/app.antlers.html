@@ -1,0 +1,39 @@
+{{partial src="sets/hero-app"
+    color="base-100"
+}}
+
+{{ if features }}
+{{partial src="sets/feature-grid"
+    title="Why Choose {{ title }}?"
+    subtitle="Everything you need to {{ tagline | lower }}"
+}}
+{{ /if }}
+
+{{partial src="sets/media-slideshow"
+    title="See {{ title }} in Action"
+    subtitle="-"
+}}
+
+{{ if testimonials }}
+{{partial src="sets/testimonials-app"
+    title="What we hope you’ll say…"
+    subtitle="-"
+    layout="cards"
+    show_ratings="true"
+   
+}}
+{{ /if }}
+
+{{partial src="sets/faq-app"
+    title="Frequently Asked Questions"
+    subtitle="Everything you need to know about {{ title }}"
+     support_url="/connect"
+}}
+
+{{ partial src="sets/cta-final"
+    title="-"
+    subtitle="-"
+    button_text="G-"
+    secondary_text="View Documentation"
+    color="primary"
+}}

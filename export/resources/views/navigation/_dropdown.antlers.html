@@ -1,0 +1,168 @@
+<div x-ref="navigationDropdown" x-show="navigationMenuOpen" x-transition:enter="transition ease-out duration-100"
+    x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"
+    x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100"
+    x-transition:leave-end="opacity-0 scale-90" @mouseover="navigationMenuClearCloseTimeout()"
+    @mouseleave="navigationMenuLeave()"
+    class="absolute z-50 top-0 pt-3 duration-200 ease-out -translate-x-1/2 translate-y-11" x-cloak>
+    <div
+        class="flex justify-center w-auto h-auto overflow-hidden bg-base-300 border rounded-md shadow-sm border-base-200">
+        {{ nav:main }}
+
+        {{ if children }}
+        <div x-show="navigationMenu == {{ index }}"
+            class="flex items-stretch justify-center w-full max-w-2xl p-6 gap-x-3 bg-base-100">
+            <div class="w-72">
+                <!-- Parent Nav item -->
+
+                <a href="{{ url }}" class="block px-3.5 py-3 text-sm rounded hover:bg-base-200">
+                    <div class="flex gap-3 items-center">
+                        {{ if image }}
+                        <img src="{{ image }}" alt="{{ title }}" class="w-5 h-5 object-contain" />
+                        {{ elseif icon }}
+                        <span class="text-2xl">
+                            <svg width="1em" height="1em">
+                                <use xlink:href="#{{ icon }}"></use>
+                            </svg>
+                        </span>
+                        {{ /if }}
+                        <div>
+                            <span class="block mb-1 font-medium">{{ title }}</span>
+                            {{ if description }}
+                            <span class="block font-light leading-5 opacity-50">{{ intro:short}}</span>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </a>
+                <span class="my-2 h-[1px] bg-base-200 block w-full"></span>
+                <!-- /Parent Nav item -->
+
+                <!-- Child Nav items -->
+                {{ children limit="6" }}
+                {{ show_in_raw = show_in | raw }}
+                {{ site_type_raw = settings:site_type | raw }}
+                {{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+                <a class="block px-3.5 py-3 text-sm rounded hover:bg-base-200" href="{{ url }}" {{ if is_current
+                    }}aria-current="page" {{ /if }}>
+                    <div class="flex gap-3 items-center">
+                        {{ if image }}
+                        <img class="w-8 h-8 rounded-full object-contain" src="{{ image }}" alt="{{ title }}">
+                        {{ elseif icon }}
+                        <span class="text-2xl">
+                            <svg width="1em" height="1em">
+                                <use xlink:href="#{{ icon }}"></use>
+                            </svg>
+                        </span>
+                        {{ /if }}
+                        <div>
+                            <span class="block mb-1 font-medium">{{ title }}</span>
+                            {{ if nav_description }}
+                            <span class="block font-light leading-5 opacity-50">{{ nav_description }}</span>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </a>
+                {{/if}}
+                {{ /children }}
+                <!-- /Child Nav items -->
+            </div>
+        </div>
+        {{ elseif title == "Games" }}
+        <div x-show="navigationMenu == {{ index }}"
+            class="flex items-stretch justify-center w-full max-w-2xl p-6 gap-x-3 bg-base-100">
+            <div class="w-72">
+                <!-- Parent Nav item -->
+
+                <a href="{{ url }}" class="block px-3.5 py-3 text-sm rounded hover:bg-base-200">
+                    <div class="flex gap-3 items-center">
+                        {{ if image }}
+                        <img src="{{ image }}" alt="{{ title }}" class="w-5 h-5 object-contain" />
+                        {{ elseif icon }}
+                        <span class="text-2xl">
+                            <svg width="1em" height="1em">
+                                <use xlink:href="#{{ icon }}"></use>
+                            </svg>
+                        </span>
+                        {{ /if }}
+                        <div>
+                            <span class="block mb-1 font-medium">{{ title }}</span>
+                            <span class="block font-light leading-5 opacity-50">View all {{ title }}</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="my-2 h-[1px] bg-base-200 block w-full"></span>
+                <!-- /Parent Nav item -->
+
+                <!-- Games from collection -->
+                {{collection:games sort="date:desc" as="released_games" }}
+                {{ released_games where="game_type:game" limit="{{ limit > 0 ? limit : 3 }}" }}
+                <a class="block px-3.5 py-3 text-sm rounded hover:bg-base-200" href="{{ url }}">
+                    <div class="flex gap-3 items-center">
+                        {{ if highlight_image }}
+                        <img class="w-8 h-8 rounded-full object-contain" src="{{ highlight_image }}" alt="{{ title }}">
+                        {{ /if }}
+                        <div>
+                            <span class="block mb-1 font-medium">{{ title }}</span>
+                            {{ if game_genre }}
+                            <span class="block font-light leading-5 opacity-50">{{ game_genre | ucfirst}}</span>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </a>
+                {{ /released_games }}
+                {{ /collection:games }}
+                <!-- /Games from collection -->
+            </div>
+        </div>
+        {{ elseif title == "Game Assets" }}
+        <div x-show="navigationMenu == {{ index }}"
+            class="flex items-stretch justify-center w-full max-w-2xl p-6 gap-x-3 bg-base-100">
+            <div class="w-72">
+                <!-- Parent Nav item -->
+
+                <a href="{{ url }}" class="block px-3.5 py-3 text-sm rounded hover:bg-base-200">
+                    <div class="flex gap-3 items-center">
+                        {{ if image }}
+                        <img src="{{ image }}" alt="{{ title }}" class="w-5 h-5 object-contain" />
+                        {{ elseif icon }}
+                        <span class="text-2xl">
+                            <svg width="1em" height="1em">
+                                <use xlink:href="#{{ icon }}"></use>
+                            </svg>
+                        </span>
+                        {{ /if }}
+                        <div>
+                            <span class="block mb-1 font-medium">{{ title }}</span>
+
+                            <span class="block font-light leading-5 opacity-50">View all {{ title }}</span>
+
+                        </div>
+                    </div>
+                </a>
+                <span class="my-2 h-[1px] bg-base-200 block w-full"></span>
+                <!-- /Parent Nav item -->
+
+                <!-- Game Assets from collection -->
+                {{collection:games sort="date:desc" as="game_assets" }}
+                {{ game_assets where="game_type:game_asset" limit="3" }}
+                <a class="block px-3.5 py-3 text-sm rounded hover:bg-base-200" href="{{ url }}">
+                    <div class="flex gap-3 items-center">
+                        {{ if highlight_image }}
+                        <img class="w-8 h-8 rounded-full object-contain" src="{{ highlight_image }}" alt="{{ title }}">
+                        {{ /if }}
+                        <div>
+                            <span class="block mb-1 font-medium">{{ title }}</span>
+                            {{ if game_genre }}
+                            <span class="block font-light leading-5 opacity-50">{{ game_genre | ucfirst}}</span>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </a>
+                {{ /game_assets }}
+                {{ /collection:games }}
+                <!-- /Game Assets from collection -->
+            </div>
+        </div>
+        {{ /if }}
+        {{ /nav:main }}
+    </div>
+</div>

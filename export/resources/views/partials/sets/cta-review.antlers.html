@@ -1,0 +1,110 @@
+
+{{ if settings:site_type == "game" }}
+  {{ game = settings:selected_game }}
+{{ /if }}
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<section class="w-full bg-primary py-24">
+
+    <div class="content-container  z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 text-primary-content">
+
+                {{ title }}
+            </h2>
+            <p class="text-xl text-primary-content/60 mb-10">
+                {{ description }}
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                {{ if game:stores | length > 0 }}
+                    {{ firstStore = game:stores | first }}
+
+                {{ /if }}
+                {{ if game:focus:main == "download" || game:focus:main == "wishlist" }}
+                <div>
+                    <a href="{{ firstStore:store_url }}" class="btn btn-base btn-xl">
+                        <svg width="1em" height="1em">
+                            <use xlink:href="#{{ firstStore:store_name }}"></use>
+                        </svg>
+                        {{ if game:focus:main == "download" }}
+                        Get the game at
+                        {{ elseif game:focus:main == "wishlist" }}
+                        Add to your wishlist at
+                        {{ /if }}
+                        <span class="capitalize">{{ firstStore:store_name }}</span>
+                    </a>
+                    <div class="flex items-center justify-center mt-5 text-primary-content">
+                        <div class="flex border-r border-base-200/50 pr-3 gap-2">
+                            {{ if game:stores }}
+                            {{ game:stores }}
+                                <div>
+                                    <a href="{{ url }}" class="hover:text-primary">
+                                        <svg width="1em" height="1em">
+                                            <use xlink:href="#{{ store_name }}"></use>
+                                        </svg>
+                                    </a>
+                                </div>
+                            {{ /game:stores }}
+                            {{ /if }}
+                        </div>
+                        <div class="flex {{ if game:stores }}border-l{{ /if }} pl-4 gap-2">
+                            {{ if game:platforms }}
+                            {{ game:platforms }}
+                            <div>
+                                <svg width="1em" height="1em">
+                                    <use xlink:href="#{{ platform_name }}"></use>
+                                </svg>
+                            </div>
+                            {{ /game:platforms }}
+                            {{ /if }}
+                        </div>
+                    </div>
+                </div>
+                {{ /if }}
+                {{ if game:focus:secondary == "youtube" }}
+                {{ videos = game:media | where('type','video')  }}
+                {{ firstYoutube = videos | first }}
+                <a href="{{ firstYoutube:video_field | raw }}" class="btn-cta-xl">
+                    <svg width="1em" height="1em">
+                        <use xlink:href="#youtube"></use>
+                    </svg>
+                    Play {{ firstYoutube:type_of_video:label }}
+                </a>
+                {{ elseif game:focus:secondary == "social" }}
+                {{ firstSocialMediaKey = game:socialMedia | firstKey }}
+                {{ firstSocialMediaUrl = game:socialMedia:firstSocialMediaKey }}
+                <a href="{{ firstSocialMediaUrl }}" class="btn-cta-xl">
+                    <svg width="1em" height="1em">
+                        <use xlink:href="#icon-{{ firstSocialMediaKey }}"></use>
+                    </svg>
+                    Follow us at <span class="capitalize">{{ firstSocialMediaKey }}</span>
+                </a>
+                {{ /if }}
+            </div>
+
+            <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-8">
+                {{ if game:testimonials }}
+                <div class="flex items-center">
+
+                    <div class="flex">
+                        {{ totalRating = game:testimonials | sum('rating') }}
+                        {{ ratingCount = game:testimonials | length }}
+                        {{ averageRating = (totalRating / ratingCount) | round(1) }}
+                        {{ averageRatingForFive = averageRating / 2 }}
+                        {{ loop times="5" }}
+                        <svg class="w-5 h-5 {{ if value <= averageRatingForFive }}text-warning{{ else }}text-base-200/30{{ /if }}"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        {{ /loop }}
+                    </div>
+                    <p class="ml-2 text-primary-content">{{ averageRating }}/10 rating from {{ ratingCount }} critics</p>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</section>
+{{ /if}}

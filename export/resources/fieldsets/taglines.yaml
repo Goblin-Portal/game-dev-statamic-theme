@@ -1,0 +1,9 @@
+title: 'Taglines'
+field:
+      type: list
+      display: 'Taglines & Keywords'
+      instructions: 'Add memorable taglines or keywords for your game'
+      default:
+        - 'Exciting Gameplay'
+      width: 50
+      placeholder: 'Add a new tagline'

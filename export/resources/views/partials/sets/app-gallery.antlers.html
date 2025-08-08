@@ -1,0 +1,87 @@
+{{partial src="section-template"
+color="{{ color ?? 'base-100' }}"
+}}
+
+<div class="text-center mb-16">
+    {{ if title }}
+    <h2 class="text-4xl lg:text-6xl font-bold mb-6">{{ title }}</h2>
+    {{ /if }}
+
+    {{ if subtitle }}
+    <p class="text-xl text-base-content/70 max-w-2xl mx-auto">{{ subtitle }}</p>
+    {{ /if }}
+</div>
+
+{{ if media }}
+<div class="max-w-6xl mx-auto">
+
+    {{ featured_screenshot = media | first }}
+    {{ if featured_screenshot }}
+    <div class="mb-12">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-base-content/10">
+            <img src="{{ glide src='{{ featured_screenshot:image }}' width='1200' fit='crop_focal' }}"
+                alt="{{ featured_screenshot:alt ?? 'App Screenshot' }}" class="w-full h-auto" />
+
+            {{ if featured_screenshot.type and featured_screenshot.type == 'video' }}
+            <div class="absolute inset-0 flex items-center justify-center bg-black/20">
+                <button
+                    class="w-20 h-20 rounded-full bg-primary/90 hover:bg-primary flex items-center justify-center transition-colors">
+                    <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                    </svg>
+                </button>
+            </div>
+            {{ /if }}
+        </div>
+    </div>
+    {{ /if }}
+
+
+    {{ if media | length > 1 }}
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {{ media offset="1" }}
+        <div class="group cursor-pointer">
+            <div
+                class="relative rounded-lg overflow-hidden border border-base-content/10 hover:border-primary/50 transition-colors">
+                <img src="{{ glide src='{{ image }}' width='400' fit='crop_focal' }}"
+                    alt="{{ alt ?? 'App Screenshot' }}"
+                    class="w-full h-auto aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300" />
+
+                <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300">
+                </div>
+            </div>
+        </div>
+        {{ /media }}
+    </div>
+    {{ /if }}
+</div>
+{{ /if }}
+
+{{ if key_features }}
+<div class="mt-20 max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        {{ key_features }}
+        <div class="flex flex-col items-center">
+            {{ if feature_icon }}
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd" />
+                </svg>
+            </div>
+            {{ /if }}
+
+            <h3 class="text-lg font-semibold mb-2">{{ feature_title }}</h3>
+
+            {{ if feature_description }}
+            <p class="text-base-content/70 text-sm">{{ feature_description }}</p>
+            {{ /if }}
+        </div>
+        {{ /key_features }}
+    </div>
+</div>
+{{ /if }}
+
+{{/partial}}

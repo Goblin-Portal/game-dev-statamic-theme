@@ -1,0 +1,65 @@
+title: "Age Rating & Content"
+fields:
+  - handle: age_rating
+    field:
+      type: group
+      display: "Age Rating Information"
+      instructions: "Set age rating and content descriptors"
+      width: 100
+      fields:
+        - handle: age
+          field:
+            type: select
+            display: "Age Rating"
+            instructions: "Recommended age group"
+            width: 33
+            options:
+              - key: TBD
+                value: "TBD"
+              - key: 3+
+                value: "3+"
+              - key: 7+
+                value: "7+"
+              - key: 12+
+                value: "12+"
+              - key: 16+
+                value: "16+"
+              - key: 18+
+                value: "18+"
+            default: TBD
+        - handle: visibility
+          field:
+            type: toggle
+            display: "Show Age Rating"
+            instructions: "Display the age rating on the game page"
+            default: true
+            width: 33
+        - handle: reason
+          field:
+            type: taggable
+            display: "Content Descriptors"
+            instructions: "Select all content warnings that apply"
+            width: 100
+            options:
+              - "Blood & Gore"
+              - "Violence"
+              - "Sexual Content"
+              - "Nudity"
+              - "Mild Language"
+              - "Strong Language"
+              - "Mature Humor"
+              - "Use of Alcohol"
+              - "Use of Drugs"
+              - "Use of Tobacco"
+              - "Use of Weapons"
+              - "Use of Gambling"
+              - "Online Interactions"
+              - "In-Game Purchases"
+              - "Random Items (Loot Boxes)"
+        - handle: reason_text
+          field:
+            type: textarea
+            display: "Additional Content Information"
+            instructions: "Provide further explanation about content warnings if needed"
+            width: 100
+            placeholder: "Enter additional details about content warnings"

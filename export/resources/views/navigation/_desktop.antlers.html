@@ -1,0 +1,88 @@
+<div class="flex px-2 lg:px-0">
+    <div class="flex flex-shrink-0 items-center">
+        <a href="/">{{ partial:components/logo setting="adapt" }}</a>
+    </div>
+</div>
+<div class="hidden lg:flex lg:space-x-8 ml-8">
+
+    {{ nav:main }}
+    {{ show_in_raw = show_in | raw }}
+    {{ site_type_raw = settings:site_type | raw }}
+    {{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+
+    <a class="inline-flex border-b-2 items-center px-1 pt-1 text-sm font-medium {{ if is_current }}border-primary{{ else }}border-transparent hover:border-primary hover:text-primary{{ /if }}"
+        aria-label="{{ title }}" {{ if children or ((title=="Games" or title=="Game Assets" ) and !children) }}
+        @mouseover="navigationMenuOpen=true; navigationMenuReposition($el); navigationMenu={{ index }}"
+        @mouseleave="navigationMenuLeave()" {{ /if }} href="{{ url }}" {{ if is_current }}aria-current="page" {{ /if }}>
+        {{ title }}
+        {{ if children or ((title == "Games" or title == "Game Assets") and !children) }}
+        <svg :class="{ '-rotate-180': navigationMenuOpen == true && navigationMenu == {{ index }} }"
+            class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        {{ /if }}
+        {{ if is_external }}
+        <svg width="1em" height="1em" class="ml-1">
+            <use xlink:href="#external"></use>
+        </svg>
+        {{ /if }}
+    </a>
+    {{/if}}
+    {{ /nav:main }}
+    {{ partial:navigation/dropdown }}
+</div>
+<!-- Side menu Button -->
+<div class="flex items-center lg:hidden">
+    <button type="button" @click="slideOverOpen=true" class="btn btn-ghost" aria-controls="mobile-menu"
+        aria-expanded="false">
+
+        <span class="sr-only">Open main menu</span>
+        <svg width="2em" height="2em">
+            <use href="#side_menu" />
+        </svg>
+    </button>
+</div>
+<!-- End in menu -->
+
+<div class="hidden lg:ml-4 lg:flex lg:items-center gap-3">
+    <!-- Social media -->
+    {{ partial:utils/set_game }}
+    {{ if settings:social_media }}
+    {{ settings:social_media }}
+    <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary"
+        aria-label="{{ platform }}">
+        <svg width="1em" height="1em">
+            <use xlink:href="#{{ platform }}"></use>
+        </svg>
+        <span class="sr-only">{{ platform }}</span>
+    </a>
+    {{ /settings:social_media }}
+    {{ /if }}
+    <!-- /Social media -->
+
+    <!-- Button -->
+    {{ if settings:site_type == "game"}}
+    {{ if settings:selected_game:focus:main == "download" || settings:selected_game:focus:main == "wishlist"}}
+
+    {{ store = settings:selected_game:stores | first }}
+    <a href="{{ store:store_url }}" class="btn btn-outline">
+        <svg width="1em" height="1em">
+            <use xlink:href="#{{ store:store_name }}"></use>
+        </svg>
+        {{ if settings:selected_game:focus:main == "download" }}
+        Get the game at
+        {{ elseif settings:selected_game:focus:main == "wishlist" }}
+        Add to your wishlist at
+        {{ /if }}
+        <span class="capitalize">{{ store:store_name }}</span>
+    </a>
+    {{ /if }}
+    {{ else }}
+    <a href="/connect" class="btn btn-outline">
+        Contact us
+    </a>
+    {{ /if }}
+    <!-- /End in menu -->
+</div>

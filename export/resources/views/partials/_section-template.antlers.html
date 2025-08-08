@@ -1,0 +1,36 @@
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+{{ if !background && show_default_background}}
+{{ background = settings:selected_game:background }}
+{{/if}}
+<section class="
+    relative overflow-hidden
+    {{if hero}}hero w-full h-screen{{else}} pt-20 pb-24{{/if}}
+    {{if color == " primary"}}bg-primary text-primary-content{{/if}} {{if color=="secondary" }}bg-secondary
+    text-secondary-content{{/if}} {{if color=="neutral" }}bg-neutral text-neutral-content{{/if}} {{if color=="base-100"
+    }}bg-base-100 text-base-100-content{{/if}} {{if color=="base-200" }}bg-base-200 text-base-200-content{{/if}} {{if
+    color=="base-300" }}bg-base-300 text-base-300-content{{/if}} {{if color=="accent" }}bg-accent
+    text-accent-content{{/if}} {{if center_content}}flex justify-center items-center text-center{{else}}{{/if}} {{if
+    limit_height}}max-h-[900px]{{/if}} ">
+    {{ if background }}
+    {{ if background | ends_with(" .mp4") }} <video
+    class="absolute inset-0 -z-10 size-full object-cover {{ if dim_background }}opacity-20{{ /if }}"
+    src="{{ background }}" autoplay loop muted playsinline></video>
+    {{ else }}
+    {{ if background != "none"}}
+    <img src="{{ background }}" alt="{{ title }} background"
+        class="absolute inset-0 z-1 size-full object-cover {{ if dim_background }}opacity-20{{ /if }}" />
+    {{ /if }}
+    {{ /if }}
+    {{ /if }}
+    <div class="content-container  z-10 relative {{if center_content}} flex justify-center text-center{{/if}}">
+        {{ if section_title }}
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-base-content mb-6">
+            {{ section_title }}
+        </h2>
+        {{ /if }}
+        {{ slot }}
+    </div>
+</section>
+{{/if}}

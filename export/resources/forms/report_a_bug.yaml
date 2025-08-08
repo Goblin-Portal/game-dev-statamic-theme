@@ -1,0 +1,135 @@
+title: 'Report a Bug'
+honeypot: website_url
+fields:
+  -
+    handle: game
+    field:
+      type: entries
+      display: Game
+      required: true
+      collections:
+        - games
+      max_items: 1
+      validate:
+        - required
+      instructions: Which game does this bug affect?
+  -
+    handle: bug_type
+    field:
+      type: select
+      display: Bug Type
+      required: true
+      options:
+        gameplay: Gameplay Issue
+        graphics: Graphics/Visual Bug
+        audio: Audio Problem
+        performance: Performance Issue
+        crash: Game Crash
+        ui: User Interface Bug
+        save: Save/Load Issue
+        multiplayer: Multiplayer Bug
+        other: Other
+      validate:
+        - required
+  -
+    handle: severity
+    field:
+      type: select
+      display: Severity
+      required: true
+      options:
+        critical: Critical (Game Breaking)
+        high: High (Major Impact)
+        medium: Medium (Noticeable Issue)
+        low: Low (Minor Issue)
+        cosmetic: Cosmetic Only
+      default: medium
+      validate:
+        - required
+  -
+    handle: platform
+    field:
+      type: select
+      display: Platform
+      required: true
+      options:
+        windows: Windows
+        mac: macOS
+        linux: Linux
+        steam: Steam
+        gog: GOG
+        epic: Epic Games Store
+        itch: itch.io
+        mobile_ios: iOS
+        mobile_android: Android
+        console_ps: PlayStation
+        console_xbox: Xbox
+        console_switch: Nintendo Switch
+        web: Web Browser
+      validate:
+        - required
+  -
+    handle: summary
+    field:
+      type: text
+      display: Bug Summary
+      required: true
+      validate:
+        - required
+        - min:10
+        - max:200
+      instructions: Brief description of the bug
+      placeholder: e.g., "Character falls through floor in Level 3"
+  -
+    handle: steps_to_reproduce
+    field:
+      type: textarea
+      display: Steps to Reproduce
+      required: true
+      validate:
+        - required
+        - min:20
+        - max:2000
+      instructions: Detailed steps to reproduce the bug
+      placeholder: |
+        1. Start new game
+        2. Go to Level 3
+        3. Walk to the bridge area
+        4. Character falls through floor
+  -
+    handle: expected_behavior
+    field:
+      type: textarea
+      display: Expected Behavior
+      required: false
+      validate:
+        - max:1000
+      instructions: What should happen instead?
+  -
+    handle: actual_behavior
+    field:
+      type: textarea
+      display: Actual Behavior
+      required: false
+      validate:
+        - max:1000
+      instructions: What actually happens?
+  -
+    handle: additional_info
+    field:
+      type: textarea
+      display: Additional Information
+      required: false
+      validate:
+        - max:1000
+      instructions: System specs, error messages, etc.
+  -
+    handle: contact_email
+    field:
+      type: text
+      display: Contact Email
+      required: false
+      validate:
+        - email
+        - max:255
+      instructions: Optional - for follow-up questions

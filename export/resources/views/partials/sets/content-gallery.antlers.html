@@ -1,0 +1,46 @@
+{{partial src="section-template"
+    color="primary"
+    background="none"
+}}
+        <div class="flex flex-col md:flex-row items-start">
+            <div class="w-full lg:w-1/2 mb-10 md:mb-0 md:pr-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    About {{ title }}
+                </h2>
+                <p class="mb-6 text-lg">
+                    {{ description }}
+                </p>
+                {{ partial src="gallery-popup" }}
+            </div>
+            <div class="hidden md:w-1/2 relative lg:block">
+                {{ videos = media | where('type','video')  }}
+                {{ firstYoutube = videos | first }}
+                {{ if firstYoutube }}
+                  <div class="relative w-full h-0" style="padding-top: 56.25%;">
+                <div class="absolute inset-0 bg-base-100 flex items-center justify-center">
+                    <iframe
+                        src="{{ firstYoutube:video_field | embed_url }}"
+                        title="{{ title }}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        class="absolute inset-0 w-full h-full"
+                    ></iframe>
+                </div>
+            </div>
+                {{ else }}
+                {{ asset url="{{ highlight_image }}"}}
+                <div class="rounded-xl overflow-hidden flex items-center justify-center bg-base-100">
+                        <img src="{{ url }}" alt="{{ alt }}" class="w-auto max-h-[420px] rounded-lg">
+                </div>
+                    {{ if title }}
+                        <div class="absolute -bottom-4 -right-4 bg-secondary text-secondary-content p-4 rounded-lg shadow-lg">
+                            <p class="font-bold">{{ title }}</p>
+                            <p class="text-sm">{{ description }}</p>
+                        </div>
+                    {{ /endif }}
+            </div>
+            {{ /asset}}
+            {{ /if }}
+        </div>
+{{ /partial}}

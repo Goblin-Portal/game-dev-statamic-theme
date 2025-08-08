@@ -1,0 +1,37 @@
+title: Newsletter Subscription
+honeypot: website_url
+fields:
+  -
+    handle: email
+    field:
+      type: text
+      display: Email Address
+      required: true
+      validate:
+        - required
+        - email
+        - max:255
+      placeholder: your@email.com
+  -
+    handle: name
+    field:
+      type: text
+      display: Name
+      required: false
+      validate:
+        - max:100
+      placeholder: Your name (optional)
+  -
+    handle: preferences
+    field:
+      type: checkboxes
+      display: Email Preferences
+      instructions: What would you like to receive?
+      options:
+        game_updates: Game Updates & Releases
+        dev_blog: Development Blog Posts
+        special_offers: Special Offers & Discounts
+        newsletter: Monthly Newsletter
+      default:
+        - game_updates
+        - newsletter

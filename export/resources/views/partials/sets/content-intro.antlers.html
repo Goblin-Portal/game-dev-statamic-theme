@@ -1,0 +1,17 @@
+{{if size == "medium" }}
+    {{ paragraph_size = "" }}
+{{ else }}
+    {{ paragraph_size = "text-4xl/11" }}
+{{ /if }}
+
+
+<div class="my-18 sm:my-24">
+    <div class="mx-auto container py-8 px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 pt-12">
+            <h2 class="text-pretty text-2xl tracking-tight sm:text-xl uppercase">{{title }}</h2>
+            <div class="col-span-2">
+                <p class="{{ paragraph_size }}">{{description}}</p>
+            </div>
+        </div>
+    </div>
+</div>

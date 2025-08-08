@@ -1,0 +1,302 @@
+title: 'Team Member'
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      display: Name
+      instructions: 'Team member full name'
+      width: 66
+      required: true
+  -
+    handle: role
+    field:
+      type: select
+      display: 'Primary Role'
+      instructions: 'Select the primary role for this team member'
+      width: 34
+      options:
+        -
+          key: game_director
+          value: 'Game Director'
+        -
+          key: lead_developer
+          value: 'Lead Developer'
+        -
+          key: senior_developer
+          value: 'Senior Developer'
+        -
+          key: developer
+          value: 'Developer'
+        -
+          key: junior_developer
+          value: 'Junior Developer'
+        -
+          key: game_designer
+          value: 'Game Designer'
+        -
+          key: level_designer
+          value: 'Level Designer'
+        -
+          key: ui_ux_designer
+          value: 'UI/UX Designer'
+        -
+          key: lead_artist
+          value: 'Lead Artist'
+        -
+          key: concept_artist
+          value: 'Concept Artist'
+        -
+          key: 2d_artist
+          value: '2D Artist'
+        -
+          key: 3d_artist
+          value: '3D Artist'
+        -
+          key: animator
+          value: 'Animator'
+        -
+          key: vfx_artist
+          value: 'VFX Artist'
+        -
+          key: audio_director
+          value: 'Audio Director'
+        -
+          key: sound_designer
+          value: 'Sound Designer'
+        -
+          key: composer
+          value: 'Composer'
+        -
+          key: producer
+          value: 'Producer'
+        -
+          key: project_manager
+          value: 'Project Manager'
+        -
+          key: qa_lead
+          value: 'QA Lead'
+        -
+          key: qa_tester
+          value: 'QA Tester'
+        -
+          key: community_manager
+          value: 'Community Manager'
+        -
+          key: marketing_manager
+          value: 'Marketing Manager'
+        -
+          key: writer
+          value: 'Writer'
+        -
+          key: narrative_designer
+          value: 'Narrative Designer'
+        -
+          key: technical_artist
+          value: 'Technical Artist'
+        -
+          key: engine_programmer
+          value: 'Engine Programmer'
+        -
+          key: gameplay_programmer
+          value: 'Gameplay Programmer'
+        -
+          key: ai_programmer
+          value: 'AI Programmer'
+        -
+          key: tools_programmer
+          value: 'Tools Programmer'
+        -
+          key: founder
+          value: 'Founder'
+        -
+          key: ceo
+          value: 'CEO'
+        -
+          key: freelancer
+          value: 'Freelancer'
+        -
+          key: consultant
+          value: 'Consultant'
+        -
+          key: intern
+          value: 'Intern'
+        -
+          key: other
+          value: 'Other'
+      default: developer
+      clearable: false
+  -
+    handle: custom_role
+    field:
+      type: text
+      display: 'Custom Role'
+      instructions: 'If "Other" is selected above, specify the custom role'
+      width: 50
+      if:
+        role: 'equals other'
+  -
+    handle: department
+    field:
+      type: select
+      display: Department
+      instructions: 'Which department does this person belong to?'
+      width: 50
+      options:
+        -
+          key: engineering
+          value: Engineering
+        -
+          key: design
+          value: Design
+        -
+          key: art
+          value: Art
+        -
+          key: audio
+          value: Audio
+        -
+          key: production
+          value: Production
+        -
+          key: qa
+          value: 'Quality Assurance'
+        -
+          key: marketing
+          value: Marketing
+        -
+          key: business
+          value: Business
+        -
+          key: community
+          value: Community
+        -
+          key: external
+          value: 'External/Freelance'
+      default: engineering
+  -
+    handle: photo
+    field:
+      type: assets
+      display: Photo
+      instructions: 'Team member photo or avatar'
+      container: assets
+      max_files: 1
+      restrict: true
+  -
+    handle: bio
+    field:
+      type: markdown
+      display: Biography
+      instructions: 'Brief professional bio with markdown formatting support'
+      placeholder: 'Tell us about this team member...'
+      antlers: true
+      toolbar_mode: minimal
+  -
+    handle: skills
+    field:
+      type: taggable
+      display: 'Skills & Specializations'
+      instructions: 'Add relevant skills, tools, and specializations'
+      placeholder: 'Unity, C#, Photoshop, Game Design...'
+  -
+    handle: experience_years
+    field:
+      type: integer
+      display: 'Years of Experience'
+      instructions: 'Total years in game development'
+      width: 33
+      min: 0
+      max: 50
+  -
+    handle: availability_status
+    field:
+      type: select
+      display: 'Availability Status'
+      instructions: 'Current availability for new projects'
+      width: 33
+      options:
+        -
+          key: full_time
+          value: 'Full-time Employee'
+        -
+          key: part_time
+          value: 'Part-time Employee'
+        -
+          key: contractor
+          value: 'Contractor'
+        -
+          key: freelancer
+          value: 'Freelancer'
+        -
+          key: available
+          value: 'Available for Hire'
+        -
+          key: busy
+          value: 'Currently Busy'
+        -
+          key: not_available
+          value: 'Not Available'
+      default: full_time
+  -
+    handle: location
+    field:
+      type: text
+      display: 'Location/Timezone'
+      instructions: 'City, Country or Timezone (e.g., "San Francisco, CA" or "UTC+2")'
+      width: 34
+      placeholder: 'City, Country or UTC+X'
+  -
+    handle: portfolio_links
+    field:
+      type: grid
+      display: 'Portfolio & Work Links'
+      instructions: 'Links to portfolio, previous work, or notable projects'
+      add_row: 'Add Portfolio Link'
+      fields:
+        -
+          handle: link_title
+          field:
+            type: text
+            display: Title
+            width: 40
+            placeholder: 'Portfolio, Game Project, etc.'
+        -
+          handle: link_url
+          field:
+            type: text
+            display: URL
+            width: 60
+            placeholder: 'https://...'
+  -
+    handle: comment
+    field:
+      type: markdown
+      display: 'Additional Notes'
+      instructions: 'Any additional information or comments about this team member'
+      antlers: true
+      toolbar_mode: minimal
+  -
+    handle: links
+    field:
+      type: grid
+      display: 'Social Links'
+      width: 50
+      fields:
+        -
+          import: social-link
+  -
+    handle: business_contact
+    field:
+      type: toggle
+      display: 'Business Contact'
+      instructions: 'Mark as a primary business contact'
+      width: 25
+  -
+    handle: show_on_team_page
+    field:
+      type: toggle
+      display: 'Show on Team Page'
+      instructions: 'Display this person on the public team page'
+      width: 25
+      default: true

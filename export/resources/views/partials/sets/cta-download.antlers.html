@@ -1,0 +1,109 @@
+{{partial src="section-template"
+    color="{{ color ?? 'primary' }}"
+}}
+
+<div class="text-center text-primary-content">
+    {{ if title }}
+    <h2 class="text-4xl lg:text-6xl font-bold mb-6">{{ title }}</h2>
+    {{ /if }}
+    
+    {{ if subtitle }}
+    <p class="text-xl text-primary-content/80 max-w-2xl mx-auto mb-12">{{ subtitle }}</p>
+    {{ /if }}
+
+    
+    {{ if show_stores && stores }}
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        {{ stores }}
+        <a href="{{ store_url }}" class="btn btn-accent btn-lg px-8 text-accent-content hover:btn-accent-focus">
+            <svg width="1.5em" height="1.5em" class="mr-2">
+                <use xlink:href="#{{ store_name }}"></use>
+            </svg>
+            {{ if store_name == 'steam' }}Get on Steam{{ /if }}
+            {{ if store_name == 'app-store' }}Download on App Store{{ /if }}
+            {{ if store_name == 'google-play' }}Get it on Google Play{{ /if }}
+            {{ if store_name == 'microsoft-store' }}Get from Microsoft{{ /if }}
+            {{ if store_name == 'itch-io' }}Download on itch.io{{ /if }}
+        </a>
+        {{ /stores }}
+    </div>
+    {{ /if }}
+
+    
+    {{ if show_pricing && pricing }}
+    <div class="max-w-4xl mx-auto mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-{{ pricing | count }} gap-8">
+            {{ pricing }}
+            <div class="bg-primary-content/10 backdrop-blur-sm rounded-2xl p-8 border border-primary-content/20">
+                
+                <div class="text-center">
+                    {{ if tier_name }}
+                    <h3 class="text-2xl font-bold mb-2">{{ tier_name }}</h3>
+                    {{ /if }}
+                    
+                    {{ if price }}
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">${{ price }}</span>
+                        {{ if billing_period }}
+                        <span class="text-primary-content/70">{{ billing_period }}</span>
+                        {{ /if }}
+                    </div>
+                    {{ /if }}
+                    
+                    {{ if features }}
+                    <ul class="text-left space-y-3 mb-8">
+                        {{ features }}
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-accent mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <span>{{ feature }}</span>
+                        </li>
+                        {{ /features }}
+                    </ul>
+                    {{ /if }}
+                    
+                    {{ if cta_url }}
+                    <a href="{{ cta_url }}" class="btn btn-accent btn-lg w-full">
+                        {{ cta_text ?? 'Choose Plan' }}
+                    </a>
+                    {{ /if }}
+                </div>
+            </div>
+            {{ /pricing }}
+        </div>
+    </div>
+    {{ /if }}
+
+    
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-8 text-primary-content/70">
+        {{ if free_trial }}
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ free_trial }} free trial</span>
+        </div>
+        {{ /if }}
+        
+        {{ if money_back_guarantee }}
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ money_back_guarantee }} money-back guarantee</span>
+        </div>
+        {{ /if }}
+        
+        {{ if no_subscription }}
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clip-rule="evenodd" />
+            </svg>
+            <span>No subscription required</span>
+        </div>
+        {{ /if }}
+    </div>
+</div>
+
+{{/partial}}

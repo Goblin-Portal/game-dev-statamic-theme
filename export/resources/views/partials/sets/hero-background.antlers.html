@@ -1,0 +1,164 @@
+{{ if logos || default_title}}
+{{ use_selected_game = false }}
+{{ else }}
+{{ use_selected_game = true }}
+{{ /if }}
+
+{{partial src="section-template"
+hero="true"
+}}
+
+{{ social_media = settings:social_media | first }}
+<div class="max-w-3xl">
+    {{ if use_selected_game }}
+    {{ logo = settings:selected_game:logos | where_in('logo_type','large') | first }}
+    {{ if not logo }}
+    {{ logo = settings:selected_game:logos | where_in('logo_type','medium') | first }}
+    {{ /if }}
+    {{ if not logo }}
+    {{ logo = settings:selected_game:logos | where_in('logo_type','small') | first }}
+    {{ /if }}
+    {{ else }}
+    {{ logo = logos | where_in('logo_type','large') | first }}
+    {{ if not logo }}
+    {{ logo = logos | where_in('logo_type','medium') | first }}
+    {{ /if }}
+    {{ if not logo }}
+    {{ logo = logos | where_in('logo_type','small') | first }}
+    {{ /if }}
+    {{ /if }}
+
+    {{ if (use_selected_game ? settings:selected_game:logos : logos) && show_game_logo }}
+
+    <img src="{{ logo:logo_file }}"
+        alt="{{ use_selected_game ? settings:selected_game:title : (section_title || title) }} logo"
+        class="md:max-h-96 md:w-auto drop-shadow-2xl {{if center_content}} mx-auto{{/if}} mb-8">
+    <div class="text-xl md:text-2xl text-base-content/80 max-w-2xl mb-8">
+        {{ if (use_selected_game ? settings:selected_game:game_status : game_status) && show_game_status }}
+        <div class="mb-4 badge badge-outline">{{(use_selected_game ? settings:selected_game:game_genre:label :
+            game_genre:label)}}, {{ (use_selected_game ? settings:selected_game:style:label : style:label) }}, {{
+            (use_selected_game ? settings:selected_game:game_status:label : game_status:label) }}</div><br />
+        {{ /if }}
+        <h1 class="inline font-bold">{{ use_selected_game ? settings:selected_game:title : (section_title || title) }}
+        </h1>
+        <p class="inline">{{ use_selected_game ? settings:selected_game:description : description }}</p>
+    </div>
+    {{ else }}
+    {{ if (use_selected_game ? settings:selected_game:game_status : game_status) && show_game_status }}
+    <div class="mb-4 badge badge-outline">{{(use_selected_game ? settings:selected_game:game_genre:label :
+        game_genre:label)}}, {{ (use_selected_game ? settings:selected_game:style:label : style:label) }}, {{
+        (use_selected_game ? settings:selected_game:game_status:label : game_status:label) }}</div><br />
+    {{ /if }}
+    <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">{{ use_selected_game ? settings:selected_game:title :
+        title }}</h1>
+    <p class="text-xl md:text-2xl mb-8 text-base-content/80 {{if !center_content}}max-w-2xl{{/if}}">{{ use_selected_game
+        ? settings:selected_game:description : description }}</p>
+    {{ /if }}
+
+    <div class="flex flex-wrap gap-4 {{if center_content}}justify-center{{/if}}">
+        {{ if (use_selected_game ? settings:selected_game:focus:main : focus:main) == "download" || (use_selected_game ?
+        settings:selected_game:focus:main : focus:main) == "wishlist" && show_main_focus}}
+        <div>
+            {{ store = (use_selected_game ? settings:selected_game:stores : stores) | first }}
+            <a href="{{ store:store_url }}" class="btn btn-primary btn-lg">
+                <svg width="1em" height="1em">
+                    <use xlink:href="#{{ store:store_name }}"></use>
+                </svg>
+                {{ if (use_selected_game ? settings:selected_game:focus:main : focus:main) == "download" }}
+                Get the {{(use_selected_game ? settings:selected_game:game_type : game_type):label | lower}} at
+                {{ elseif (use_selected_game ? settings:selected_game:focus:main : focus:main) == "wishlist" }}
+                Add to your wishlist at
+                {{ /if }}
+                <span class="capitalize">{{ store:store_name }}</span>
+            </a>
+            <div class="flex items-center justify-center mt-5">
+                <div class="flex border-r border-base-200/50 pr-3 gap-2">
+                    {{ current_stores = (use_selected_game ? settings:selected_game:stores : stores) }}
+                    {{ if current_stores }}
+                    {{ current_stores }}
+                    <div>
+                        <a href="{{ store:store_url }}" class="hover:text-primary">
+                            <svg width="1em" height="1em">
+                                <use xlink:href="#{{ store_name }}"></use>
+                            </svg>
+                        </a>
+                    </div>
+                    {{ /current_stores }}
+                    {{ /if }}
+                </div>
+                <div class="flex {{ if current_stores }}border-l{{ /if }} pl-4 gap-2">
+                    {{ current_platforms = (use_selected_game ? settings:selected_game:platforms : platforms) }}
+                    {{ if current_platforms }}
+                    {{ current_platforms }}
+                    <div>
+                        <svg width="1em" height="1em">
+                            <use xlink:href="#{{ platform_name }}"></use>
+                        </svg>
+                    </div>
+                    {{ /current_platforms }}
+                    {{ /if }}
+                </div>
+            </div>
+        </div>
+        {{ /if }}
+
+        {{ if (use_selected_game ? settings:selected_game:focus:secondary : focus:secondary) == "youtube" &&
+        show_secondary_focus}}
+        {{ videos = (use_selected_game ? settings:selected_game:media : media) | where('type','video') }}
+        {{ firstYoutube = videos | first }}
+        <a href="{{ firstYoutube:video_field | raw }}" class="btn btn-outline btn-lg">
+            <svg width="1em" height="1em">
+                <use xlink:href="#youtube"></use>
+            </svg>
+            Play {{ firstYoutube:type_of_video:label }}
+        </a>
+        {{ elseif (use_selected_game ? settings:selected_game:focus:secondary : focus:secondary) == "social" }}
+        <a href="{{ firstSocialMediaUrl }}" class="btn btn-outline btn-lg">
+            <svg width="1em" height="1em">
+                <use xlink:href="#{{ social_media:platform }}"></use>
+            </svg>
+            Follow us at <span class="capitalize">{{ social_media:platform }}</span>
+        </a>
+        {{ /if }}
+    </div>
+</div>
+{{ if false }}
+<!--  TODO: Implement logos for dev and publisher -->
+<div class="absolute top-0 right-0 opacity-20">
+    <div class="mr-4 mt-4 flex gap-4">
+        {{ if developer }}
+        <div>
+            <img src="{{ developer[0]:logo }}" alt="{{ developer[0]:title }} logo" class="h-12 w-auto mr-2">
+        </div>
+        {{ /if }}
+        {{ if publisher }}
+        <div>
+            <img src="{{ publisher[0]:logo }}" alt="{{ publisher[0]:title }} logo" class="h-12 w-auto mr-2">
+        </div>
+        {{ /if }}
+    </div>
+</div>
+{{ /if }}
+{{ if show_game_rating}}
+{{ if use_selected_game }}
+{{ if settings:selected_game:age_rating:visibility }}
+
+<div class="absolute hidden md:block md:bottom-[-110px] right-0">
+    <div class="mr-4 mb-4 opacity-15 hover:opacity-100">
+        {{ partial:components/agerating :age_rating="settings:selected_game:age_rating" }}
+    </div>
+</div>
+{{ /if }}
+{{ else }}
+{{ if age_rating:visibility }}
+
+<div class="absolute hidden md:block md:bottom-[-110px] right-0">
+    <div class="mr-4 mb-4 opacity-15 hover:opacity-100">
+        {{ partial:components/agerating :age_rating="age_rating" }}
+    </div>
+</div>
+{{ /if }}
+{{ /if }}
+{{ /if }}
+
+{{/partial}}

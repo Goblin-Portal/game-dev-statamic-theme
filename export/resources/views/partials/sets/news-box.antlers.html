@@ -1,0 +1,80 @@
+<section class="content-container  z-10">
+    {{ collection:news as="posts" paginate="9" sort="date:desc"}}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {{posts}}
+        <article>
+            <div class="block bg-base/50 p-6 rounded-lg border transition duration-300
+                   {{ if type == 'patchnotes' }}
+                       border-secondary hover:secondary/50
+                   {{ else }}
+                       border-base-content/50 hover:border-primary
+                   {{ /if }}">
+                {{ if featured_image }}
+                <a href="{{url}}">
+                {{ asset url="{{ featured_image }}" }}
+                {{ if extension == "gif" }}
+                <img src="{{ url }}" alt="{{ alt }}" class="mb-4 rounded w-full" />
+                {{ else }}
+                <img src="{{ glide src="{{ url }}" width="450" fit="crop_focal" }}" alt="{{ title }}"
+                    class="mb-4 rounded" />
+                {{/if}}
+
+                {{ /asset }}
+                 </a>
+                {{ elseif video }}
+                <div class="relative w-full h-0 mb-4" style="padding-top: 56.25%;">
+                    <div class="absolute inset-0 bg-base-100 flex items-center justify-center">
+                        <iframe src="{{ video| embed_url }}" title="{{ title }}" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen class="absolute inset-0 w-full h-full"></iframe>
+                    </div>
+                </div>
+                {{ /if}}
+                <span class="block text-xs uppercase tracking-widest text-primary mb-1">
+                    {{ type }}
+                </span>
+                <a href="{{url}}"><h3 class="text-xl font-bold mb-2 text-base-content">{{ title }}</h3></a>
+                <p class="text-muted mb-2">{{ summary }}</p>
+                <p class="text-xs text-base-content/40 mb-2">{{ date }}</p>
+                <a href="{{url}}" class="text-primary underline block mb-4">Read more »</a>
+                {{ related_to }}
+                {{ logo = logos | where_in('logo_type','large') | first }}
+            {{ if not logo }}
+            {{ logo = logos | where_in('logo_type','medium') | first }}
+            {{ /if }}
+            {{ if not logo }}
+            {{ logo = logos | where_in('logo_type','small') | first }}
+            {{ /if }}
+                <div class="badge badge-soft badge-primary">
+                    {{ asset url="{{ logo:logo_file }}" }}
+                    <img src="{{ glide src="{{ url }}" width="20" fit="crop_focal" }}" alt="{{ title }}"
+                    class="size-[1em]" />
+                      {{ /asset }}
+                    {{title}}
+                </div>
+
+                {{ /related_to }}
+            </div>
+        </article>
+        {{/posts}}
+    </div>
+    {{ paginate }}
+    {{ if $prev_page || $next_page }}
+    <section class="flex space-x-8 justify-center text-xl pt-16 font-bold">
+        {{ if $prev_page }}
+        <a href="{{ $prev_page }}"><span class="squiggle">&larr;</span> Newer news</a>
+        {{ /if }}
+        {{ if $next_page }}
+        <a href="{{ $next_page }}">Older news <span class="squiggle">&rarr;</span></a>
+        {{ /if }}
+    </section>
+    {{ /if }}
+    {{ /paginate}}
+    {{ if no_results }}
+    <div class="col-span-full text-center text-muted py-8">
+        No published news.
+    </div>
+    {{ /if}}
+    {{ /collection:news }}
+
+</section>

@@ -1,0 +1,8 @@
+{{ if settings:site_type == "game" }}
+{{ game = settings:selected_game }}
+{{ elseif settings:site_type == "game_studio" }}
+{{ game = collections:games | first }}
+{{ else }}
+
+{{ game = current }}
+{{ /if }}

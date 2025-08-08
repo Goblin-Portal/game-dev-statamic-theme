@@ -1,0 +1,65 @@
+<section class="px-6 py-32 lg:px-8">
+    <div class="mx-auto max-w-3xl text-base/7">
+        {{ if featured_image }}
+        {{ asset url="{{ featured_image }}" }}
+        {{ if extension == "gif" }}
+        <img src="{{ url }}" alt="{{ alt }}" class="mb-4 rounded w-full" />
+        {{ else }}
+        <img src="{{ glide src=" {{ url }}" width="800" fit="crop_focal" }}" alt="{{ title }}" class="mb-4 rounded" />
+        {{ /if }}
+        {{ /asset }}
+        {{ elseif video }}
+        <div class="relative w-full h-0 mb-8" style="padding-top: 56.25%;">
+            <div class="absolute inset-0 bg-base-100 flex items-center justify-center">
+                <iframe src="{{ video| embed_url }}" title="{{ title }}" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen class="absolute inset-0 w-full h-full"></iframe>
+            </div>
+        </div>
+        {{ /if}}
+        <span class="block text-xs uppercase tracking-widest text-primary mb-4">
+            {{ type }}<span class="text-xs text-base-content/40 "> | {{ date }}</span>
+        </span>
+
+        <h1 class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-base-content sm:text-5xl">{{title}}</h1>
+        <p class="mt-6 text-xl/8">{{summary}}</p>
+
+        <div class="mt-10 max-w-2xl prose">
+            {{ content }}
+        </div>
+        {{ slot }}
+
+        {{ related_to }}
+
+        <div class="relative mt-8 border border-primary rounded-xl overflow-hidden">
+
+            <div class="pr-6 pl-6 md:m-auto md:w-2/3  lg:w-1/2 lg:pr-0 py-12">
+                <h2 class="text-base/7 font-semibold text-primary">{{ title}}</h2>
+                <p class="mt-2 text-4xl font-semibold tracking-tight text-base-content sm:text-5xl">{{statements |
+                    first}}</p>
+                <p class="mt-6 text-base/7 text-muted">{{ intro:short }}</p>
+                <div class="mt-8">
+                    {{ if focus:main == "download" || focus:main == "wishlist" }}
+                    {{ store = stores | first }}
+                    <a href="{{ store:store_url }}" class="btn btn-primary btn-lg w-full">
+                        <svg width="1em" height="1em">
+                            <use xlink:href="#{{ store:store_name }}"></use>
+                        </svg>
+                        {{ if focus:main == "download" }}
+                        Get the game at
+                        {{ elseif focus:main == "wishlist" }}
+                        Add to your wishlist at
+                        {{ /if }}
+                        {{ store:store_name }}
+                    </a>
+                    {{ /if }}
+                    <a href="{{ url }}" class="btn btn-outline btn-lg w-full mt-4">
+                        <span class="capitalize">View more »</span>
+                    </a>
+                </div>
+            </div>
+
+            {{ /related_to }}
+
+        </div>
+</section>

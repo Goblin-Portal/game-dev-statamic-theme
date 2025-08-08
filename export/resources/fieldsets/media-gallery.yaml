@@ -1,0 +1,55 @@
+title: 'Media Gallery'
+fields:
+  -
+    handle: media
+    field:
+      type: replicator
+      display: 'Media Items'
+      instructions: 'Add images and videos to showcase your game'
+      sets:
+        main:
+          display: Main
+          sets:
+            image:
+              display: Screenshot/Artwork
+              instructions: 'Upload a game image'
+              icon: assets-image
+              fields:
+                -
+                  handle: image
+                  field:
+                    type: assets
+                    container: assets
+                    display: 'Image File'
+                    instructions: 'Select or upload an image (recommended 16:9 ratio)'
+                    max_files: 1
+            video:
+              display: Trailer/Gameplay
+              instructions: 'Add a video'
+              icon: assets-video
+              fields:
+                -
+                  handle: video_field
+                  field:
+                    type: video
+                    display: 'Video URL'
+                    instructions: 'Paste a YouTube or Vimeo URL'
+                -
+                  handle: type_of_video
+                  field:
+                    options:
+                      -
+                        key: trailer
+                        value: Trailer
+                      -
+                        key: gameplay
+                        value: Gameplay
+                      -
+                        key: editor
+                        value: Editor
+                    taggable: true
+                    push_tags: true
+                    max_items: 1
+                    clearable: true
+                    type: select
+                    display: 'Type of video'

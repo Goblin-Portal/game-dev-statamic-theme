@@ -1,0 +1,46 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: Email Address
+              validate: required|email
+              instructions: 'Enter the email address you want to unsubscribe'
+              placeholder: 'your@email.com'
+          -
+            handle: reason
+            field:
+              type: select
+              display: 'Reason for unsubscribing (Optional)'
+              instructions: 'Help us improve by telling us why you''re unsubscribing'
+              options:
+                too_frequent: 'Emails too frequent'
+                not_relevant: 'Content not relevant'
+                too_many_emails: 'Receiving too many emails overall'
+                changing_email: 'Changing email address'
+                privacy_concerns: 'Privacy concerns'
+                other: 'Other reason'
+          -
+            handle: feedback
+            field:
+              type: textarea
+              display: 'Additional Feedback (Optional)'
+              instructions: 'Any additional comments or suggestions'
+              placeholder: 'Your feedback helps us improve...'
+              rows: 3
+          -
+            handle: confirmation
+            field:
+              type: checkboxes
+              display: 'Unsubscribe Confirmation'
+              validate:
+                - required
+              options:
+                confirm_unsubscribe: 'Yes, I want to unsubscribe from all newsletters'
+              instructions: 'This action will remove you from all our mailing lists'

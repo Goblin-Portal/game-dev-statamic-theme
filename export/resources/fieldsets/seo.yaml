@@ -1,0 +1,248 @@
+title: SEO
+fields:
+  -
+    handle: meta_title
+    field:
+      type: text
+      display: 'Meta Title'
+      instructions: 'Custom title for search engines (leave empty to auto-generate)'
+      placeholder: 'Auto-generated from game title'
+      width: 50
+      character_limit: 60
+  -
+    handle: meta_description
+    field:
+      type: textarea
+      display: 'Meta Description'
+      instructions: 'Custom description for search engines (leave empty to auto-generate)'
+      placeholder: 'Auto-generated from game intro'
+      width: 50
+      character_limit: 160
+      rows: 3
+  -
+    handle: meta_keywords
+    field:
+      type: taggable
+      display: 'Meta Keywords'
+      instructions: 'Keywords for search engines (optional)'
+      width: 50
+  -
+    handle: canonical_url
+    field:
+      type: text
+      display: 'Canonical URL'
+      instructions: 'Canonical URL for this page (leave empty to auto-generate)'
+      placeholder: 'Auto-generated from page URL'
+      width: 50
+  -
+    handle: og_title
+    field:
+      type: text
+      display: 'Open Graph Title'
+      instructions: 'Custom title for social media sharing (leave empty to use meta title)'
+      placeholder: 'Uses meta title if empty'
+      width: 50
+      character_limit: 95
+  -
+    handle: og_description
+    field:
+      type: textarea
+      display: 'Open Graph Description'
+      instructions: 'Custom description for social media sharing (leave empty to use meta description)'
+      placeholder: 'Uses meta description if empty'
+      width: 50
+      character_limit: 200
+      rows: 3
+  -
+    handle: og_image
+    field:
+      type: assets
+      display: 'Open Graph Image'
+      instructions: 'Custom image for social media sharing (recommended: 1200x630px)'
+      container: assets
+      max_files: 1
+      restrict: true
+      width: 50
+  -
+    handle: twitter_title
+    field:
+      type: text
+      display: 'Twitter Title'
+      instructions: 'Custom title for Twitter cards (leave empty to use OG title)'
+      placeholder: 'Uses Open Graph title if empty'
+      width: 50
+      character_limit: 70
+  -
+    handle: twitter_description
+    field:
+      type: textarea
+      display: 'Twitter Description'
+      instructions: 'Custom description for Twitter cards (leave empty to use OG description)'
+      placeholder: 'Uses Open Graph description if empty'
+      width: 50
+      character_limit: 200
+      rows: 3
+  -
+    handle: twitter_image
+    field:
+      type: assets
+      display: 'Twitter Image'
+      instructions: 'Custom image for Twitter cards (recommended: 1200x675px)'
+      container: assets
+      max_files: 1
+      restrict: true
+      width: 50
+  -
+    handle: robots_index
+    field:
+      type: toggle
+      display: 'Allow Search Engine Indexing'
+      instructions: 'Allow search engines to index this page'
+      width: 25
+      default: true
+  -
+    handle: robots_follow
+    field:
+      type: toggle
+      display: 'Allow Link Following'
+      instructions: 'Allow search engines to follow links on this page'
+      width: 25
+      default: true
+  -
+    handle: robots_archive
+    field:
+      type: toggle
+      display: 'Allow Archiving'
+      instructions: 'Allow search engines to archive/cache this page'
+      width: 25
+      default: true
+  -
+    handle: robots_snippet
+    field:
+      type: toggle
+      display: 'Allow Snippets'
+      instructions: 'Allow search engines to show snippets in search results'
+      width: 25
+      default: true
+  -
+    handle: structured_data_enabled
+    field:
+      type: toggle
+      display: 'Enable Structured Data'
+      instructions: 'Include JSON-LD structured data for better search engine understanding'
+      width: 25
+      default: true
+  -
+    handle: game_schema_type
+    field:
+      type: select
+      display: 'Game Schema Type'
+      instructions: 'Type of game for structured data'
+      width: 25
+      show_when:
+        structured_data_enabled: true
+      options:
+        -
+          key: VideoGame
+          value: 'Video Game'
+        -
+          key: MobileApplication
+          value: 'Mobile App'
+        -
+          key: WebApplication
+          value: 'Web App'
+        -
+          key: SoftwareApplication
+          value: 'Software Application'
+        -
+          key: Game
+          value: 'Generic Game'
+      default: VideoGame
+  -
+    handle: priority
+    field:
+      type: range
+      display: 'Page Priority'
+      instructions: 'Priority for search engines (0.1-1.0)'
+      width: 25
+      min: 0.1
+      max: 1.0
+      step: 0.1
+      default: 0.8
+  -
+    handle: changefreq
+    field:
+      type: select
+      display: 'Change Frequency'
+      instructions: 'How often this page content changes'
+      width: 25
+      options:
+        -
+          key: always
+          value: 'Always'
+        -
+          key: hourly
+          value: 'Hourly'
+        -
+          key: daily
+          value: 'Daily'
+        -
+          key: weekly
+          value: 'Weekly'
+        -
+          key: monthly
+          value: 'Monthly'
+        -
+          key: yearly
+          value: 'Yearly'
+        -
+          key: never
+          value: 'Never'
+      default: monthly
+  -
+    handle: focus_keywords
+    field:
+      type: taggable
+      display: 'Focus Keywords'
+      instructions: 'Primary keywords this page should rank for'
+      width: 50
+  -
+    handle: additional_meta
+    field:
+      type: grid
+      display: 'Additional Meta Tags'
+      instructions: 'Custom meta tags as key-value pairs'
+      width: 100
+      add_row: 'Add Meta Tag'
+      fields:
+        -
+          handle: name
+          field:
+            type: text
+            display: 'Meta Name/Property'
+            width: 33
+            placeholder: 'e.g., author, theme-color'
+        -
+          handle: content
+          field:
+            type: text
+            display: 'Content'
+            width: 33
+            placeholder: 'Meta tag content'
+        -
+          handle: type
+          field:
+            type: select
+            display: 'Type'
+            width: 33
+            options:
+              -
+                key: name
+                value: 'Name'
+              -
+                key: property
+                value: 'Property'
+              -
+                key: http-equiv
+                value: 'HTTP-Equiv'
+            default: name

@@ -1,0 +1,480 @@
+title: 'Site Settings'
+instructions: 'Configure global settings for your website'
+tabs:
+  general:
+    display: General
+    sections:
+      -
+        display: 'Type of Site'
+        fields:
+          -
+            handle: site_type
+            field:
+              type: select
+              display: 'Type of Site'
+              instructions: 'Select the type of site you are creating'
+              options:
+                -
+                  key: game
+                  value: 'Game Page'
+                -
+                  key: game_studio
+                  value: 'Game Studio'
+          -
+            handle: selected_game
+            field:
+              max_items: 1
+              mode: select
+              create: false
+              collections:
+                - games
+              type: entries
+              display: 'Selected game'
+              instructions: 'If your type is Game this will be used as default game or in other case this game/tool will be highlighted on other pages.'
+      -
+        display: 'Site Information'
+        instructions: 'Basic information used across your site'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Site Title'
+              instructions: 'Main title used for SEO and browser tabs'
+              validate: required
+              width: 50
+              placeholder: 'Your Site Name'
+          -
+            handle: author
+            field:
+              max_items: 1
+              type: users
+              display: 'Default Author'
+              instructions: 'Default creator for content when not specified'
+              width: 50
+          -
+            handle: tagline
+            field:
+              type: text
+              display: 'Main Tagline'
+          -
+            handle: description
+            field:
+              type: textarea
+              display: 'Meta Description'
+              instructions: 'Default SEO description used when no page-specific description exists'
+              character_limit: 155
+              validate: 'required|max:155'
+              placeholder: 'A concise description of your site (max 155 characters)'
+          -
+            handle: about
+            field:
+              type: textarea
+              display: About
+          -
+            handle: story
+            field:
+              type: textarea
+              display: Story
+          -
+            handle: footer
+            field:
+              type: textarea
+              display: 'Footer Text'
+              instructions: 'Text that appears in the footer across all pages'
+              placeholder: 'Your Company Name creates games for...'
+  branding:
+    display: Branding
+    sections:
+      -
+        display: 'Logo Assets'
+        instructions: 'Upload various versions of your logo for different contexts'
+        fields:
+          -
+            import: logos
+          -
+            handle: icon
+            field:
+              container: assets
+              type: assets
+              display: 'Favicon/App Icon'
+              instructions: 'Square icon for browser tabs and app shortcuts (recommended 512×512px)'
+              max_files: 1
+              mode: grid
+              folder: logos
+              width: 50
+      -
+        display: 'Brand Colors'
+        instructions: 'Define your brand color palette'
+        fields:
+          -
+            handle: theme
+            field:
+              options:
+                -
+                  key: light
+                  value: Light
+                -
+                  key: dark
+                  value: Dark
+                -
+                  key: cupcake
+                  value: Cupcake
+                -
+                  key: bumblebee
+                  value: Bumblebee
+                -
+                  key: emerald
+                  value: Emerald
+                -
+                  key: corporate
+                  value: Corporate
+                -
+                  key: synthwave
+                  value: Synthwave
+                -
+                  key: cyberpunk
+                  value: Cyberpunk
+                -
+                  key: valentine
+                  value: Valentine
+                -
+                  key: halloween
+                  value: Halloween
+                -
+                  key: garden
+                  value: Garden
+                -
+                  key: forest
+                  value: Forest
+                -
+                  key: aqua
+                  value: Aqua
+                -
+                  key: lofi
+                  value: Lofi
+                -
+                  key: pastel
+                  value: Pastel
+                -
+                  key: fantasy
+                  value: Fantasy
+                -
+                  key: wireframe
+                  value: Wireframe
+                -
+                  key: black
+                  value: Black
+                -
+                  key: luxury
+                  value: Luxury
+                -
+                  key: dracula
+                  value: Dracula
+                -
+                  key: cmyk
+                  value: CMYK
+                -
+                  key: autumn
+                  value: Autumn
+                -
+                  key: business
+                  value: Business
+                -
+                  key: acid
+                  value: Acid
+                -
+                  key: lemonade
+                  value: Lemonade
+                -
+                  key: night
+                  value: Night
+                -
+                  key: coffee
+                  value: Coffee
+                -
+                  key: winter
+                  value: Winter
+                -
+                  key: dim
+                  value: Dim
+                -
+                  key: nord
+                  value: Nord
+                -
+                  key: sunset
+                  value: Sunset
+                -
+                  key: caramellatte
+                  value: Caramellatte
+                -
+                  key: abyss
+                  value: Abyss
+                -
+                  key: silk
+                  value: Silk
+              type: select
+              display: theme
+  contact:
+    display: 'Contact & Social'
+    sections:
+      -
+        display: 'Contact Information'
+        instructions: 'How visitors can reach you'
+        fields:
+          -
+            handle: email
+            field:
+              autocomplete: email
+              type: text
+              display: 'Contact Email'
+              instructions: 'Public email address for inquiries'
+              validate:
+                - sometimes
+                - email
+              width: 50
+              placeholder: contact@example.com
+          -
+            handle: phone
+            field:
+              type: text
+              display: 'Phone Number'
+              instructions: 'Public phone number with country code'
+              width: 50
+              placeholder: '+1 (555) 123-4567'
+      -
+        display: 'Physical Address'
+        instructions: 'Your business location (if applicable)'
+        fields:
+          -
+            import: address
+      -
+        display: 'Social Media'
+        instructions: 'Connect your social media accounts'
+        fields:
+          -
+            import: social-media
+  scripts:
+    display: 'Scripts & Cookies'
+    sections:
+      -
+        display: 'Scripts & Cookies'
+        instructions: 'Configure scripts like analytics and visitor tracking'
+        fields:
+          -
+            handle: cookie_consent
+            field:
+              type: toggle
+              display: 'Enable Cookie Consent'
+              instructions: 'Show cookie consent banner to visitors'
+              default: true
+          -
+            handle: scripts
+            field:
+              type: replicator
+              display: Scripts
+              sets:
+                script_group:
+                  display: 'Script Group'
+                  sets:
+                    new_set:
+                      display: Script
+                      fields:
+                        -
+                          handle: script
+                          field:
+                            type: code
+                            display: Script
+                            mode_selectable: false
+                            antlers: true
+                        -
+                          handle: name
+                          field:
+                            type: text
+                            display: Name
+                            width: 33
+                        -
+                          handle: position
+                          field:
+                            options:
+                              -
+                                key: header
+                                value: 'At the end of <head>'
+                              -
+                                key: body_end
+                                value: 'At the bottom of <Body>'
+                            type: select
+                            display: Position
+                            width: 33
+                        -
+                          handle: cookie_category
+                          field:
+                            options:
+                              -
+                                key: none
+                                value: None
+                              -
+                                key: essential
+                                value: Essential
+                              -
+                                key: analytics
+                                value: Analytics
+                              -
+                                key: ads
+                                value: 'Targeting and Advertising'
+                            type: select
+                            display: 'Cookie category'
+                            width: 33
+  legal:
+    display: 'Legal Information'
+    sections:
+      -
+        display: 'Company Information'
+        instructions: 'Required legal details for your business'
+        fields:
+          -
+            handle: name
+            field:
+              type: text
+              display: 'Legal Company Name'
+              instructions: 'Registered name as it appears in legal documents'
+              placeholder: 'Legal Company Name'
+              width: 50
+              validate: required
+          -
+            handle: identity
+            field:
+              type: text
+              display: 'Registration Number'
+              instructions: 'Official company registration or ID number'
+              placeholder: 'e.g., 123456-7890'
+              width: 50
+          -
+            handle: vat_number
+            field:
+              type: text
+              display: 'VAT Number'
+              instructions: 'Tax identification number (if applicable)'
+              placeholder: 'e.g., EU123456789'
+              width: 50
+      -
+        display: 'Business Classification'
+        instructions: 'Select all business activities that apply'
+        fields:
+          -
+            handle: type
+            field:
+              type: checkboxes
+              display: 'Business Activities'
+              instructions: 'Select all that apply to your company'
+              options:
+                -
+                  key: publish_games
+                  value: 'Production and publishing of digital games'
+                -
+                  key: software_development
+                  value: 'Software development for interactive entertainment'
+                -
+                  key: creative_service
+                  value: 'Creative services for digital media production'
+                -
+                  key: outsource_game_art
+                  value: 'Game art and animation services'
+                -
+                  key: audio_production
+                  value: 'Audio production for digital games'
+                -
+                  key: localisation_translation
+                  value: 'Localisation and translation services'
+                -
+                  key: qa
+                  value: 'Quality assurance and testing'
+                -
+                  key: backend
+                  value: 'Backend development for online services'
+                -
+                  key: marketing
+                  value: 'Marketing and public relations services'
+                -
+                  key: business
+                  value: 'Business consulting for interactive media'
+                -
+                  key: property
+                  value: 'Legal services for intellectual property'
+      -
+        display: 'Legal Documents'
+        instructions: 'Upload or create required legal documents'
+        fields:
+          -
+            handle: legal_docs
+            field:
+              type: grid
+              display: 'Legal Documents'
+              add_row: 'Add Document'
+              fields:
+                -
+                  handle: doc_type
+                  field:
+                    type: select
+                    display: 'Document Type'
+                    options:
+                      -
+                        key: privacy_policy
+                        value: 'Privacy Policy'
+                      -
+                        key: terms
+                        value: 'Terms & Conditions'
+                      -
+                        key: cookies
+                        value: 'Cookie Policy'
+                      -
+                        key: disclaimer
+                        value: Disclaimer
+                      -
+                        key: eula
+                        value: 'End User License Agreement'
+                      -
+                        key: refund
+                        value: 'Refund Policy'
+                      -
+                        key: other
+                        value: 'Other Legal Document'
+                    width: 33
+                -
+                  handle: last_updated
+                  field:
+                    type: date
+                    display: 'Last Updated'
+                    width: 33
+                -
+                  handle: document
+                  field:
+                    type: assets
+                    container: assets
+                    folder: legal
+                    display: 'Document File'
+                    width: 33
+                    max_files: 1
+  connect:
+    display: Connect
+    sections:
+      -
+        display: 'New Section'
+        fields:
+          -
+            handle: contact_form
+            field:
+              options:
+                -
+                  key: formspree
+                  value: Formspree
+                -
+                  key: default
+                  value: Default
+              type: select
+              display: 'Contact form'
+          -
+            handle: form_id
+            field:
+              type: text
+              display: 'Form ID'

@@ -1,0 +1,50 @@
+{{ if settings:site_type == "game" }}
+  {{ game = settings:selected_game }}
+{{ /if }}
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<div class="page-container">
+    {{ if title }}
+    <h2 class="text-3xl md:text-4xl font-bold mb-10 text-base-content">
+        {{ title }} for {{ game:title }}
+    </h2>
+    {{ /if }}
+    {{ if description }}
+    <p class="mb-10 text-muted">
+        {{ description }}
+    </p>
+    {{ /if }}
+    <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-3 gap-4" id="gallery">
+        {{ game:media sort="desc" }}
+
+        <div class="mb-4 break-inside-avoid  w-full rounded-lg shadow-md overflow-hidden border-base-content/20 border-1
+        {{ if index | mod(5) == 0 }}aspect-3/2{{ elseif index | mod(3) == 0 }}aspect-square{{ else }}{{ /if }}">
+            {{ if type == "video" || type == "youtube" }}
+            <div class="relative w-full h-0" style="padding-top: 56.25%;">
+                <div class="absolute inset-0 bg-base-100 flex items-center justify-center">
+                    <iframe
+                        src="{{ video_field | embed_url }}"
+                        title="{{ title }}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        class="absolute inset-0 w-full h-full"
+                    ></iframe>
+                </div>
+            </div>
+            {{ else }}
+            {{ asset url="{{ image }}" }}
+            <img
+                src="{{ url }}"
+                alt="{{ alt }}"
+                class="object-cover w-full h-full"
+                loading="lazy"
+            />
+            {{ /asset }}
+            {{ /if }}
+        </div>
+        {{ /game:media }}
+    </div>
+</div>
+{{ /if }}

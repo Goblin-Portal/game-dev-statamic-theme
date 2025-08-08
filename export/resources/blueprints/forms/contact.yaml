@@ -1,0 +1,43 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: first_name
+            field:
+              type: text
+              display: 'First name'
+              validate: required
+              width: 50
+          -
+            handle: last_name
+            field:
+              type: text
+              display: 'Last name'
+              width: 50
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: Email
+              validate: required|email
+          -
+            handle: phone
+            field:
+              type: text
+              display: Phone
+              input_type: tel
+          -
+            handle: message
+            field:
+              type: textarea
+              display: Message
+              validate: required
+          -
+            handle: consent
+            field:
+              type: checkboxes
+              display: 'I consent to this site storing and processing my personal data in order to respond to my inquiry. I understand that my data will not be shared with third parties and will be handled in accordance with the privacy policy. I can request to have my data deleted at any time.'

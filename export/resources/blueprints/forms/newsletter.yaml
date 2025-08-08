@@ -1,0 +1,59 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: Email Address
+              validate: required|email
+              instructions: 'Enter your email address to subscribe to our newsletter'
+              placeholder: 'your@email.com'
+          -
+            handle: name
+            field:
+              type: text
+              display: 'Name (Optional)'
+              instructions: 'Your name helps us personalize our communications'
+              placeholder: 'Your name'
+              width: 50
+          -
+            handle: interests
+            field:
+              type: checkboxes
+              display: 'What interests you? (Optional)'
+              instructions: 'Select topics you''d like to hear about'
+              options:
+                game_updates: 'Game Updates & Releases'
+                dev_blog: 'Development Blog Posts'
+                community: 'Community Events'
+                promotions: 'Special Offers & Promotions'
+                company_news: 'Company News'
+              width: 50
+          -
+            handle: frequency
+            field:
+              type: select
+              display: 'Email Frequency'
+              instructions: 'How often would you like to hear from us?'
+              default: weekly
+              options:
+                daily: 'Daily updates'
+                weekly: 'Weekly digest (recommended)'
+                monthly: 'Monthly newsletter'
+                major_only: 'Major announcements only'
+          -
+            handle: consent
+            field:
+              type: checkboxes
+              display: 'Privacy Consent'
+              validate:
+                - required
+              options:
+                newsletter_consent: 'I agree to receive newsletters and marketing communications'
+                privacy_consent: 'I have read and accept the privacy policy'
+              instructions: 'Both options are required to subscribe'

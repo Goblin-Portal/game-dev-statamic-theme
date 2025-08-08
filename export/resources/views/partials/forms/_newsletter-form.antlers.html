@@ -1,0 +1,198 @@
+{{#
+Newsletter Subscription Form
+A dedicated form for newsletter signups with proper validation and user experience
+
+Parameters:
+- title: Form title (default: "Subscribe to our Newsletter")
+- show_interests: Show interest selection (default: true)
+- show_frequency: Show frequency selection (default: true)
+- compact: Use compact layout (default: false)
+- success_message: Custom success message
+#}}
+
+{{ form:newsletter }}
+{{ if success }}
+<div class="alert alert-success mb-6" role="alert">
+    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <div>
+        <h3 class="font-semibold">Successfully subscribed!</h3>
+        <p class="text-sm">{{ success_message ?: "Thank you for subscribing to our newsletter. Please check your email
+            to confirm your subscription." }}</p>
+    </div>
+</div>
+{{ else }}
+{{ if errors }}
+<div class="alert alert-error mb-6" role="alert">
+    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>
+    <div>
+        <h3 class="font-semibold">Please fix the following errors:</h3>
+        <ul class="text-sm list-disc list-inside">
+            {{ errors }}
+            <li>{{ value }}</li>
+            {{ /errors }}
+        </ul>
+    </div>
+</div>
+{{ /if }}
+
+<div class="form-container bg-base-100 rounded-lg p-6 shadow-sm border border-base-300">
+    <h3 class="text-lg font-semibold mb-4">{{ title ?: "Subscribe to our Newsletter" }}</h3>
+
+    {{ sections }}
+    {{ fields }}
+    {{ if type == "text" }}
+    <div class="form-group mb-4{{ if width == 50 }} md:w-1/2 md:pr-2 md:inline-block{{ /if }}">
+        <label for="{{ handle }}" class="label">
+            <span class="label-text font-medium">{{ display }}{{ if validate | contains('required') }} *{{ /if }}</span>
+        </label>
+        <input type="{{ input_type ?: 'text' }}" name="{{ handle }}" id="{{ handle }}" value="{{ old:handle }}"
+            class="input input-bordered w-full{{ if errors[handle] }} input-error{{ /if }}"
+            placeholder="{{ placeholder }}" {{ if validate | contains('required') }}required{{ /if }} {{ if
+            input_type=='email' }}autocomplete="email" {{ /if }}>
+        {{ if instructions }}
+        <div class="label">
+            <span class="label-text-alt text-muted">{{ instructions }}</span>
+        </div>
+        {{ /if }}
+    </div>
+    {{ /if }}
+
+    {{ if type == "select" }}
+    <div class="form-group mb-4{{ if width == 50 }} md:w-1/2 md:pl-2 md:inline-block{{ /if }}">
+        <label for="{{ handle }}" class="label">
+            <span class="label-text font-medium">{{ display }}{{ if validate | contains('required') }} *{{ /if }}</span>
+        </label>
+        <select name="{{ handle }}" id="{{ handle }}"
+            class="select select-bordered w-full{{ if errors[handle] }} select-error{{ /if }}" {{ if validate |
+            contains('required') }}required{{ /if }}>
+            {{ options }}
+            <option value="{{ key }}" {{ if key==old:handle || key==default }} selected{{ /if }}>{{ value }}</option>
+            {{ /options }}
+        </select>
+        {{ if instructions }}
+        <div class="label">
+            <span class="label-text-alt text-muted">{{ instructions }}</span>
+        </div>
+        {{ /if }}
+    </div>
+    {{ /if }}
+
+    {{ if type == "checkboxes" }}
+    <div class="form-group mb-6">
+        <fieldset>
+            <legend class="label">
+                <span class="label-text font-medium">{{ display }}{{ if validate | contains('required') }} *{{ /if
+                    }}</span>
+            </legend>
+
+            {{ if handle == "interests" && (show_interests ?? true) }}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                {{ options }}
+                <label class="cursor-pointer flex items-center gap-2 p-2 rounded hover:bg-base-200">
+                    <input type="checkbox" name="{{ handle }}[]" value="{{ key }}"
+                        class="checkbox checkbox-primary checkbox-sm" {{ if old:handle | contains(key) }}checked{{ /if
+                        }}>
+                    <span class="label-text">{{ value }}</span>
+                </label>
+                {{ /options }}
+            </div>
+            {{ elseif handle == "consent" }}
+            <div class="space-y-3 mt-2">
+                {{ options }}
+                <label
+                    class="cursor-pointer flex items-start gap-3 p-3 rounded border border-base-300 hover:bg-base-50">
+                    <input type="checkbox" name="{{ handle }}[]" value="{{ key }}"
+                        class="checkbox checkbox-primary mt-1" {{ if validate | contains('required') }}required{{ /if }}
+                        {{ if old:handle | contains(key) }}checked{{ /if }}>
+                    <div class="text-sm">
+                        <span class="font-medium">{{ value }}</span>
+                        {{ if key == "privacy_consent" }}
+                        <div class="text-xs text-muted mt-1">
+                            Read our <a href="/privacy-policy" class="link link-primary">Privacy Policy</a>
+                        </div>
+                        {{ /if }}
+                    </div>
+                </label>
+                {{ /options }}
+            </div>
+            {{ else }}
+            <div class="space-y-2 mt-2">
+                {{ options }}
+                <label class="cursor-pointer flex items-center gap-2">
+                    <input type="checkbox" name="{{ handle }}[]" value="{{ key }}"
+                        class="checkbox checkbox-primary checkbox-sm" {{ if validate | contains('required') }}required{{
+                        /if }} {{ if old:handle | contains(key) }}checked{{ /if }}>
+                    <span class="label-text">{{ value }}</span>
+                </label>
+                {{ /options }}
+            </div>
+            {{ /if }}
+
+            {{ if instructions }}
+            <div class="label mt-2">
+                <span class="label-text-alt text-muted">{{ instructions }}</span>
+            </div>
+            {{ /if }}
+        </fieldset>
+    </div>
+    {{ /if }}
+    {{ /fields }}
+    {{ /sections }}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary w-full{{ if compact }} btn-sm{{ /if }}" id="newsletter-submit">
+            <svg class="icon-xs" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
+            </svg>
+            Subscribe to Newsletter
+        </button>
+
+        <p class="text-xs text-muted mt-3 text-center">
+            We respect your privacy. Unsubscribe at any time.
+        </p>
+    </div>
+</div>
+{{ /if }}
+{{ /form:newsletter }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Enable submit button only when required consents are checked
+        const form = document.querySelector('form[action*="newsletter"]');
+        const submitBtn = document.getElementById('newsletter-submit');
+
+        if (form && submitBtn) {
+            const requiredCheckboxes = form.querySelectorAll('input[type="checkbox"][required]');
+
+            function updateSubmitButton() {
+                const allChecked = Array.from(requiredCheckboxes).every(checkbox => checkbox.checked);
+                submitBtn.disabled = !allChecked;
+                submitBtn.classList.toggle('btn-disabled', !allChecked);
+            }
+
+            // Initial check
+            updateSubmitButton();
+
+            // Add event listeners
+            requiredCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateSubmitButton);
+            });
+
+            // Enhanced form submission with loading state
+            form.addEventListener('submit', function (e) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                <span class="loading loading-spinner loading-sm mr-2"></span>
+                Subscribing...
+            `;
+            });
+        }
+    });
+</script>

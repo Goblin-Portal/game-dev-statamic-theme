@@ -1,0 +1,53 @@
+{{partial src="section-template"
+    color="{{ color ?? 'base-100' }}"
+}}
+
+<div class="text-center mb-16">
+    {{ if title }}
+    <h2 class="text-4xl lg:text-6xl font-bold mb-6">{{ title }}</h2>
+    {{ /if }}
+    
+    {{ if subtitle }}
+    <p class="text-xl text-base-content/70 max-w-2xl mx-auto">{{ subtitle }}</p>
+    {{ /if }}
+</div>
+
+{{ if faq }}
+<div class="max-w-4xl mx-auto">
+    <div class="space-y-4">
+        {{ faq }}
+        <div class="collapse collapse-plus bg-base-200 border border-base-content/10 rounded-2xl">
+            <input type="radio" name="faq-accordion" />
+            <div class="collapse-title text-xl font-semibold">
+                {{ question }}
+            </div>
+            <div class="collapse-content">
+                <div class="text-base-content/70 leading-relaxed">
+                    {{ answer }}
+                </div>
+            </div>
+        </div>
+        {{ /faq }}
+    </div>
+
+    
+    <div class="text-center mt-16 p-8 bg-base-200 rounded-2xl border border-base-content/10">
+        <h3 class="text-2xl font-semibold mb-4">Still have questions?</h3>
+        <p class="text-base-content/70 mb-6">
+            Can't find the answer you're looking for? Our support team is here to help.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            {{ if support_url }}
+            <a href="{{ support_url }}" class="btn btn-outline">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Connect / Contact Support
+            </a>
+            {{ /if }}
+        </div>
+    </div>
+</div>
+{{ /if }}
+
+{{/partial}}

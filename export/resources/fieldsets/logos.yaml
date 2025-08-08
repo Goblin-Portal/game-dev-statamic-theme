@@ -1,0 +1,32 @@
+title: "Logos"
+fields:
+  -
+    handle: logos
+    field:
+      type: grid
+      display: 'Logos'
+      instructions: 'Add multiple logos with size and format details'
+      min_rows: 0
+      add_row: 'Add Logo'
+      fields:
+        -
+          handle: logo_file
+          field:
+            type: assets
+            display: 'Logo File'
+            instructions: 'Upload a logo file'
+            max_files: 1
+            restrict: true
+        -
+          handle: logo_type
+          field:
+            type: select
+            display: 'Logo Type'
+            instructions: 'Select the size of the logo'
+            options:
+              small: Small
+              medium: Medium
+              large: Large
+              svg: SVG
+              eps: EPS
+              pdf: PDF

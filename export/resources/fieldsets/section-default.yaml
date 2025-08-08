@@ -1,0 +1,81 @@
+title: 'Default Section Fields'
+fields:
+  -
+    handle: section_title
+    field:
+      antlers: true
+      type: text
+      display: Title
+  -
+    handle: section_description
+    field:
+      antlers: true
+      type: textarea
+      display: Description
+  -
+    handle: color
+    field:
+      options:
+        -
+          key: none
+          value: None
+        -
+          key: primary
+          value: Primary
+        -
+          key: secondary
+          value: Secondary
+        -
+          key: accent
+          value: Accent
+        -
+          key: base-100
+          value: 'Base 100'
+        -
+          key: base-200
+          value: 'Base 200'
+        -
+          key: base-300
+          value: 'Base 300'
+      default: none
+      type: select
+      display: Color
+      width: 50
+  -
+    handle: background
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: 'Background'
+      width: 50
+  -
+    handle: show_default_background
+    field:
+      type: toggle
+      display: 'Show default background'
+      width: 50
+  -
+    handle: dim_background
+    field:
+      default: true
+      type: toggle
+      display: 'Dim background'
+      width: 50
+  -
+    handle: design
+    field:
+      type: group
+      display: Design
+  -
+    import: show-in
+  -
+    handle: center_content
+    field:
+      type: toggle
+      display: 'Center content'
+  - 
+    handle: default_title
+    field:
+      type: toggle
+      display: 'Default title'

@@ -1,0 +1,37 @@
+title: Asset
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: alt
+            field:
+              display: 'Alt Text'
+              type: text
+              instructions: 'Description of the image'
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              instructions: 'Title of the asset'
+          -
+            handle: description
+            field:
+              type: textarea
+              display: Description
+              instructions: 'Detailed description of the asset'
+          -
+            handle: asset_type
+            field:
+              type: select
+              display: 'Asset Type'
+              instructions: 'Select the type of the asset'
+              options:
+                screenshot: Screenshot
+                artwork: Artwork
+                video: Video
+                logo: Logo
+                other: Other

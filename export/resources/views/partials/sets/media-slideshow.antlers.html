@@ -1,0 +1,111 @@
+{{ if settings:site_type == "game" }}
+  {{ game = settings:selected_game }}
+{{ /if }}
+{{ if game_type == "app" }}
+  {{ scope:game }}
+    {{ entry:id }}
+      {{ * }}
+    {{ /entry:id }}
+  {{ /scope:game }}
+{{ /if }}
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<section class="w-full py-20 bg-base">
+  <div class="content-container ">
+    <h2 class="text-3xl md:text-4xl font-bold mb-10 text-center text-base-content">
+      {{ title }}
+    </h2>
+    <div class="relative">
+    {{ game:media }}
+        <input
+        type="radio"
+        name="gallery-{{ title | slugify }}"
+        id="gallery-item-{{ title | slugify }}-{{ index }}"
+        class="hidden"
+        {{ if index == 0 }}checked{{ /if }}
+        >
+    {{ /game:media }}
+
+      <!-- Main display -->
+      <div class="w-full aspect-[16/9] bg-base-200 rounded-xl overflow-hidden relative">
+        {{ game:media }}
+        <div class="absolute inset-0 opacity-0 transition-opacity duration-300 ease-in-out"
+             style="z-index: 0;"
+             id="main-item-{{ index }}">
+          {{ if type == "videos" }}
+          <div class="w-full h-full relative cursor-pointer group">
+            <img src="{{ image | default:url }}" alt="{{ alt | default:title ~ ' item ' ~ index }}" class="img-cover ">
+            <div class="absolute inset-0 flex items-center justify-center bg-base-200 bg-opacity-40 group-hover:bg-opacity-50 transition duration-300">
+              <a href="{{ url }}" target="_blank" class="w-20 h-20 rounded-full bg-primary flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-base-content" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-5.197-3.013A1 1 0 008 9.056v5.887a1 1 0 001.555.832l5.197-3.013a1 1 0 000-1.664z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          {{ elseif type == "image" }}
+            {{ asset url="{{ image }}" }}
+                <img src="{{ glide src="{{ url }}" width="1200" height="800" fit="crop_focal" }}" alt="{{ alt }}" class="img-cover ">
+            {{ /asset }}
+
+          {{ elseif type == "video" }}
+            <div class="w-full h-full relative">
+                <iframe
+                src="{{ video_field | embed_url }}"
+                title="{{ video_caption}}"
+                class="img-cover "
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+                </iframe>
+            </div>
+          {{ /if }}
+        </div>
+
+        {{ /game:media }}
+      </div>
+
+      <!-- Thumbnails navigation -->
+      <div class="flex flex-wrap justify-center mt-6 gap-2 pb-2">
+        {{ game:media }}
+
+          {{ if type == "image" }}
+            <label for="gallery-item-{{ title | slugify }}-{{ index }}"
+                  class="w-20 h-12 overflow-hidden rounded-md cursor-pointer border-2 border-base-content">
+                {{ asset url="{{ image }}" }}
+                    <img src="{{ glide src="{{ url }}" width="152" height="88" fit="crop_focal" }}" alt="{{ alt }}" class="img-cover ">
+                {{ /asset }}
+            </label>
+          {{ elseif type == "video" }}
+          <label for="gallery-item-{{ title | slugify }}-{{ index }}"
+                  class="w-20 h-12 overflow-hidden rounded-md cursor-pointer border-2 border-base-content">
+                <img src="{{ glide src="/assets/video_play.png" width="152" height="90" fit="crop_focal" }}" alt="{{ alt }}" class="img-cover ">
+            </label>
+          {{ /if }}
+        {{ /game:media }}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    {{ game:media }}
+    #gallery-item-{{ title | slugify }}-{{ index }}:checked ~ .relative #main-item-{{ index }} {
+      opacity: 1;
+      z-index: 10;
+      height: auto;
+    }
+    #gallery-item-{{ title | slugify }}-{{ index }}:not(:checked) ~ .relative #main-item-{{ index }} {
+      opacity: 0;
+      z-index: 0;
+      height: 0;
+      overflow: hidden;
+    }
+    #gallery-item-{{ title | slugify }}-{{ index }}:checked ~ .flex label[for="gallery-item-{{ title | slugify }}-{{ index }}"] {
+      border-color: var(--color-primary) !important;
+    }
+    {{ /game:media }}
+  </style>
+</section>
+
+{{ /if }}

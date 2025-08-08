@@ -1,0 +1,123 @@
+<template x-teleport="body">
+    <div x-show="slideOverOpen" @keydown.window.escape="slideOverOpen=false" class="relative z-[99]">
+        <div x-show="slideOverOpen" x-transition.opacity.duration.600ms @click="slideOverOpen = false"
+            class="fixed inset-0 bg-base-200/60"></div>
+        <div class="fixed inset-0 overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="fixed inset-y-0 right-0 flex max-w-full pl-10">
+                    <div x-show="slideOverOpen" @click.away="slideOverOpen = false"
+                        x-transition:enter="transform transition ease-in-out duration-500 sm:duration-700"
+                        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+                        x-transition:leave="transform transition ease-in-out duration-500 sm:duration-700"
+                        x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
+                        class="w-screen max-w-md bg-base-100">
+                        <div class="flex flex-col h-full py-5 bg-base-100 border-l shadow-lg border-base-300">
+                            <div class="px-4 sm:px-5">
+                                <!-- Menu Header -->
+                                <div class="flex items-start justify-between pb-1">
+                                    <div class="flex ml-3 gap-8 justify-middle w-full">
+                                        <div class="flex-item grow flex gap-2 items-center">
+                                            <a href="/" class="text-lg font-bold">
+                                                {{ partial:components/logo }}
+                                            </a>
+                                        </div>
+                                        <div class="flex justify-end"></div>
+                                        <button @click="slideOverOpen=false" class="btn btn-ghost">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                            <span>Close</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Menu List -->
+                            <div class="relative flex-1 px-4 sm:px-5 mt-4">
+                                <div>
+                                    <div class="relative h-full overflow-hidden">
+                                        <div class="space-y-1 pb-3">
+                                            {{ nav:main }}
+                                            {{ show_in_raw = show_in | raw }}
+                                            {{ site_type_raw = settings:site_type | raw }}
+                                            {{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+                                            <div x-data="{ open: false }">
+                                                <div class="flex">
+                                                    <a class="btn btn-block flex-1 justify-between items-center"
+                                                        aria-label="{{ title }}" href="{{ url }}" {{ if is_current
+                                                        }}aria-current="page" {{ /if }} @click="slideOverOpen = false">
+                                                        <span>{{ title }}</span>
+                                                        {{ if is_external }}
+                                                        <svg width="1em" height="1em" class="ml-1">
+                                                            <use xlink:href="#external"></use>
+                                                        </svg>
+                                                        {{ /if }}
+                                                    </a>
+                                                    {{ if children or ((title == "Games" or title == "Game Assets") and
+                                                    !children) }}
+                                                    <button type="button" class="btn btn-square btn-ghost ml-1"
+                                                        @click.stop="open = !open" :aria-expanded="open"
+                                                        aria-label="Toggle submenu for {{ title }}">
+                                                        <svg :class="{ 'rotate-90': open }"
+                                                            class="h-5 w-5 transition-transform" fill="none"
+                                                            viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2" d="M9 5l7 7-7 7" />
+                                                        </svg>
+                                                    </button>
+                                                    {{ /if }}
+                                                </div>
+                                                {{ if children }}
+                                                <div x-show="open" x-transition class="ml-4 mt-1 space-y-1">
+                                                    {{ children }}
+                                                    <a class="btn btn-sm btn-block justify-start" href="{{ url }}" {{ if
+                                                        is_current }}aria-current="page" {{ /if }}
+                                                        @click="slideOverOpen = false">
+                                                        {{ title }}
+                                                        {{ if is_external }}
+                                                        <svg width="1em" height="1em" class="ml-1">
+                                                            <use xlink:href="#external"></use>
+                                                        </svg>
+                                                        {{ /if }}
+                                                    </a>
+                                                    {{ /children }}
+                                                </div>
+                                                {{ elseif title == "Games" }}
+                                                <div x-show="open" x-transition class="ml-4 mt-1 space-y-1">
+                                                    {{collection:games sort="date:desc" as="released_games" }}
+                                                    {{ released_games where="game_type:game" limit="3" }}
+                                                    <a class="btn btn-sm btn-block justify-start" href="{{ url }}"
+                                                        @click="slideOverOpen = false">
+                                                        {{ title }}
+                                                    </a>
+                                                    {{ /released_games }}
+                                                    {{ /collection:games }}
+                                                </div>
+                                                {{ elseif title == "Game Assets" }}
+                                                <div x-show="open" x-transition class="ml-4 mt-1 space-y-1">
+                                                    {{collection:games sort="date:desc" as="game_assets" }}
+                                                    {{ game_assets where="game_type:game_asset" limit="3" }}
+                                                    <a class="btn btn-sm btn-block justify-start" href="{{ url }}"
+                                                        @click="slideOverOpen = false">
+                                                        {{ title }}
+                                                    </a>
+                                                    {{ /game_assets }}
+                                                    {{ /collection:games }}
+                                                </div>
+                                                {{ /if }}
+                                            </div>
+                                            {{/if}}
+                                            {{ /nav:main }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

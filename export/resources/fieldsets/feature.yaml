@@ -1,0 +1,29 @@
+title: Feature
+fields:
+  -
+    handle: feature_title
+    field:
+      type: text
+      display: 'Feature Title'
+      instructions: 'Short title for this feature'
+  -
+    handle: feature_description
+    field:
+      type: textarea
+      display: 'Feature Description'
+      instructions: 'Describe this game feature'
+  -
+    handle: feature_description_long
+    field:
+      type: textarea
+      display: 'Description long / In-depth'
+      instructions: 'A more in-depth text about the feature'
+  -
+    handle: feature_image
+    field:
+      type: assets
+      display: 'Feature Image'
+      instructions: 'Image illustrating this feature'
+      container: assets
+      max_files: 1
+      mode: grid

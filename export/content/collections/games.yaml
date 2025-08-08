@@ -1,0 +1,30 @@
+title: Games
+template: templates/item
+layout: layout
+revisions: true
+route: '/games/{slug}'
+date: true
+sort_dir: desc
+taxonomies:
+  - tags
+  - categories
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: 'Game Page (Desktop)'
+    url: '{permalink}'
+    refresh: true
+  -
+    label: 'Mobile View'
+    url: '{permalink}?preview=mobile'
+    refresh: true
+  -
+    label: 'Store Listing Preview'
+    url: '{permalink}?preview=store'
+    refresh: true
+  -
+    label: 'Press Kit View'
+    url: '{permalink}?preview=press'
+    refresh: true

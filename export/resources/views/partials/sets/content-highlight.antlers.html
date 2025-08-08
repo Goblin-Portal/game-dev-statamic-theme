@@ -1,0 +1,38 @@
+{{ if settings:site_type == "game" }}
+  {{ game = settings:selected_game }}
+{{ /if }}
+
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<section class="w-full py-20 bg-primary text-primary-content">
+    <div class="content-container ">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    {{ title }}
+                </h2>
+                <p class="mb-6 text-lg">
+                    {{ description }}
+                </p>
+                <p class="font-bold text-lg font-semibold">
+                    {{ statement }}
+                </p>
+            </div>
+            <div class="md:w-1/2 relative">
+                {{ asset url="{{ game:highlight_image }}"}}
+                <div class="rounded-lg overflow-hidden">
+                        <img src="{{ url }}" alt="{{ alt }}" class="w-full h-auto rounded-lg">
+                </div>
+                    {{ if title }}
+                        <div class="absolute -bottom-4 -right-4 bg-secondary text-secondary-content p-4 rounded-lg shadow-lg">
+                            <p class="font-bold">{{ title }}</p>
+                            <p class="text-sm">{{ description }}</p>
+                        </div>
+                    {{ /endif }}
+                {{ /asset}}
+            </div>
+        </div>
+    </div>
+</section>
+{{ /if }}

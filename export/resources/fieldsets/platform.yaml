@@ -1,0 +1,95 @@
+title: Platform
+fields:
+  -
+    handle: platform_name
+    field:
+      type: select
+      display: Platform
+      instructions: 'Select the gaming platform'
+      width: 50
+      options:
+        -
+          key: windows
+          value: Windows
+        -
+          key: mac
+          value: Mac
+        -
+          key: linux
+          value: Linux
+        -
+          key: ps5
+          value: 'PlayStation 5'
+        -
+          key: ps4
+          value: 'PlayStation 4'
+        -
+          key: xbox_series
+          value: 'Xbox Series X/S'
+        -
+          key: xbox_one
+          value: 'Xbox One'
+        -
+          key: switch
+          value: 'Nintendo Switch'
+        -
+          key: ios
+          value: iOS
+        -
+          key: android
+          value: Android
+        -
+          key: web
+          value: Web
+  -
+    handle: release_date
+    field:
+      type: date
+      display: 'Platform Release Date'
+      instructions: 'When the game was/will be released on this platform'
+      width: 50
+  -
+    handle: has_requirements
+    field:
+      type: toggle
+      display: 'System Requirements'
+  -
+    handle: minimum
+    field:
+      type: grid
+      display: Minimum
+      width: 50
+      instructions: 'Technical minimum requirements for this platform'
+      if:
+        has_requirements: 'equals true'
+      fields:
+        -
+          handle: title
+          field:
+            type: text
+            display: Title
+        -
+          handle: data
+          field:
+            type: text
+            display: Data
+  -
+    handle: recommended
+    field:
+      type: grid
+      display: Recommended
+      instructions: 'Technical recommended requirements for this platform'
+      width: 50
+      if:
+        has_requirements: 'equals true'
+      fields:
+        -
+          handle: title
+          field:
+            type: text
+            display: Title
+        -
+          handle: data
+          field:
+            type: text
+            display: Data

@@ -1,0 +1,36 @@
+title: 'Introduction Texts'
+fields:
+  -
+    handle: intro
+    field:
+      type: group
+      display: 'Introduction Texts'
+      instructions: 'Different versions of your game introduction for various marketing purposes'
+      fields:
+        -
+          handle: short
+          field:
+            type: text
+            display: 'Short Introduction'
+            instructions: 'One-liner (25-30 characters)'
+            character_limit: 30
+            width: 100
+            placeholder: 'Enter a short catchphrase'
+        -
+          handle: medium
+          field:
+            type: text
+            display: 'Medium Introduction'
+            instructions: 'Brief description (50-75 characters)'
+            character_limit: 75
+            width: 100
+            placeholder: 'Enter a medium-length description'
+        -
+          handle: long
+          field:
+            type: textarea
+            display: 'Long Introduction'
+            instructions: 'Full marketing description (up to 300 characters)'
+            character_limit: 300
+            width: 100
+            placeholder: 'Enter a full marketing description'

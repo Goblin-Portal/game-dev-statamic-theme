@@ -1,0 +1,111 @@
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+
+<div class="container mx-auto py-24 px-4 flex flex-col md:flex-row gap-8">
+    <aside class="w-full md:w-64" x-data="{ supportmenu: false }">
+        <div class="md:hidden p-4 bg-base-300 rounded-xl">
+            <button type="button" class="flex justify-between w-full cursor-pointer"
+                @click="supportmenu = !supportmenu">
+                <span x-text="supportmenu ? 'Close support menu' : 'Open support menu'"></span>
+                <span>
+                    <svg width="1em" height="1em">
+                        <use :href="supportmenu ? '#close' : '#menu'" />
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <ul :class="{ 'hidden': !supportmenu }" class="menu bg-base-200 rounded-box w-full md:block mt-4 md:mt-0">
+            <li class="menu-title opacity-40">General</li>
+            {{ collection:support }}
+            {{ if category === 'general' }}
+            <li>
+                <a href="{{ url }}" class="{{ if permalink == current_url }}menu-active{{ /if }}">
+                    {{ title }}
+                </a>
+            </li>
+            {{ /if }}
+            {{ /collection:support }}
+            <li class="menu-title opacity-40">Install</li>
+            {{ collection:support }}
+            {{ show_in_raw = show_in | raw }}
+            {{ site_type_raw = settings:site_type | raw }}
+            {{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+            {{ if category === 'install' }}
+            <li>
+                <a href="{{ url }}" class="{{ if permalink == current_url }}menu-active{{ /if }}">
+                    {{ title }}
+                </a>
+            </li>
+            {{ /if }}
+            {{/if}}
+            {{ /collection:support }}
+            <li class="menu-title opacity-40">Troubleshooting</li>
+            {{ collection:support }}
+            {{ if category === 'troubleshooting' }}
+            <li>
+                <a href="{{ url }}" class="{{ if permalink == current_url }}menu-active{{ /if }}">
+                    {{ title }}
+                </a>
+            </li>
+            {{ /if }}
+            {{ /collection:support }}
+            {{ if collection:support category:contains="faq" }}
+            <li class="menu-title opacity-40">FAQ</li>
+            {{ /if }}
+            {{ collection:support }}
+            {{ if category === 'faq' }}
+            <li>
+                <a href="{{ url }}" class="{{ if permalink == current_url }}menu-active{{ /if }}">
+                    {{ title }}
+                </a>
+            </li>
+            {{ /if }}
+            {{ /collection:support }}
+            <li class="menu-title opacity-40">Other</li>
+            {{ collection:support }}
+            {{ if category === 'other' }}
+            <li>
+                <a href="{{ url }}" class="{{ if permalink == current_url }}menu-active{{ /if }}">
+                    {{ title }}
+                </a>
+            </li>
+            {{ /if }}
+            {{ /collection:support }}
+        </ul>
+    </aside>
+
+    <main class="flex-1 prose">
+        <p>{{ category | ucfirst }}</p>
+        <h1>{{ title }}</h1>
+        <p class="lead">{{ summary }}</p>
+        {{ if steps }}
+        <ol class="steps-list">
+            {{ steps }}
+            <li class="mb-6">
+                <h2 class="text-lg font-semibold mb-2">{{ step_title }}</h2>
+                <div>{{ step_content }}</div>
+            </li>
+
+            {{ /steps }}
+        </ol>
+        {{ /if }}
+        {{ content }}
+        {{ if related_links }}
+        <div class="mt-10">
+            <h2 class="text-xl font-bold mb-4 opacity-40">Useful links</h2>
+            <ul class="list-disc pl-6">
+                {{ related_links }}
+                <li>
+                    <a href="{{ url }}" class="text-primary hover:underline">{{ label }}</a>
+                </li>
+                {{ /related_links }}
+            </ul>
+        </div>
+        {{ /if }}
+    </main>
+</div>
+
+{{ else }}
+{{ redirect to="404" }}
+{{/if}}

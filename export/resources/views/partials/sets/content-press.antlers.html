@@ -1,0 +1,208 @@
+{{ if current_game }}
+    {{ game = current_game }}
+{{ elseif settings:site_type == "game" }}
+    {{ game = settings:selected_game }}
+{{/if}}
+
+{{partial src="section-template"}}
+
+    <dl class="divide-y divide-base-content/20">
+        {{ list }}
+        {{ if type == "name" }}
+            {{ title = "Name" }}
+            {{ description = game:title }}
+        {{ elseif type == "made_in" }}
+            {{ title = "Made In" }}
+            {{ if game:location }}
+                {{ description = game:location }}
+            {{ else }}
+                {{ description = settings:country }}
+            {{ /if }}
+        {{ elseif type == "description" }}
+            {{ title = "Description" }}
+            {{ description = game:description }}
+        {{ elseif type == "team_size" }}
+            {{ title = "Team Size" }}
+            {{ if game:team }}
+    {{ description = game:team | length }}
+        {{ else }}
+            {{ description = 1 }}
+        {{ /if }}
+        {{ elseif type == "business_contact" }}
+            
+                {{ collection:team limit="1" business_contact:is="true"}}
+                    {{ description = title }}
+                {{ /collection:team }}
+            
+            {{ title = "Business Contact" }}
+        {{ elseif type == "social_media" }}
+            {{ title = "Social" }}
+            {{ description = game:social }}
+        {{ elseif type == "images" }}
+            {{ title = "Images" }}
+            {{ description = game:images }}
+        {{ elseif type == "videos" }}
+            {{ title = "Videos" }}
+            {{ description = game:videos }}
+        {{ elseif type == "awards" }}
+            {{ title = "Awards" }}
+            {{ description = game:videos }}
+        {{ elseif type == "articles" }}
+            {{ title = "Articles & Reviews" }}
+            {{ description = game:videos }}
+        {{ elseif type == "additional_links" }}
+            {{ title = "Additional Links" }}
+            {{ description = game:videos }}
+        {{ elseif type == "logos" }}
+            {{ title = "Logos" }}
+            {{ description = game:videos }}
+        {{ elseif type == "tools" }}
+            {{ title = "Development Tools" }}
+            {{ description = game:tools }}
+        {{ /if }}
+
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+            <dt class="text-sm font-medium leading-6">{{title}}</dt>
+            <dd class="mt-1 text-sm leading-6 0 sm:col-span-2 sm:mt-0">
+                {{ if type == "social_media" }}
+                    {{ settings:social_media }}
+                        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-primary" aria-label="{{ platform }}">
+                            <svg width="1em" height="1em" class="inline">
+                                <use xlink:href="#{{ platform }}"></use>
+                            </svg>
+                            <span>{{ platform | ucfirst }}</span>
+                        </a>{{ if ! last }}, {{ /if }}
+                    {{ /settings:social_media }}
+                {{ elseif type == "business_contact" }}
+                <a href="/connect" class="text-primary underline">{{ description }}  (Use contact form on homepage)</a>
+                {{ elseif type == "images" }}
+                    <div class="flex gap-2">
+                    {{ game:media }}
+                        {{ if type == "image" }}
+                            <div class="rounded-md border-2 border-base-content text-center">
+                                {{ asset url="{{ image }}" }}
+                                    <div class="grid ">
+                                        <img src="{{ glide src="{{ url }}" width="152" height="88" fit="crop_focal" }}" alt="{{ alt }}" class="img-cover " />
+                                        <a href="{{ url }}" download class="text-primary underline mt-1">Download</a>
+                                    </div>
+                                {{ /asset }}
+                            </div>
+                        {{ /if }}
+                    {{ /game:media }}
+                    </div>
+                {{ elseif type == "videos" }}
+                     <div class="flex gap-2">
+                    {{ game:media }}
+                        {{ if type == "video" }}
+                            <div class="rounded-md border-2 text-center">
+                                <iframe
+                                src="{{ video_field | embed_url }}"
+                                title="{{ video_caption}}"
+                                class="object-cover"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                                </iframe>
+                                <a href="{{ video_field }}" class="text-primary underline">Go to Movie »</a>
+                            </div>
+                        {{ /if }}
+                    {{ /game:media }}
+                </div>
+                {{ elseif type == "awards" }}
+                    <div class="flex gap-2">
+                    {{ game:award_image }}
+                        {{ asset url="{{ url }}" }}
+                            <img src="{{ glide src="{{ url }}" height="100" }}" alt="{{ alt }}" class="" />
+                        {{ /asset}}
+                    {{ /game:award_image }}
+                    </div>
+                {{ elseif type == "articles" }}
+                    <div class="grid">
+                    {{ game:articles }}
+                        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="flex items-center text-primary underline">{{ title }} <svg width="1em" height="1em" class="ml-1">
+                <use xlink:href="#external"></use>
+            </svg></a>
+                    {{ /game:articles }}
+                    </div>
+                {{ elseif type == "additional_links" }}
+                    <div class="grid">
+                    {{ additional_links }}
+                        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="flex items-center text-primary underline">{{ title }} <svg width="1em" height="1em" class="ml-1">
+                        <use xlink:href="#external"></use>
+                    </svg></a>
+                    {{ /additional_links }}
+                    </div>
+                {{ elseif type == "logos" }}
+                              <ul role="list" class="divide-y divide-base-content/10 rounded-md border border-base-content/20">
+
+                    {{ game:logos }}
+                    {{ asset url="{{ logo_file }}" }}
+                                                <li class="flex items-center justify-between py-4 pl-4 pr-5 text-sm leading-6">
+                                                    <div class="flex w-0 flex-1 items-center">
+                                    <svg class="h-5 w-5 flex-shrink-0 text-base-content" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                                        <path fill-rule="evenodd" d="M15.621 4.379a3 3 0 0 0-4.242 0l-7 7a3 3 0 0 0 4.241 4.243h.001l.497-.5a.75.75 0 0 1 1.064 1.057l-.498.501-.002.002a4.5 4.5 0 0 1-6.364-6.364l7-7a4.5 4.5 0 0 1 6.368 6.36l-3.455 3.553A2.625 2.625 0 1 1 9.52 9.52l3.45-3.451a.75.75 0 1 1 1.061 1.06l-3.45 3.451a1.125 1.125 0 0 0 1.587 1.595l3.454-3.553a3 3 0 0 0 0-4.242Z" clip-rule="evenodd" />
+                                    </svg>
+                                    <div class="ml-4 flex min-w-0 flex-1 gap-2">
+                                        <span class="truncate font-medium "><img src="{{ glide src="{{ url }}" height="40" }}" alt="{{ alt }}" class="" /></span>
+                                    </div>
+                                </div>
+
+                            <div class="grid text-center">
+
+                                <div class="ml-4 flex-shrink-0">
+                                    <a href="{{ url }}" download class="text-primary underline mt-1">Download</a>
+                                </div>
+                            </div>
+
+                        </li>
+                        {{ /asset}}
+                    {{ /game:logos }}
+                        </ul>
+                {{ elseif type == "companies" }}
+                    <div class="grid gap-2">
+                    {{ game_companies_amount = game:companies | where_in('company_role', company_type) | length }}
+                    {{ if game_companies_amount > 0 }}
+                    {{ game:companies | where_in('company_role', company_type) }}
+                        
+                        <div class="border rounded-md p-4 flex flex-col gap-1 bg-base-200 shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-base-content">{{ company_name }}</span>
+                                {{ if company_url }}
+                                    <a href="{{ company_url }}" target="_blank" rel="noopener noreferrer" class="text-primary underline flex items-center">
+                                        <svg width="1em" height="1em" class="ml-1">
+                                            <use xlink:href="#external"></use>
+                                        </svg>
+                                    </a>
+                                {{ /if }}
+                            </div>
+                            {{ if additional_details }}
+                                <div class="text-sm text-base-content/80">{{ additional_details }}</div>
+                            {{ /if }}
+                        </div>
+                    {{ /game:companies }}
+                    {{ else }}
+                        <div class="border rounded-md p-4 flex flex-col gap-1 bg-base-200 shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-base-content">{{ settings:title }}</span>
+                            </div>
+                            <div class="text-sm text-base-content/80">{{ settings:description }}</div>
+                            
+                        </div>
+                    {{ /if }}
+                    </div>
+                {{ elseif type == "tools" }}
+                    <div class="flex flex-wrap gap-2">
+                    {{ game:tools }}
+                        <span class="px-3 py-1 bg-primary text-primary-content rounded-full text-sm font-medium">
+                            {{ value }}
+                        </span>
+                    {{ /game:tools }}
+                    </div>
+                {{ else }}
+                    {{ description }}
+                {{ /if }}
+            </dd>
+        </div>
+        {{ /list }}
+    </dl>
+{{ /partial}}

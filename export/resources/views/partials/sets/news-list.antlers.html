@@ -1,0 +1,66 @@
+{{partial src="section-template"
+    color="base-300"
+    background="none"
+}}  
+    {{ if filter }}
+        {{ collection:news as="posts" paginate="9" sort="date:desc" related_to:contains="{{ filter }}"}}
+        {{ if posts }}
+        <ol class="not-prose flex flex-col gap-4">
+            {{ posts group_by="date|F Y" }}
+            {{ groups }}
+            <li class="text-lg text-base-content/50 border-b border-base-100">{{ group }}</li>
+            <ul class="flex flex-col gap-3">
+                {{ items }}
+                <li class="flex gap-3 overflow-hidden">
+                    <a class="text-lg hover:underline font-bold flex-grow flex gap-2 items-center" href="{{ url }}">
+                        {{ if featured_image }}
+                        {{ asset url="{{ featured_image }}" }}
+                        <img src="{{ glide src="{{ url }}" width="50" fit="crop_focal" }}" class="max-w-5 max-h-5 rounded" alt="{{ alt }}">
+                        {{ /asset }}
+                        {{ /if }}
+                        {{ title }}
+                    </a>
+                </li>
+                {{ /items }}
+            </ul>
+            {{ /groups }}
+            {{ /posts }}
+        </ol>
+        {{ else }}
+        <div class="centered-section">
+            <p class="text-muted">No news articles available for this game yet.</p>
+        </div>
+        {{ /if }}
+        {{ /collection:news }}
+    {{ else }}
+        {{ collection:news as="posts" paginate="9" sort="date:desc" }}
+        {{ if posts }}
+        <ol class="not-prose flex flex-col gap-4">
+            {{ posts group_by="date|F Y" }}
+            {{ groups }}
+            <li class="text-lg text-base-content/50 border-b border-base-100">{{ group }}</li>
+            <ul class="flex flex-col gap-3">
+                {{ items }}
+                <li class="flex gap-3 overflow-hidden">
+                    <a class="text-lg hover:underline font-bold flex-grow flex gap-2 items-center" href="{{ url }}">
+                         {{ if featured_image }}
+                        {{ asset url="{{ featured_image }}" }}
+                        <img src="{{ glide src="{{ url }}" width="50" fit="crop_focal" }}" class="max-w-5 max-h-5 rounded" alt="{{ alt }}">
+                        {{ /asset }}
+                        {{ /if }}
+                        {{ title }}
+                    </a>
+                </li>
+                {{ /items }}
+            </ul>
+            {{ /groups }}
+            {{ /posts }}
+        </ol>
+        {{ else }}
+        <div class="centered-section">
+            <p class="text-muted">No news articles available yet.</p>
+        </div>
+        {{ /if }}
+        {{ /collection:news }}
+    {{ /if }}
+{{ /partial}}

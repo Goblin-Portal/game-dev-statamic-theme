@@ -1,0 +1,18 @@
+title: 'Primary Information'
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      display: 'Game Title'
+      instructions: 'The official name of your game'
+      validate: required
+      placeholder: 'Enter game title'
+  -
+    handle: description
+    field:
+      type: textarea
+      display: 'Game Description'
+      instructions: 'Full description of the game'
+      character_limit: 1000
+      placeholder: 'Enter a detailed description of your game'

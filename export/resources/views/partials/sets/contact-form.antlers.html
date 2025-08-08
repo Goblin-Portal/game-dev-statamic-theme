@@ -1,0 +1,150 @@
+<div class="page-container">
+    <div class="flex flex-col md:flex-row gap-8">
+        <!-- Left: Address & Social Media -->
+        <div class="md:w-1/2 w-full space-y-6">
+            {{if !hide_address}}
+            <div class="flex items-start gap-4">
+                <svg class="h-[2rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <use xlink:href="#connect" />
+                </svg>
+                <div>
+                    <h2 class="text-lg font-bold mb-2">Address</h2>
+                    <div>
+                        {{ settings:street }}<br>
+                        {{ settings:zip_code }} {{ settings:city }}<br>
+                        {{ settings:country }}<br>
+                    </div>
+                </div>
+            </div>
+            {{/if}}
+            <div class="flex items-start gap-4">
+                <svg class="h-[2rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <use xlink:href="#press" />
+                </svg>
+                <div>
+                    <h2 class="text-lg font-bold mb-2">Social Media</h2>
+                    <ul class="space-y-1">
+                        {{ settings:social_media }}
+                        <li>
+                            <a href="{{ url }}" class="link link-primary" target="_blank" rel="noopener">
+                                {{ platform | ucfirst }}
+                            </a>
+                        </li>
+                        {{ /settings:social_media }}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Right: Contact Form -->
+        <div class="md:w-1/2 w-full">
+            {{ selected_form = settings:contact_form }}
+            {{ if selected_form == "formspree" }}
+            <form id="my-form" action="https://formspree.io/f/{{ settings:form_id}}" method="POST"
+                class="px-6 pb-24 sm:pb-32 lg:px-8">
+                <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 ">
+                    <div>
+                        <label for="first-name" class="block text-sm font-semibold leading-6 ">First name</label>
+                        <div class="mt-2.5">
+                            <input type="text" name="first-name" id="first-name" autocomplete="given-name"
+                                class="input-base" placeholder="First name">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="last-name" class="block text-sm font-semibold leading-6 ">Last name</label>
+                        <div class="mt-2.5">
+                            <input type="text" name="last-name" id="last-name" autocomplete="family-name"
+                                class="block w-full rounded-md border-0 px-3.5 py-2  shadow-sm ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6"
+                                placeholder="Last name">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="email" class="block text-sm font-semibold leading-6 ">Email</label>
+                        <div class="mt-2.5">
+                            <input type="email" name="email" id="email" autocomplete="email" class="input-base"
+                                placeholder="Email">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="phone-number" class="block text-sm font-semibold leading-6">Phone number</label>
+                        <div class="mt-2.5">
+                            <input type="tel" name="phone-number" id="phone-number" autocomplete="tel"
+                                class="input-base" placeholder="Phone number">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="message" class="block text-sm font-semibold leading-6">Message</label>
+                        <div class="mt-2.5">
+                            <textarea name="message" id="message" rows="4" class="input-base"
+                                placeholder="Message"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="sm:col-span-2 mt-8">
+                    <label class="cursor-pointer flex gap-4" for="privacy-policy">
+                        <input type="checkbox" class="checkbox checkbox-success mt-2" id="privacy-policy" />
+                        <span class="label-text">
+                            I consent to {{ settings:name }} storing and processing my personal data in order to respond
+                            to my inquiry. I understand that my data will not be shared with third parties and will be
+                            handled in accordance with the <a href="/privacy-policy">privacy policy</a>. I can request
+                            to have my data deleted at any time.
+                        </span>
+                    </label>
+                </div>
+                <div class="mt-8 ">
+                    <button id="my-form-button" type="submit" class="btn btn-primary w-full" disabled>Send
+                        message</button>
+                    <p id="my-form-status"></p>
+                </div>
+            </form>
+            <script>
+                document.getElementById('privacy-policy').addEventListener('change', function () {
+                    document.getElementById('my-form-button').disabled = !this.checked;
+                });
+            </script>
+            {{ /if }}
+            {{ if selected_form == "default" }}
+            {{ form:contact }}
+            <fieldset class="fieldset bg-base-200 rounded-box border border-base-300 p-4">
+                {{ if success }}
+                <div class="bg-success text-success-content p-2">
+                    {{ success }}
+                </div>
+                {{ else }}
+                {{ sections }}
+                {{ if errors }}
+                <div class="bg-warning text-warning-content p-2">
+                    {{ errors }}
+                    {{ value }}<br>
+                    {{ /errors }}
+                </div>
+                {{ /if }}
+                <legend class="fieldset-legend">{{ title }}</legend>
+                {{ fields }}
+
+                {{ if type == "text" or type == "textarea" }}
+                <label class="label">{{ display }}</label>
+                <input type="{{ type }}" name="{{ handle }}" id="{{ handle }}" value="{{ value }}"
+                    class="{{ if type == " text" }}input{{ else }}textarea{{ /if }} w-full">
+                {{ /if }}
+                {{ if type == "checkboxes"}}
+                <div class="flex">
+                    <input type="checkbox" name="{{ handle }}" id="{{ handle }}" value="{{ value }}"
+                        class="checkbox mr-2">
+                    <label> {{ display }}</label>
+                </div>
+                {{ /if}}
+                {{ /fields }}
+                <button id="my-form-button" class="btn btn-neutral mt-4" disabled>Submit Message</button>
+                {{ /sections }}
+                {{ /if }}
+            </fieldset>
+            <script>
+                document.getElementById('consent').addEventListener('change', function () {
+                    document.getElementById('my-form-button').disabled = !this.checked;
+                });
+            </script>
+            {{ /form:contact }}
+            {{ /if }}
+        </div>
+    </div>
+</div>

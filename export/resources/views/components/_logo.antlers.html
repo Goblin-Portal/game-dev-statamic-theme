@@ -1,0 +1,72 @@
+{{ if setting == "adapt" }}
+    {{ small_logo = settings:logos | where_in("logo_type", "small") | first }}
+    {{ medium_logo = settings:logos | where_in("logo_type", "medium") | first }}
+    
+    {{ if small_logo && medium_logo }}
+    <div class="nav-icon-flex">
+        <img src="{{ small_logo:logo_file }}" alt="{{ settings:title }}" class="inline max-h-10 w-auto sm:hidden" />
+        <img src="{{ medium_logo:logo_file }}" alt="{{ settings:title }}" class="hidden sm:block absolute pt-2 z-50 mt-[50px]" />
+    </div>
+    {{ elseif small_logo }}
+    <div class="nav-icon-flex">
+        <img src="{{ small_logo:logo_file }}" alt="{{ settings:title }}" class="inline max-h-10 w-auto" />
+    </div>
+    {{ else }}
+    <div class="nav-icon-flex">
+        <svg width="2em" height="2em" class="inline">
+            <use xlink:href="#{{ site:logo:icon }}"></use>
+        </svg>
+        <span class="uppercase text-2xl tracking-wider">{{ site:title }}</span>
+    </div>
+    {{ /if }}
+
+{{ elseif setting == "medium" }}
+    {{ medium_logo = settings:logos | where_in("logo_type", "medium") | first }}
+    
+    {{ if medium_logo }}
+    <div class="nav-icon-flex">
+        <img src="{{ medium_logo:logo_file }}" alt="{{ settings:title }}" class="inline max-h-20 w-auto" />
+    </div>
+    {{ else }}
+    <div class="nav-icon-flex">
+        <svg width="2em" height="2em" class="inline">
+            <use xlink:href="#{{ site:logo:icon }}"></use>
+        </svg>
+        <span class="uppercase text-2xl tracking-wider">{{ site:title }}</span>
+    </div>
+    {{ /if }}
+
+{{ elseif setting == "large" }}
+    {{ large_logo = settings:logos | where_in("logo_type", "large") | first }}
+    
+    {{ if large_logo }}
+    <div class="nav-icon-flex">
+        <img src="{{ large_logo:logo_file }}" alt="{{ settings:title }}" class="inline max-h-25 w-auto" />
+    </div>
+    {{ else }}
+    <div class="nav-icon-flex">
+        <svg width="2em" height="2em" class="inline">
+            <use xlink:href="#{{ site:logo:icon }}"></use>
+        </svg>
+        <span class="uppercase text-2xl tracking-wider">{{ site:title }}</span>
+    </div>
+    {{ /if }}
+
+{{ else }}
+    {{ logo = settings:logos | where_in("logo_type", "small") | first  }}
+
+    {{ if logo }}
+    <div class="nav-icon-flex">
+        {{ asset url="{{ logo:logo_file }}" }}
+            <img src="{{ url }}" alt="{{ settings:title }}" class="inline max-h-10 w-auto" />
+        {{ /asset }}
+    </div>
+    {{ else }}
+    <div class="nav-icon-flex">
+        <svg width="2em" height="2em" class="inline">
+            <use xlink:href="#{{ site:logo:icon }}"></use>
+        </svg>
+        <span class="uppercase text-2xl tracking-wider">{{ site:title }}</span>
+    </div>
+    {{ /if }}
+{{ /if }}

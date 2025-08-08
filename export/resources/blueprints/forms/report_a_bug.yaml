@@ -1,0 +1,49 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              instructions: 'Short summary of the bug'
+          -
+            handle: description
+            field:
+              type: textarea
+              display: Description
+              instructions: 'Describe the bug in detail'
+          -
+            handle: steps_to_reproduce
+            field:
+              type: textarea
+              display: 'Steps to Reproduce'
+              instructions: 'List the steps to reproduce the bug'
+          -
+            handle: expected_behavior
+            field:
+              type: textarea
+              display: 'Expected Behavior'
+              instructions: 'What did you expect to happen?'
+          -
+            handle: actual_behavior
+            field:
+              type: textarea
+              display: 'Actual Behavior'
+              instructions: 'What actually happened?'
+          -
+            handle: game_version
+            field:
+              type: text
+              display: 'Game Version'
+              instructions: 'Enter the game version (e.g. 1.2.3)'
+          -
+            handle: contact_email
+            field:
+              type: text
+              display: 'Contact Email (optional)'
+              instructions: 'If you want us to contact you for more info, enter your email'
+              input_type: email

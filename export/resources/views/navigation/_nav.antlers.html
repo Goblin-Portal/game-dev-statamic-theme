@@ -1,0 +1,32 @@
+<nav class="bg-base-200" x-data="{
+    slideOverOpen: false,
+    navigationMenuOpen: false,
+    navigationMenu: '',
+    navigationMenuCloseDelay: 200,
+    navigationMenuCloseTimeout: null,
+    navigationMenuLeave() {
+        let that = this;
+        this.navigationMenuCloseTimeout = setTimeout(() => {
+          that.navigationMenuClose();
+          }, this.navigationMenuCloseDelay);
+    },
+    navigationMenuReposition(navElement) {
+        this.navigationMenuClearCloseTimeout();
+        this.$refs.navigationDropdown.style.left = navElement.offsetLeft + 'px';
+        this.$refs.navigationDropdown.style.marginLeft = (navElement.offsetWidth/2) + 'px';
+    },
+    navigationMenuClearCloseTimeout(){
+        clearTimeout(this.navigationMenuCloseTimeout);
+    },
+    navigationMenuClose(){
+        this.navigationMenuOpen = false;
+        this.navigationMenu = '';
+    }
+  }">
+    <div class="mx-auto container z-50">
+        <div class="flex h-16 justify-between px-3">
+            {{ partial:navigation/desktop }}
+        </div>
+    </div>
+    {{ partial:navigation/mobile }}
+</nav>

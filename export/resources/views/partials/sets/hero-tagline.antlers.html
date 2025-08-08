@@ -1,0 +1,37 @@
+
+{{ if settings:site_type == "game" }}
+    {{ game = settings:selected_game }}
+{{ /if }}
+{{ if settings:site_type == "game_studio" }}
+    {{ game = settings:selected_game }}
+    {{ description = "Check out our games »" }}
+    {{ link_to_games = "/games" }}
+{{ /if }}
+{{ show_in_raw = show_in | raw }}
+{{ site_type_raw = settings:site_type | raw }}
+{{ if (show_in_raw | in_array(site_type_raw)) or (show_in_raw == null) }}
+<section class="hero relative w-full h-screen">
+    {{ if game:background_video }}
+        <video
+            class="absolute inset-0 -z-10 size-full object-cover {{if dim_background}} opacity-20 {{/if}}"
+            src="{{ game:background_video }}"
+            autoplay
+            loop
+            muted
+            playsinline
+        ></video>
+        <div class="absolute inset-0 -z-10 w-full h-full overflow-hidden"></div>
+    {{ elseif game:background }}
+    <img src="{{ game:background }}" alt="{{ title }} background"
+        class="absolute inset-0 -z-10 size-full object-cover {{if dim_background}} opacity-20 {{/if}}"/>
+    {{ /if }}
+    <!-- Content overlay -->
+    <div class="content-container  z-10 relative {{if center_content}} flex justify-center text-center{{/if}}">
+        <div class="max-w-3xl">
+            <span class="text-lg font-semibold text-base-content uppercase">{{settings:title}}</span>
+            <h1 class="text-5xl md:text-7xl font-bold mt-4 mb-8 drop-shadow-lg text-transparent bg-clip-text bg-gradient-to-b from-primary to-secondary">{{ title }}</h1>
+            <a href="{{ link_to_games }}" class="link text-md md:text-xl mb-8 text-base-content max-w-2xl">{{ description }}</a>
+        </div>
+    </div>
+</section>
+{{ /if }}

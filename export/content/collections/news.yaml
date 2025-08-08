@@ -1,0 +1,31 @@
+title: News
+template: templates/news
+layout: layout
+revisions: true
+route: '/news/{slug}'
+date: true
+sort_dir: desc
+search_index: title,content
+taxonomies:
+  - tags
+  - categories
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: 'Article View'
+    url: '{permalink}'
+    refresh: true
+  -
+    label: 'Mobile Preview'
+    url: '{permalink}?preview=mobile'
+    refresh: true
+  -
+    label: 'Social Media Preview'
+    url: '{permalink}?preview=social'
+    refresh: true
+  -
+    label: 'Print-Friendly'
+    url: '{permalink}?preview=print'
+    refresh: true
