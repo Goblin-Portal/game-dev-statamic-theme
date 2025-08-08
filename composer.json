@@ -2,7 +2,7 @@
     "name": "goblin-portal/game-dev-statamic-theme",
     "extra": {
         "statamic": {
-            "name": "Game Dev Starter Kit",
+            "name": "Game Dev Statamic Theme",
             "description": "A Statamic theme for game developers who want a clean, flexible way to present their games and studio."
         }
     }
